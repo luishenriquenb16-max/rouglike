@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_dsdho"]
+
+[resource]
+script = ExtResource("1_dsdho")
+id = "vulcan_minigun"
+display_name = "Minigun Vulcano"
+category = 2
+fire_mode = 1
+rarity = 3
+description = "Acelera cadência ao segurar e incendeia em críticos."
+damage = 5
+fire_rate = 12.0
+magazine_size = 60
+energy_cost = 1
+reload_time = 2.0
+projectile_speed = 450.0
+spread_degrees = 14.0
+crit_chance = 0.1
+charge_time = 0.65
+element = 1
+element_chance = 0.25
+spinup_max_bonus = 0.45
+sprite_path = "res://assets/weapons/machineguns/vulcan_minigun.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_heavy.png"
+projectile_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+sfx_fire = "minigun"
+shop_price = 90

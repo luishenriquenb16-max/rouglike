@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_u8mqa"]
+
+[resource]
+script = ExtResource("1_u8mqa")
+id = "iron_saber"
+display_name = "Sabre de Ferro"
+category = 8
+fire_mode = 4
+description = "Custo 0; arco amplo que corta projéteis inimigos."
+damage = 10
+fire_rate = 2.6
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 42.0
+spread_degrees = 0.0
+crit_chance = 0.1
+charge_time = 0.65
+destroys_projectiles = true
+sprite_path = "res://assets/weapons/melee/iron_saber.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_gold.png"
+projectile_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
+sfx_fire = "melee"
+shop_price = 25

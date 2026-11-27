@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_xgeyb"]
+
+[resource]
+script = ExtResource("1_xgeyb")
+id = "watch_turret"
+display_name = "Torreta de Vigia"
+biome_id = "bay"
+ai_type = 6
+max_hp = 40
+max_armor = 8
+move_speed = 0.0
+attack_range = 230.0
+preferred_distance = 180.0
+attack_cooldown = 1.8
+projectile_speed = 160.0
+collision_radius = 7.0
+coin_min = 5
+coin_max = 8
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/bay/watch_turret"
+threat_weight = 2

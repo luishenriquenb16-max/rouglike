@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_iqdiu"]
+
+[resource]
+script = ExtResource("1_iqdiu")
+id = "elemental_mastery"
+display_name = "Maestria Elemental"
+category = "Elemental"
+rarity = 2
+description = "+45% Dano Elemental e maior duração de status."
+icon_path = "res://assets/ui/icons_buffs/elemental_mastery.png"
+synergy_tag = "elemental"
+elemental_damage_pct = 0.45

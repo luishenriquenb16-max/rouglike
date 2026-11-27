@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_l5d8t"]
+
+[resource]
+script = ExtResource("1_l5d8t")
+id = "deck_bomber"
+display_name = "Artilheiro de Convés"
+biome_id = "bay"
+ai_type = 5
+max_hp = 28
+damage = 4
+move_speed = 48.0
+attack_range = 200.0
+preferred_distance = 130.0
+attack_cooldown = 2.3
+telegraph_time = 0.65
+projectile_speed = 150.0
+coin_min = 4
+coin_max = 7
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/bay/deck_bomber"
+threat_weight = 2

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_di7sq"]
+
+[resource]
+script = ExtResource("1_di7sq")
+id = "critical_overload"
+display_name = "Sobrecarga Crítica"
+rarity = 4
+description = "Críticos disparam relâmpago em cadeia para inimigos próximos."
+icon_path = "res://assets/ui/icons_buffs/critical_overload.png"
+synergy_tag = "crit"
+crit_chain_lightning = true

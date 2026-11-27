@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_kpa7f"]
+
+[resource]
+script = ExtResource("1_kpa7f")
+id = "deflecting_blade"
+display_name = "Lâmina Defletora"
+category = "Corpo a Corpo"
+rarity = 2
+description = "Armas melee refletem projéteis inimigos e ganham +25% alcance."
+icon_path = "res://assets/ui/icons_buffs/deflecting_blade.png"
+synergy_tag = "melee"
+melee_range_pct = 0.25
+melee_reflects_bullets = true

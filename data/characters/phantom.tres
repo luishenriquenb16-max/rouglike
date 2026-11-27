@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/character_data.gd" id="1_i44e8"]
+
+[resource]
+script = ExtResource("1_i44e8")
+id = "phantom"
+display_name = "Vex"
+title = "Phantom"
+archetype = "Assassino"
+lore = "Sombra ágil das criptas que desaparece no ar e encadeia golpes críticos fulminantes."
+accent_color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+max_hp = 5
+max_armor = 4
+max_energy = 180
+move_speed = 132.0
+base_crit_chance = 0.12
+starter_weapon_id = "wind_katana"
+skill_ids = PackedStringArray("shadow_veil", "dimensional_blink")
+passive_id = "shadow_agility"
+passive_name = "Agilidade Sombria"
+passive_description = "Velocidade superior; cada abate reduz o cooldown da habilidade e esquiva em 1.0s."
+sprite_dir = "res://assets/characters/phantom"

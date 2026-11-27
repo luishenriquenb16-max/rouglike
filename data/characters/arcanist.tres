@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/character_data.gd" id="1_lqp0w"]
+
+[resource]
+script = ExtResource("1_lqp0w")
+id = "arcanist"
+display_name = "Orin"
+title = "Arcanist"
+archetype = "Mago"
+lore = "Estudioso das estrelas quebradas capaz de canalizar gelo e orbes celestes em sincronia com armas."
+accent_color = Color(0.3882353, 0.4, 0.94509804, 1)
+max_hp = 5
+max_energy = 260
+move_speed = 112.0
+base_crit_chance = 0.08
+starter_weapon_id = "starlight_staff"
+skill_ids = PackedStringArray("frost_nova", "stellar_orbs")
+passive_id = "elemental_conduit"
+passive_name = "Conduíte Elemental"
+passive_description = "+25% dano elemental e orbes azuis restauram +40% de energia extra."
+unlock_cost = 100
+sprite_dir = "res://assets/characters/arcanist"

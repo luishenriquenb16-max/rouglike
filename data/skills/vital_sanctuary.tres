@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_x5jbi"]
+
+[resource]
+script = ExtResource("1_x5jbi")
+id = "vital_sanctuary"
+display_name = "Santuário Vital"
+character_id = "aegis"
+behavior = 11
+description = "Cria círculo sagrado que cura HP e restaura energia sua e de todos os aliados na área."
+cooldown = 12.0
+duration = 4.0
+radius = 84.0
+damage = 0
+heal_amount = 3
+unlocked_by_default = false
+unlock_cost = 90
+icon_path = "res://assets/ui/icons_skills/vital_sanctuary.png"
+accent_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+sfx_name = "heal"

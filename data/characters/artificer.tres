@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/character_data.gd" id="1_f5cm4"]
+
+[resource]
+script = ExtResource("1_f5cm4")
+id = "artificer"
+display_name = "Bram"
+title = "Artificer"
+archetype = "Engenheiro"
+lore = "Inventor pragmático que constrói torres autônomas e drones de suporte sob fogo pesado."
+accent_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+max_armor = 6
+move_speed = 110.0
+base_crit_chance = 0.06
+starter_weapon_id = "assault_carbine"
+skill_ids = PackedStringArray("auto_turret", "sentinel_drone")
+passive_id = "fireproof_suit"
+passive_name = "Traje Ignífugo"
+passive_description = "Imunidade a fogo, armadilhas de chão e dano próprio de explosões."
+unlock_cost = 140
+sprite_dir = "res://assets/characters/artificer"

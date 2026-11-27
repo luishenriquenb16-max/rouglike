@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_tgatc"]
+
+[resource]
+script = ExtResource("1_tgatc")
+id = "laser_sentinel"
+display_name = "Sentinela Laser"
+biome_id = "citadel"
+ai_type = 8
+max_hp = 40
+damage = 4
+move_speed = 56.0
+attack_range = 240.0
+preferred_distance = 150.0
+attack_cooldown = 2.2
+telegraph_time = 0.75
+projectile_speed = 0.0
+collision_radius = 7.0
+coin_min = 6
+coin_max = 9
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/citadel/laser_sentinel"
+threat_weight = 3

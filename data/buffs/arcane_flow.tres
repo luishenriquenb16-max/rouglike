@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_sc7lu"]
+
+[resource]
+script = ExtResource("1_sc7lu")
+id = "arcane_flow"
+display_name = "Fluxo Arcano"
+category = "Energia"
+description = "+60 Energia Máxima e +50% energia de orbes."
+icon_path = "res://assets/ui/icons_buffs/arcane_flow.png"
+synergy_tag = "energy"
+bonus_max_energy = 60
+orb_energy_pct = 0.5

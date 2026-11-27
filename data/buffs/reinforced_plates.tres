@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_3ufqy"]
+
+[resource]
+script = ExtResource("1_3ufqy")
+id = "reinforced_plates"
+display_name = "Placas Reforçadas"
+category = "Sobrevivência"
+description = "+2 Armadura Máxima e regeneração 25% mais rápida."
+icon_path = "res://assets/ui/icons_buffs/reinforced_plates.png"
+synergy_tag = "shield"
+bonus_max_armor = 2
+armor_regen_speed_pct = 0.25

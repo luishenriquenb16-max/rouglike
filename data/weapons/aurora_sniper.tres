@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_tkouw"]
+
+[resource]
+script = ExtResource("1_tkouw")
+id = "aurora_sniper"
+display_name = "Sniper Aurora"
+category = 4
+rarity = 2
+description = "Alta chance crítica e perfura 1 inimigo."
+damage = 24
+fire_rate = 0.9
+magazine_size = 5
+energy_cost = 3
+reload_time = 1.6
+projectile_speed = 720.0
+attack_range = 640.0
+spread_degrees = 0.5
+crit_chance = 0.35
+charge_time = 0.65
+pierce_count = 1
+sprite_path = "res://assets/weapons/snipers/aurora_sniper.png"
+projectile_sprite_path = "res://assets/projectiles/sniper_beam.png"
+projectile_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+sfx_fire = "sniper"
+shop_price = 72

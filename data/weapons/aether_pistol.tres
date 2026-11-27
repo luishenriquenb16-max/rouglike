@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_7xhic"]
+
+[resource]
+script = ExtResource("1_7xhic")
+id = "aether_pistol"
+display_name = "Pistola Aether"
+description = "Pistola confiável sem custo de energia."
+fire_rate = 3.8
+magazine_size = 12
+reload_time = 0.9
+crit_chance = 0.1
+charge_time = 0.65
+sprite_path = "res://assets/weapons/pistols/aether_pistol.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_gold.png"
+projectile_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+shop_price = 25

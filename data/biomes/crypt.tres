@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/biome_data.gd" id="1_57f80"]
+
+[resource]
+script = ExtResource("1_57f80")
+id = "crypt"
+display_name = "Cripta de Obsidiana"
+tileset_dir = "res://assets/tilesets/crypt"
+ambient_color = Color(0.84, 0.8, 0.96, 1)
+floor_tint = Color(0.16470589, 0.13333334, 0.21960784, 1)
+wall_tint = Color(0.2901961, 0.23137255, 0.4, 1)
+accent_glow = Color(0.54509807, 0.36078432, 0.9647059, 1)
+enemy_ids = PackedStringArray("skeleton_acolyte", "bone_archer", "aether_cultist", "volatile_slime")
+boss_id = "crowned_specter"

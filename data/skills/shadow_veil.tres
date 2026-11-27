@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_7jcvy"]
+
+[resource]
+script = ExtResource("1_7jcvy")
+id = "shadow_veil"
+display_name = "Véu Sombrio"
+character_id = "phantom"
+behavior = 6
+description = "Fica invisível ganhando velocidade; o próximo ataque causa crítico garantido (2.5x)."
+cooldown = 7.5
+duration = 3.5
+radius = 48.0
+damage = 18
+unlock_cost = 0
+icon_path = "res://assets/ui/icons_skills/shadow_veil.png"
+accent_color = Color(0.7529412, 0.5176471, 0.9882353, 1)

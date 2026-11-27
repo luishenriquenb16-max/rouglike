@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_2dlfs"]
+
+[resource]
+script = ExtResource("1_2dlfs")
+id = "core_summoner"
+display_name = "Invocador de Núcleo"
+biome_id = "citadel"
+ai_type = 9
+max_hp = 46
+damage = 3
+move_speed = 44.0
+attack_range = 210.0
+preferred_distance = 145.0
+attack_cooldown = 2.6
+telegraph_time = 0.55
+projectile_speed = 155.0
+collision_radius = 7.0
+coin_min = 6
+coin_max = 10
+energy_orbs = 3
+sprite_dir = "res://assets/enemies/citadel/core_summoner"
+threat_weight = 3

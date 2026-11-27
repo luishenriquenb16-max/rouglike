@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_2ogry"]
+
+[resource]
+script = ExtResource("1_2ogry")
+id = "trap_immunity"
+display_name = "Passos Blindados"
+category = "Sobrevivência"
+rarity = 1
+description = "Imunidade a espinhos e dano de contato."
+icon_path = "res://assets/ui/icons_buffs/trap_immunity.png"
+synergy_tag = "shield"
+trap_and_contact_immune = true

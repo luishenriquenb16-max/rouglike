@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_vkpqu"]
+
+[resource]
+script = ExtResource("1_vkpqu")
+id = "aether_cultist"
+display_name = "Cultista de Aether"
+ai_type = 2
+max_hp = 24
+move_speed = 46.0
+attack_range = 185.0
+preferred_distance = 120.0
+attack_cooldown = 2.0
+telegraph_time = 0.5
+projectile_speed = 145.0
+coin_min = 3
+coin_max = 5
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/crypt/aether_cultist"
+threat_weight = 2

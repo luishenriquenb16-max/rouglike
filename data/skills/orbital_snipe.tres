@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_hp07s"]
+
+[resource]
+script = ExtResource("1_hp07s")
+id = "orbital_snipe"
+display_name = "Tiro Orbital"
+character_id = "deadeye"
+behavior = 3
+description = "Dispara feixe de precisão de crítico garantido atravessando todos os inimigos em linha."
+cooldown = 8.0
+duration = 0.3
+radius = 420.0
+damage = 45
+unlocked_by_default = false
+unlock_cost = 80
+icon_path = "res://assets/ui/icons_skills/orbital_snipe.png"
+accent_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+sfx_name = "railgun"

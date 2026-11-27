@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_h5i46"]
+
+[resource]
+script = ExtResource("1_h5i46")
+id = "focused_mind"
+display_name = "Mente Concentrada"
+category = "Habilidade"
+rarity = 1
+description = "-20% Tempo de Recarga das habilidades."
+icon_path = "res://assets/ui/icons_buffs/focused_mind.png"
+synergy_tag = "cooldown"
+cooldown_reduction_pct = 0.2

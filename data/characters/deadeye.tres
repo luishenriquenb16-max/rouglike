@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/character_data.gd" id="1_ua405"]
+
+[resource]
+script = ExtResource("1_ua405")
+id = "deadeye"
+display_name = "Lyra"
+title = "Deadeye"
+archetype = "Atirador"
+lore = "Caçadora de relíquias com precisão letal e reflexos calibrados por lentes de Aether."
+accent_color = Color(0.13333334, 0.77254903, 0.36862746, 1)
+move_speed = 118.0
+base_crit_chance = 0.15
+skill_ids = PackedStringArray("piercing_barrage", "orbital_snipe")
+passive_id = "cold_aim"
+passive_name = "Mira Fria"
+passive_description = "+15% chance de crítico e projéteis 20% mais velozes e precisos."
+unlocked_by_default = true
+unlock_cost = 0
+sprite_dir = "res://assets/characters/deadeye"

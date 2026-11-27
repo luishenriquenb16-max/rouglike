@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_1v8n1"]
+
+[resource]
+script = ExtResource("1_1v8n1")
+id = "crystal_crossbow"
+display_name = "Besta de Cristal"
+category = 9
+fire_mode = 3
+rarity = 4
+description = "Besta carregável de alta penetração com estilhaço glacial."
+damage = 26
+fire_rate = 1.4
+energy_cost = 2
+reload_time = 0.0
+projectile_speed = 600.0
+attack_range = 520.0
+spread_degrees = 1.0
+crit_chance = 0.3
+charge_time = 0.55
+pierce_count = 3
+element = 2
+element_chance = 0.45
+sprite_path = "res://assets/weapons/special/crystal_crossbow.png"
+projectile_sprite_path = "res://assets/projectiles/crystal_bolt.png"
+projectile_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+sfx_fire = "sniper"
+shop_price = 120

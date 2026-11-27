@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_7iqjw"]
+
+[resource]
+script = ExtResource("1_7iqjw")
+id = "volatile_slime"
+display_name = "Slime Volátil"
+ai_type = 3
+max_hp = 22
+damage = 3
+move_speed = 66.0
+attack_range = 28.0
+preferred_distance = 12.0
+attack_cooldown = 1.3
+telegraph_time = 0.35
+projectile_speed = 130.0
+collision_radius = 7.0
+coin_min = 3
+coin_max = 5
+sprite_dir = "res://assets/enemies/crypt/volatile_slime"
+threat_weight = 2

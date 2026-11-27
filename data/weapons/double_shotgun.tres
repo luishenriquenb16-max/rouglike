@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_2fnwr"]
+
+[resource]
+script = ExtResource("1_2fnwr")
+id = "double_shotgun"
+display_name = "Escopeta Cano Duplo"
+category = 3
+description = "Cone devastador de 6 projéteis com forte empurrão."
+damage = 5
+fire_rate = 1.3
+magazine_size = 6
+energy_cost = 2
+reload_time = 1.4
+projectile_speed = 390.0
+attack_range = 210.0
+spread_degrees = 26.0
+knockback = 135.0
+pellets = 6
+charge_time = 0.65
+sprite_path = "res://assets/weapons/shotguns/double_shotgun.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_heavy.png"
+projectile_color = Color(0.9607843, 0.61960787, 0.043137256, 1)
+sfx_fire = "shotgun"
+shop_price = 38

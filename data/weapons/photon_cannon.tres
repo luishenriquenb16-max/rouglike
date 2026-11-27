@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_w62m1"]
+
+[resource]
+script = ExtResource("1_w62m1")
+id = "photon_cannon"
+display_name = "Canhão de Fótons"
+category = 5
+fire_mode = 6
+rarity = 4
+description = "Feixe contínuo de altíssima intensidade que atravessa inimigos."
+damage = 5
+fire_rate = 7.5
+energy_cost = 1
+reload_time = 0.0
+projectile_speed = 999.0
+attack_range = 460.0
+spread_degrees = 0.0
+crit_chance = 0.18
+charge_time = 0.65
+bounce_count = 1
+element = 1
+element_chance = 0.2
+sprite_path = "res://assets/weapons/energy/photon_cannon.png"
+projectile_sprite_path = "res://assets/projectiles/sniper_beam.png"
+projectile_color = Color(0.99607843, 0.9411765, 0.5411765, 1)
+sfx_fire = "laser"
+shop_price = 125

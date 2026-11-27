@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/character_data.gd" id="1_ew2q7"]
+
+[resource]
+script = ExtResource("1_ew2q7")
+id = "aegis"
+display_name = "Sera"
+title = "Aegis"
+archetype = "Guardião"
+lore = "Paladina solar dedicada a erguer barreiras impenetráveis e restaurar aliados na batalha."
+accent_color = Color(0.9843137, 0.7490196, 0.14117648, 1)
+max_hp = 7
+max_armor = 8
+max_energy = 180
+move_speed = 108.0
+starter_weapon_id = "seismic_hammer"
+skill_ids = PackedStringArray("sanctuary_dome", "vital_sanctuary")
+passive_id = "solar_oath"
+passive_name = "Juramento Solar"
+passive_description = "Ressuscita aliados 50% mais rápido e concede escudo temporário ao aliado revivido."
+unlock_cost = 150
+sprite_dir = "res://assets/characters/aegis"

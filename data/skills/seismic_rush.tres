@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_hujd4"]
+
+[resource]
+script = ExtResource("1_hujd4")
+id = "seismic_rush"
+display_name = "Investida Sísmica"
+character_id = "vanguard"
+description = "Avança rapidamente na direção da mira causando dano, empurrão e apagando projéteis frontais."
+cooldown = 5.0
+duration = 0.45
+radius = 56.0
+damage = 22
+unlock_cost = 0
+icon_path = "res://assets/ui/icons_skills/seismic_rush.png"
+accent_color = Color(0.9372549, 0.26666668, 0.26666668, 1)

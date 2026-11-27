@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_ocu4f"]
+
+[resource]
+script = ExtResource("1_ocu4f")
+id = "twin_sync_pistols"
+display_name = "Gêmeas Síncronas"
+fire_mode = 1
+rarity = 2
+description = "Dispara dois projéteis sincronizados por tiro."
+damage = 5
+fire_rate = 4.5
+magazine_size = 16
+energy_cost = 1
+reload_time = 1.1
+projectile_speed = 440.0
+attack_range = 320.0
+spread_degrees = 7.0
+crit_chance = 0.12
+pellets = 2
+charge_time = 0.65
+sprite_path = "res://assets/weapons/pistols/twin_sync_pistols.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_gold.png"
+projectile_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+shop_price = 58

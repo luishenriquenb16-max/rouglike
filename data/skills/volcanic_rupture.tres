@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_kkv15"]
+
+[resource]
+script = ExtResource("1_kkv15")
+id = "volcanic_rupture"
+display_name = "Ruptura Vulcânica"
+character_id = "vanguard"
+behavior = 1
+description = "Golpeia o solo gerando explosão flamejante em área que queima e empurra inimigos."
+cooldown = 7.0
+duration = 0.25
+radius = 96.0
+damage = 30
+unlocked_by_default = false
+unlock_cost = 80
+icon_path = "res://assets/ui/icons_skills/volcanic_rupture.png"
+accent_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+sfx_name = "explosion"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_7dg35"]
+
+[resource]
+script = ExtResource("1_7dg35")
+id = "ricochet_rounds"
+display_name = "Projéteis Ricochete"
+category = "Arma"
+rarity = 2
+description = "Projéteis e lasers rebatem +1x adicional nas paredes."
+icon_path = "res://assets/ui/icons_buffs/ricochet_rounds.png"
+synergy_tag = "ricochet"
+extra_bounces = 1

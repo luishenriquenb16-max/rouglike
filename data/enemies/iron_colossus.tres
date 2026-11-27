@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_odcn2"]
+
+[resource]
+script = ExtResource("1_odcn2")
+id = "iron_colossus"
+display_name = "Colosso Blindado"
+biome_id = "citadel"
+ai_type = 10
+max_hp = 72
+max_armor = 16
+damage = 4
+move_speed = 42.0
+attack_range = 130.0
+preferred_distance = 55.0
+attack_cooldown = 2.0
+telegraph_time = 0.6
+projectile_speed = 145.0
+collision_radius = 11.0
+coin_min = 8
+coin_max = 12
+energy_orbs = 3
+sprite_dir = "res://assets/enemies/citadel/iron_colossus"
+threat_weight = 4

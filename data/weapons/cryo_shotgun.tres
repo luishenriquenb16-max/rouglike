@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_0x03m"]
+
+[resource]
+script = ExtResource("1_0x03m")
+id = "cryo_shotgun"
+display_name = "Escopeta Criogênica"
+category = 3
+rarity = 2
+description = "Dispara estilhaços de gelo que congelam alvos."
+fire_rate = 1.5
+magazine_size = 8
+energy_cost = 3
+reload_time = 1.4
+projectile_speed = 400.0
+attack_range = 230.0
+spread_degrees = 22.0
+crit_chance = 0.15
+pellets = 5
+charge_time = 0.65
+element = 2
+element_chance = 0.35
+sprite_path = "res://assets/weapons/shotguns/cryo_shotgun.png"
+projectile_sprite_path = "res://assets/projectiles/pellet_ice.png"
+projectile_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+sfx_fire = "shotgun"
+shop_price = 68

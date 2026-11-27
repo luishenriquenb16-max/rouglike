@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/character_data.gd" id="1_3ki2i"]
+
+[resource]
+script = ExtResource("1_3ki2i")
+id = "vanguard"
+display_name = "Kael"
+title = "Vanguard"
+archetype = "Guerreiro"
+lore = "Veterano da Guarda de Ferro que empunha aço contra hordas arcanas na linha de frente."
+accent_color = Color(0.23137255, 0.50980395, 0.9647059, 1)
+max_hp = 8
+max_armor = 6
+max_energy = 160
+move_speed = 112.0
+starter_weapon_id = "iron_saber"
+skill_ids = PackedStringArray("seismic_rush", "volcanic_rupture")
+passive_id = "iron_skin"
+passive_name = "Pele de Aço"
+passive_description = "+0.4s de invulnerabilidade ao quebrar armadura e resistência a empurrão."
+unlocked_by_default = true
+unlock_cost = 0
+sprite_dir = "res://assets/characters/vanguard"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_pwnm7"]
+
+[resource]
+script = ExtResource("1_pwnm7")
+id = "sanctuary_dome"
+display_name = "Domo Protetor"
+character_id = "aegis"
+behavior = 10
+description = "Ergue cúpula que bloqueia projéteis inimigos e acelera a armadura dos aliados dentro."
+cooldown = 10.0
+duration = 5.0
+radius = 72.0
+damage = 0
+unlock_cost = 0
+icon_path = "res://assets/ui/icons_skills/sanctuary_dome.png"
+accent_color = Color(0.3764706, 0.64705884, 0.98039216, 1)

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_yx7re"]
+
+[resource]
+script = ExtResource("1_yx7re")
+id = "piercing_barrage"
+display_name = "Rajada Perfurante"
+character_id = "deadeye"
+behavior = 2
+description = "Dispara leque de 5 projéteis rápidos perfurantes que ricocheteiam e marcam alvos."
+duration = 0.5
+radius = 240.0
+damage = 12
+unlock_cost = 0
+icon_path = "res://assets/ui/icons_skills/piercing_barrage.png"
+accent_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+sfx_name = "rifle"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_clg6r"]
+
+[resource]
+script = ExtResource("1_clg6r")
+id = "cobalt_railgun"
+display_name = "Railgun de Cobalto"
+category = 4
+fire_mode = 3
+rarity = 3
+description = "Carregável; perfura múltiplos inimigos com Choque."
+damage = 36
+fire_rate = 0.8
+energy_cost = 6
+reload_time = 0.9
+projectile_speed = 820.0
+attack_range = 680.0
+spread_degrees = 0.0
+crit_chance = 0.3
+charge_time = 0.75
+pierce_count = 5
+element = 3
+element_chance = 0.5
+sprite_path = "res://assets/weapons/snipers/cobalt_railgun.png"
+projectile_sprite_path = "res://assets/projectiles/sniper_beam.png"
+projectile_color = Color(0.13333334, 0.827451, 0.93333334, 1)
+sfx_fire = "railgun"
+shop_price = 98

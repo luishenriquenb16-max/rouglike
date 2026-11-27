@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_4uwtn"]
+
+[resource]
+script = ExtResource("1_4uwtn")
+id = "starlight_staff"
+display_name = "Cajado das Estrelas"
+category = 6
+rarity = 1
+description = "Lança 3 orbes estelares teleguiados."
+damage = 7
+fire_rate = 1.9
+energy_cost = 3
+reload_time = 0.0
+projectile_speed = 340.0
+attack_range = 380.0
+spread_degrees = 18.0
+crit_chance = 0.12
+pellets = 3
+charge_time = 0.65
+homing_strength = 4.2
+sprite_path = "res://assets/weapons/magic/starlight_staff.png"
+projectile_sprite_path = "res://assets/projectiles/star_orb.png"
+projectile_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+sfx_fire = "magic"
+shop_price = 48

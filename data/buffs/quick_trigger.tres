@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_0l6lq"]
+
+[resource]
+script = ExtResource("1_0l6lq")
+id = "quick_trigger"
+display_name = "Gatilho Veloz"
+rarity = 1
+description = "+18% Velocidade de Disparo."
+icon_path = "res://assets/ui/icons_buffs/quick_trigger.png"
+synergy_tag = "firerate"
+fire_rate_pct = 0.18

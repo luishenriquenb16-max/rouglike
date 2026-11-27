@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_wg0st"]
+
+[resource]
+script = ExtResource("1_wg0st")
+id = "third_holster"
+display_name = "Terceiro Coldre"
+category = "Inventário"
+rarity = 3
+description = "Permite carregar 3 armas simultaneamente."
+icon_path = "res://assets/ui/icons_buffs/third_holster.png"
+synergy_tag = "weapon"
+extra_weapon_slots = 1

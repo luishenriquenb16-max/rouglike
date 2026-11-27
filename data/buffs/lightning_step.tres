@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_edb8b"]
+
+[resource]
+script = ExtResource("1_edb8b")
+id = "lightning_step"
+display_name = "Passo Relâmpago"
+category = "Mobilidade"
+description = "+15% Velocidade de Movimento."
+icon_path = "res://assets/ui/icons_buffs/lightning_step.png"
+synergy_tag = "mobility"
+move_speed_pct = 0.15

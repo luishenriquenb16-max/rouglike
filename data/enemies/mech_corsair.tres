@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_i1gg6"]
+
+[resource]
+script = ExtResource("1_i1gg6")
+id = "mech_corsair"
+display_name = "Corsário Mecânico"
+biome_id = "bay"
+ai_type = 4
+max_hp = 34
+max_armor = 6
+damage = 3
+move_speed = 60.0
+attack_range = 110.0
+preferred_distance = 48.0
+attack_cooldown = 1.5
+telegraph_time = 0.4
+projectile_speed = 175.0
+collision_radius = 7.0
+coin_min = 4
+coin_max = 6
+sprite_dir = "res://assets/enemies/bay/mech_corsair"
+threat_weight = 2

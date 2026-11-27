@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_ugtky"]
+
+[resource]
+script = ExtResource("1_ugtky")
+id = "volt_siren"
+display_name = "Sereia Elétrica"
+biome_id = "bay"
+ai_type = 7
+max_hp = 28
+damage = 3
+move_speed = 72.0
+attack_range = 175.0
+preferred_distance = 105.0
+attack_cooldown = 1.7
+projectile_speed = 195.0
+coin_min = 5
+coin_max = 8
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/bay/volt_siren"
+threat_weight = 2

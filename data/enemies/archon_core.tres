@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_nrs0a"]
+
+[resource]
+script = ExtResource("1_nrs0a")
+id = "archon_core"
+display_name = "Núcleo Arconte"
+biome_id = "citadel"
+ai_type = 13
+is_boss = true
+max_hp = 720
+max_armor = 60
+damage = 4
+move_speed = 48.0
+attack_range = 310.0
+preferred_distance = 130.0
+attack_cooldown = 1.7
+telegraph_time = 0.65
+collision_radius = 22.0
+coin_min = 75
+coin_max = 95
+energy_orbs = 16
+crystal_reward = 85
+sprite_dir = "res://assets/bosses/archon_core"
+threat_weight = 10

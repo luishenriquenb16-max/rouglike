@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_jkrnt"]
+
+[resource]
+script = ExtResource("1_jkrnt")
+id = "storm_scepter"
+display_name = "Cetro da Tempestade"
+category = 6
+rarity = 3
+description = "Dispara relâmpago em cadeia atingindo até 4 inimigos."
+damage = 12
+fire_rate = 1.8
+energy_cost = 4
+reload_time = 0.0
+projectile_speed = 480.0
+attack_range = 400.0
+spread_degrees = 2.0
+crit_chance = 0.18
+charge_time = 0.65
+chain_lightning_targets = 4
+element = 3
+element_chance = 0.65
+sprite_path = "res://assets/weapons/magic/storm_scepter.png"
+projectile_sprite_path = "res://assets/projectiles/lightning_bolt.png"
+projectile_color = Color(0.99215686, 0.8784314, 0.2784314, 1)
+sfx_fire = "magic"
+shop_price = 92

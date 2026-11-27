@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/biome_data.gd" id="1_lrqs3"]
+
+[resource]
+script = ExtResource("1_lrqs3")
+id = "bay"
+display_name = "Baía dos Autômatos"
+world_index = 2
+music_track = "bay"
+tileset_dir = "res://assets/tilesets/bay"
+ambient_color = Color(0.82, 0.9, 0.98, 1)
+floor_tint = Color(0.13333334, 0.2, 0.26666668, 1)
+wall_tint = Color(0.29411766, 0.38431373, 0.47058824, 1)
+accent_glow = Color(0.21960784, 0.7411765, 0.972549, 1)
+enemy_ids = PackedStringArray("mech_corsair", "deck_bomber", "watch_turret", "volt_siren")
+boss_id = "iron_corsair"

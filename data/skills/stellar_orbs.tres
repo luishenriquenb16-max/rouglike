@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_o3ks8"]
+
+[resource]
+script = ExtResource("1_o3ks8")
+id = "stellar_orbs"
+display_name = "Orbes Estelares"
+character_id = "arcanist"
+behavior = 5
+description = "Invoca 3 estrelas orbitais que atacam em sincronia com seus disparos e ampliam sua arma."
+cooldown = 8.0
+duration = 7.0
+radius = 44.0
+damage = 10
+unlocked_by_default = false
+unlock_cost = 90
+icon_path = "res://assets/ui/icons_skills/stellar_orbs.png"
+accent_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+sfx_name = "magic"

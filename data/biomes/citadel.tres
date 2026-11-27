@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/biome_data.gd" id="1_cjmeu"]
+
+[resource]
+script = ExtResource("1_cjmeu")
+id = "citadel"
+display_name = "Cidadela de Aether"
+world_index = 3
+music_track = "citadel"
+tileset_dir = "res://assets/tilesets/citadel"
+ambient_color = Color(0.8, 0.92, 0.96, 1)
+floor_tint = Color(0.12156863, 0.14901961, 0.2, 1)
+wall_tint = Color(0.25882354, 0.3137255, 0.4, 1)
+accent_glow = Color(0.13333334, 0.827451, 0.93333334, 1)
+enemy_ids = PackedStringArray("laser_sentinel", "core_summoner", "iron_colossus")
+boss_id = "archon_core"

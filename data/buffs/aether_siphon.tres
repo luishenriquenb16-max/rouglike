@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_55pgs"]
+
+[resource]
+script = ExtResource("1_55pgs")
+id = "aether_siphon"
+display_name = "Sifão de Aether"
+category = "Cura"
+rarity = 3
+description = "A cada 10 abates, recupera +1 HP e +15 Energia."
+icon_path = "res://assets/ui/icons_buffs/aether_siphon.png"
+synergy_tag = "vitality"
+siphon_on_kills = true

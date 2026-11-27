@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/skill_data.gd" id="1_10ot8"]
+
+[resource]
+script = ExtResource("1_10ot8")
+id = "dimensional_blink"
+display_name = "Salto Dimensional"
+character_id = "phantom"
+behavior = 7
+description = "Teletransporta instantaneamente na direção da mira cortando inimigos na chegada."
+cooldown = 5.5
+duration = 0.2
+radius = 130.0
+damage = 24
+unlocked_by_default = false
+unlock_cost = 90
+icon_path = "res://assets/ui/icons_skills/dimensional_blink.png"
+accent_color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+sfx_name = "portal"

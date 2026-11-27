@@ -1,0 +1,56 @@
+; Engine configuration file.
+; Project: Aether Crypt — Action Roguelike PC + Multiplayer LAN
+
+config_version=5
+
+[application]
+
+config/name="Aether Crypt"
+config/description="Action-roguelike top-down em pixel art para PC com Multiplayer Cooperativo LAN (2-4 jogadores)."
+run/main_scene="res://src/ui/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[autoload]
+
+EventBus="*res://src/autoload/event_bus.gd"
+SaveManager="*res://src/autoload/save_manager.gd"
+InputConfigManager="*res://src/autoload/input_config_manager.gd"
+AudioManager="*res://src/autoload/audio_manager.gd"
+ContentDB="*res://src/autoload/content_db.gd"
+LanDiscovery="*res://src/autoload/lan_discovery.gd"
+NetworkManager="*res://src/autoload/network_manager.gd"
+GameManager="*res://src/autoload/game_manager.gd"
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=270
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[layer_names]
+
+2d_physics/layer_1="walls"
+2d_physics/layer_2="obstacles"
+2d_physics/layer_3="players"
+2d_physics/layer_4="enemies"
+2d_physics/layer_5="player_projectiles"
+2d_physics/layer_6="enemy_projectiles"
+2d_physics/layer_7="pickups"
+2d_physics/layer_8="hazards"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.06, 0.05, 0.09, 1)

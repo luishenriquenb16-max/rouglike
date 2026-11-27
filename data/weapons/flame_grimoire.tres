@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_6xjtk"]
+
+[resource]
+script = ExtResource("1_6xjtk")
+id = "flame_grimoire"
+display_name = "Grimório de Chamas"
+category = 6
+fire_mode = 1
+rarity = 2
+description = "Bola de fogo explosiva que incendeia o chão."
+damage = 10
+fire_rate = 2.4
+energy_cost = 3
+reload_time = 0.0
+projectile_speed = 310.0
+spread_degrees = 6.0
+crit_chance = 0.14
+charge_time = 0.65
+explosion_radius = 32.0
+leaves_fire_pool = true
+element = 1
+element_chance = 0.6
+sprite_path = "res://assets/weapons/magic/flame_grimoire.png"
+projectile_sprite_path = "res://assets/projectiles/fireball.png"
+projectile_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+sfx_fire = "magic"
+shop_price = 64

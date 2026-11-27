@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_h1mnb"]
+
+[resource]
+script = ExtResource("1_h1mnb")
+id = "eagle_eye"
+display_name = "Olho de Águia"
+rarity = 1
+description = "+12% Crítico e -35% dispersão."
+icon_path = "res://assets/ui/icons_buffs/eagle_eye.png"
+synergy_tag = "crit"
+crit_chance_add = 0.12
+spread_mult = 0.65

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuffData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/buff_data.gd" id="1_nbx1g"]
+
+[resource]
+script = ExtResource("1_nbx1g")
+id = "iron_vitality"
+display_name = "Vitalidade Férrea"
+category = "Sobrevivência"
+description = "+4 Vida Máxima e cura +4 HP."
+icon_path = "res://assets/ui/icons_buffs/iron_vitality.png"
+synergy_tag = "vitality"
+bonus_max_hp = 4
