@@ -254,7 +254,7 @@ func _test_live_scenes_and_combat() -> void:
 	_assert(not specter.is_intangible, "Crowned Specter exits intangibility cleanly after dash (~0.85s)")
 	specter.apply_hit({"damage": 9999, "is_crit": true, "knockback": Vector2.ZERO, "attacker_peer_id": 1})
 	await tree.process_frame
-	_assert(specter.health.is_dead, "Crowned Specter can be damaged and killed after reappearing")
+	_assert(not is_instance_valid(specter), "Crowned Specter can be damaged and killed after reappearing")
 
 	# Regression Test 2: Solo player death freezes movement & triggers Run Summary defeat screen
 	var defeat_fired := [false]
