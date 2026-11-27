@@ -106,6 +106,7 @@ func setup(p_peer_id: int, p_name: String, p_char_id: String, p_skill_id: String
 	health.armor_broken.connect(_on_armor_broken)
 	health.armor_regenerated.connect(func() -> void: AudioManager.play_sfx("armor_regen", 0.05, -7.0))
 	health.downed_state_changed.connect(_on_downed_changed)
+	health.died.connect(_on_died)
 
 	status_effects = StatusEffectComponent.new()
 	add_child(status_effects)
@@ -343,7 +344,11 @@ func _simulate_host_tick(delta: float) -> void:
 	var interact_held: bool = bool(remote_input.get("interact_held", false))
 
 	# Movement execution
-	if _seismic_rush_timer > 0.0:
+	if health.is_dead:
+		_seismic_rush_timer = 0.0
+		_dash_timer = 0.0
+		velocity = Vector2.ZERO
+	elif _seismic_rush_timer > 0.0:
 		_seismic_rush_timer -= delta
 		velocity = _seismic_rush_dir * 320.0
 		move_and_slide()
@@ -389,6 +394,8 @@ func _simulate_host_tick(delta: float) -> void:
 			_rpc_sync_state.rpc(global_position, aim_angle, String(_current_anim), is_invisible, health.hp, health.max_hp, health.armor, health.max_armor, health.energy, health.max_energy, health.is_downed, health.revive_progress, skill_cd)
 
 func _effective_move_speed() -> float:
+	if health.is_dead:
+		return 0.0
 	if health.is_downed:
 		return char_data.move_speed * 0.25
 	var sp := char_data.move_speed * stats.move_speed_mult * status_effects.get_speed_multiplier()
@@ -853,6 +860,19 @@ func _on_downed_changed(downed: bool) -> void:
 		EventBus.floating_text.emit(global_position, "CAÍDO!", Color("#F43F5E"))
 	EventBus.player_downed_changed.emit(peer_id, downed, health.revive_progress)
 
+func _on_died() -> void:
+	_reloading = false
+	_charging = false
+	_burst_remaining = 0
+	_dash_timer = 0.0
+	_seismic_rush_timer = 0.0
+	velocity = Vector2.ZERO
+	_current_anim = &"death"
+	if _sprite != null and _sprite.sprite_frames.has_animation(&"death"):
+		_sprite.play(&"death")
+	EventBus.floating_text.emit(global_position, "VOCÊ MORREU!", Color("#F43F5E"))
+	EventBus.player_downed_changed.emit(peer_id, true, 0.0)
+
 # --- Visuals & Prompts ---
 func _refresh_weapon_visual() -> void:
 	var w := get_active_weapon()
@@ -990,6 +1010,7 @@ func _rpc_sync_state(pos: Vector2, aim: float, anim: String, invis: bool, hp: in
 	health.energy = en
 	health.max_energy = men
 	health.is_downed = downed
+	health.is_dead = (hp <= 0 and not downed)
 	health.revive_progress = rev
 	skill_cd = sk_cd
 	if changed:

@@ -13,6 +13,7 @@ var health: HealthComponent
 var status_effects: StatusEffectComponent
 
 var is_intangible: bool = false
+var _intangible_timer: float = 0.0
 var boss_phase: int = 1
 var _state: String = "CHASE" # CHASE, TELEGRAPH, ATTACK, RECOVER, PHASE_DASH
 var _state_timer: float = 0.0
@@ -120,6 +121,17 @@ func _physics_process(delta: float) -> void:
 
 	status_effects.tick(delta)
 	_atk_cd = maxf(0.0, _atk_cd - delta)
+
+	# Hard failsafe: boss/enemy can NEVER remain intangible indefinitely
+	if is_intangible:
+		_intangible_timer -= delta
+		if _intangible_timer <= 0.0:
+			is_intangible = false
+			if _state == "PHASE_DASH":
+				_state = "RECOVER"
+				_state_timer = 0.65
+			if _proj_parent != null:
+				VfxSpawner.spawn_anim(_proj_parent, "magic_cast", global_position, 0.0, Color("#C084FC"), 1.0)
 
 	if _knockback_vel.length() > 2.0:
 		_knockback_vel = _knockback_vel.lerp(Vector2.ZERO, clampf(delta * 10.0, 0.0, 1.0))
@@ -297,8 +309,10 @@ func _tick_boss_ai(delta: float, target: Node2D) -> void:
 		move_and_slide()
 		if _state_timer <= 0.0:
 			is_intangible = false
+			_intangible_timer = 0.0
 			_state = "RECOVER"
-			_state_timer = 0.6
+			_state_timer = 0.65
+			_play_anim(&"recover")
 		return
 
 	if _state == "TELEGRAPH":
@@ -306,9 +320,10 @@ func _tick_boss_ai(delta: float, target: Node2D) -> void:
 		velocity = Vector2.ZERO
 		if _state_timer <= 0.0:
 			_execute_boss_pattern(target, dir)
-			_state = "RECOVER"
-			_state_timer = maxf(0.45, 1.15 - 0.22 * float(boss_phase - 1))
-			_play_anim(&"recover")
+			if _state == "TELEGRAPH":
+				_state = "RECOVER"
+				_state_timer = maxf(0.45, 1.15 - 0.22 * float(boss_phase - 1))
+				_play_anim(&"recover")
 		return
 
 	if _state == "RECOVER":
@@ -342,6 +357,7 @@ func _execute_boss_pattern(target: Node2D, dir: Vector2) -> void:
 			if pat == 0:
 				# Ghost phasing reposition + ring on arrival (like video 00:40-00:46!)
 				is_intangible = true
+				_intangible_timer = 0.85
 				_state = "PHASE_DASH"
 				_state_timer = 0.85
 				BulletPatternEmitter.fire_ring(_proj_parent, global_position, 10 + boss_phase * 2, pspd * 0.85, data.damage, _spiral_angle, true)

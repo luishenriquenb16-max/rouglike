@@ -674,6 +674,8 @@ func _on_peer_left_midgame(peer_id: int, _pname: String) -> void:
 	_pending_buff_peers.erase(peer_id)
 	if NetworkManager.is_host() and _transitioning and _pending_buff_peers.is_empty():
 		_advance_floor_all_peers()
+	elif NetworkManager.is_host() and GameManager.run_active:
+		_on_player_downed_changed(peer_id, true, 0.0)
 
 func _trigger_run_end(victory: bool) -> void:
 	if NetworkManager.is_multiplayer_active() and NetworkManager.is_host():

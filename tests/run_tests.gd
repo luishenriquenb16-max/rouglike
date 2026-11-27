@@ -241,6 +241,36 @@ func _test_live_scenes_and_combat() -> void:
 		_assert(boss.boss_phase >= 2, "Boss transitions to Phase 2 under 55%% HP: %s (hp=%d/%d, phase=%d)" % [bid, boss.health.hp, boss.health.max_hp, boss.boss_phase])
 		boss.queue_free()
 
+	# Regression Test 1: Crowned Specter phase dash NEVER stays intangible forever & can be killed
+	pl.is_invisible = false
+	var specter := dr._spawn_enemy_entity("crowned_specter", pl.global_position + Vector2(64, 0), 0, Rect2(-200, -200, 400, 400))
+	specter._boss_pattern_idx = 2 # Next pattern is (2+1)%3 == 0 -> PHASE_DASH intangible!
+	specter._state = "TELEGRAPH"
+	specter._state_timer = 0.01
+	specter._physics_process(0.05)
+	_assert(specter.is_intangible and specter._state == "PHASE_DASH", "Crowned Specter enters temporary PHASE_DASH intangibility")
+	for _step in 25:
+		specter._physics_process(0.05)
+	_assert(not specter.is_intangible, "Crowned Specter exits intangibility cleanly after dash (~0.85s)")
+	specter.apply_hit({"damage": 9999, "is_crit": true, "knockback": Vector2.ZERO, "attacker_peer_id": 1})
+	await tree.process_frame
+	_assert(specter.health.is_dead, "Crowned Specter can be damaged and killed after reappearing")
+
+	# Regression Test 2: Solo player death freezes movement & triggers Run Summary defeat screen
+	var defeat_fired := [false]
+	var on_end := func(v: bool, _s: Dictionary) -> void:
+		if not v:
+			defeat_fired[0] = true
+	EventBus.run_ended.connect(on_end)
+	pl.health.armor = 0
+	pl.health.invuln_timer = 0.0
+	pl.apply_enemy_damage(999, false, false)
+	await tree.process_frame
+	EventBus.run_ended.disconnect(on_end)
+	_assert(pl.health.is_dead and is_equal_approx(pl._effective_move_speed(), 0.0), "Dead solo player has 0 movement speed")
+	_assert(defeat_fired[0] and is_instance_valid(dr.hud._summary_modal), "Solo player death triggers Defeat Summary modal")
+	tree.paused = false
+
 	# Test floor advancement 1-1 -> 3-3 -> Campaign Victory
 	GameManager.world_idx = 1
 	GameManager.floor_idx = 1

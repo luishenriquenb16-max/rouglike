@@ -627,6 +627,8 @@ func _open_buff_modal(buff_ids: Array) -> void:
 func _open_run_summary(victory: bool, summary: Dictionary) -> void:
 	if is_instance_valid(_summary_modal):
 		return
+	if not NetworkManager.is_multiplayer_active():
+		get_tree().paused = true
 	var ov := Control.new()
 	ov.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(ov)
@@ -644,7 +646,8 @@ func _open_run_summary(victory: bool, summary: Dictionary) -> void:
 	p.add_child(vb)
 
 	var t := Label.new()
-	t.text = "VITÓRIA NA CRIPTA!" if victory else "EQUIPE DERROTADA"
+	var defeat_txt := "EQUIPE DERROTADA" if NetworkManager.is_multiplayer_active() else "VOCÊ MORREU!"
+	t.text = "VITÓRIA NA CRIPTA!" if victory else defeat_txt
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_font_size_override("font_size", 13)
 	t.add_theme_color_override("font_color", Color("#FBBF24") if victory else Color("#F43F5E"))
