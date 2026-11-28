@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_133i8"]
+
+[resource]
+script = ExtResource("1_133i8")
+id = "omega_sun_buster"
+display_name = "Aniquilador Solar Ômega"
+category = 5
+subfamily = "Canhão Mítico Solar"
+fire_mode = 3
+rarity = 5
+description = "Carrega um mini-sol sagrado que deixa rastro ardente, apaga balas e detona em supernova!"
+damage = 48
+fire_rate = 0.75
+energy_cost = 8
+reload_time = 0.0
+projectile_speed = 310.0
+attack_range = 460.0
+spread_degrees = 0.0
+crit_chance = 0.3
+charge_time = 0.85
+explosion_radius = 90.0
+field_duration = 2.4
+leaves_damage_trail = true
+multi_elements = PackedInt32Array()
+element = 7
+element_chance = 0.9
+sprite_path = "res://assets/weapons/energy/omega_sun_buster.png"
+projectile_sprite_path = "res://assets/projectiles/holy_bolt.png"
+projectile_color = Color(0.99607843, 0.9411765, 0.5411765, 1)
+sfx_fire = "railgun"
+shop_price = 205

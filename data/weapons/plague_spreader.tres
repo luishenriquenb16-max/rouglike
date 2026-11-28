@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_cd63l"]
+
+[resource]
+script = ExtResource("1_cd63l")
+id = "plague_spreader"
+display_name = "Espingarda Pestilenta"
+category = 3
+subfamily = "Espingarda Tóxica"
+rarity = 2
+description = "Lança 7 esporos ácidos que corroem armadura e deixam poças tóxicas."
+damage = 5
+fire_rate = 1.4
+magazine_size = 7
+energy_cost = 3
+reload_time = 1.4
+projectile_speed = 360.0
+attack_range = 215.0
+spread_degrees = 25.0
+crit_chance = 0.1
+pellets = 7
+charge_time = 0.65
+field_duration = 1.8
+multi_elements = PackedInt32Array()
+element = 4
+element_chance = 0.45
+sprite_path = "res://assets/weapons/shotguns/plague_spreader.png"
+projectile_sprite_path = "res://assets/projectiles/venom_dart.png"
+projectile_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+sfx_fire = "shotgun"
+shop_price = 75

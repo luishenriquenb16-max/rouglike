@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_dxqr5"]
+
+[resource]
+script = ExtResource("1_dxqr5")
+id = "siege_autocannon"
+display_name = "Canhão Automático Titã"
+category = 2
+subfamily = "Canhão Pesado"
+fire_mode = 1
+rarity = 2
+description = "Obuses pesados de recarga lenta que causam micro-explosão e atordoamento."
+damage = 15
+fire_rate = 2.6
+magazine_size = 14
+energy_cost = 2
+reload_time = 2.1
+projectile_speed = 450.0
+attack_range = 390.0
+crit_chance = 0.14
+knockback = 130.0
+charge_time = 0.65
+explosion_radius = 24.0
+multi_elements = PackedInt32Array()
+stun_duration = 0.22
+sprite_path = "res://assets/weapons/machineguns/siege_autocannon.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_heavy.png"
+projectile_color = Color(0.9607843, 0.61960787, 0.043137256, 1)
+sfx_fire = "revolver"
+recoil_px = 5.0
+shop_price = 80

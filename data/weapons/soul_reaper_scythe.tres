@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_pwiai"]
+
+[resource]
+script = ExtResource("1_pwiai")
+id = "soul_reaper_scythe"
+display_name = "Foice Ceifadora"
+category = 8
+subfamily = "Foice Giratória"
+fire_mode = 4
+rarity = 4
+description = "Varredura circular sombria que puxa inimigos para perto, corta balas e drena almas!"
+damage = 22
+fire_rate = 1.75
+energy_cost = 1
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 64.0
+spread_degrees = 0.0
+crit_chance = 0.25
+charge_time = 0.65
+vortex_pull_force = 90.0
+applies_mark = true
+multi_elements = PackedInt32Array()
+melee_arc_degrees = 255.0
+melee_style = "scythe_reap"
+combo_finisher = "spin_360"
+destroys_projectiles = true
+element = 6
+element_chance = 0.7
+sprite_path = "res://assets/weapons/melee/soul_reaper_scythe.png"
+projectile_sprite_path = "res://assets/projectiles/shadow_bolt.png"
+projectile_color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+sfx_fire = "melee"
+shop_price = 148

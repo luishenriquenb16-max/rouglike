@@ -8,6 +8,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -19,6 +21,21 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 10,
+    "palette": "vanguard",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/characters/vanguard/vanguard_run.png",
+    "category": "character",
+    "owner": "vanguard",
+    "animation": "run",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 13,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -30,6 +47,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -41,6 +60,8 @@
     "cell_h": 32,
     "frames": 3,
     "fps": 16,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -52,6 +73,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -63,6 +86,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 12,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -74,6 +99,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -85,6 +112,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 8,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -96,6 +125,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "vanguard",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -107,6 +138,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -118,6 +151,21 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 10,
+    "palette": "deadeye",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/characters/deadeye/deadeye_run.png",
+    "category": "character",
+    "owner": "deadeye",
+    "animation": "run",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 13,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -129,6 +177,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -140,6 +190,8 @@
     "cell_h": 32,
     "frames": 3,
     "fps": 16,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -151,6 +203,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -162,6 +216,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 12,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -173,6 +229,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -184,6 +242,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 8,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -195,6 +255,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "deadeye",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -206,6 +268,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -217,6 +281,21 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 10,
+    "palette": "arcanist",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/characters/arcanist/arcanist_run.png",
+    "category": "character",
+    "owner": "arcanist",
+    "animation": "run",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 13,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -228,6 +307,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -239,6 +320,8 @@
     "cell_h": 32,
     "frames": 3,
     "fps": 16,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -250,6 +333,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -261,6 +346,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 12,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -272,6 +359,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -283,6 +372,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 8,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -294,6 +385,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "arcanist",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -305,6 +398,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -316,6 +411,21 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 10,
+    "palette": "phantom",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/characters/phantom/phantom_run.png",
+    "category": "character",
+    "owner": "phantom",
+    "animation": "run",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 13,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -327,6 +437,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -338,6 +450,8 @@
     "cell_h": 32,
     "frames": 3,
     "fps": 16,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -349,6 +463,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -360,6 +476,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 12,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -371,6 +489,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -382,6 +502,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 8,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -393,6 +515,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "phantom",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -404,6 +528,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -415,6 +541,21 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 10,
+    "palette": "artificer",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/characters/artificer/artificer_run.png",
+    "category": "character",
+    "owner": "artificer",
+    "animation": "run",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 13,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -426,6 +567,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -437,6 +580,8 @@
     "cell_h": 32,
     "frames": 3,
     "fps": 16,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -448,6 +593,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -459,6 +606,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 12,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -470,6 +619,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -481,6 +632,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 8,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -492,6 +645,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "artificer",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -503,6 +658,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -514,6 +671,21 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 10,
+    "palette": "aegis",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/characters/aegis/aegis_run.png",
+    "category": "character",
+    "owner": "aegis",
+    "animation": "run",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 13,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -525,6 +697,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -536,6 +710,8 @@
     "cell_h": 32,
     "frames": 3,
     "fps": 16,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -547,6 +723,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -558,6 +736,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 12,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -569,6 +749,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -580,6 +762,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 8,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -591,6 +775,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "aegis",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
@@ -602,6 +788,8 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 6,
+    "palette": "AetherPup",
+    "usage": "SummonEntities",
     "status": "implemented"
   },
   {
@@ -613,6 +801,8 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 10,
+    "palette": "AetherPup",
+    "usage": "SummonEntities",
     "status": "implemented"
   },
   {
@@ -624,6 +814,502 @@
     "cell_h": 16,
     "frames": 3,
     "fps": 12,
+    "palette": "AetherPup",
+    "usage": "SummonEntities",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_merchant/npc_merchant_idle.png",
+    "category": "npc",
+    "owner": "npc_merchant",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_merchant",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_merchant/npc_merchant_interact.png",
+    "category": "npc",
+    "owner": "npc_merchant",
+    "animation": "interact",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 8,
+    "palette": "npc_merchant",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/common/npc_merchant.png",
+    "category": "npc",
+    "owner": "npc_merchant",
+    "animation": "idle_compat",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_merchant",
+    "usage": "ShopRoom",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_blacksmith/npc_blacksmith_idle.png",
+    "category": "npc",
+    "owner": "npc_blacksmith",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_blacksmith",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_blacksmith/npc_blacksmith_interact.png",
+    "category": "npc",
+    "owner": "npc_blacksmith",
+    "animation": "interact",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 8,
+    "palette": "npc_blacksmith",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/common/npc_smith.png",
+    "category": "npc",
+    "owner": "npc_blacksmith",
+    "animation": "idle_compat",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_blacksmith",
+    "usage": "ForgeRoom",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_medic/npc_medic_idle.png",
+    "category": "npc",
+    "owner": "npc_medic",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_medic",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_medic/npc_medic_interact.png",
+    "category": "npc",
+    "owner": "npc_medic",
+    "animation": "interact",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 8,
+    "palette": "npc_medic",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_mystic/npc_mystic_idle.png",
+    "category": "npc",
+    "owner": "npc_mystic",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_mystic",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_mystic/npc_mystic_interact.png",
+    "category": "npc",
+    "owner": "npc_mystic",
+    "animation": "interact",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 8,
+    "palette": "npc_mystic",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_warden/npc_warden_idle.png",
+    "category": "npc",
+    "owner": "npc_warden",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_warden",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_warden/npc_warden_interact.png",
+    "category": "npc",
+    "owner": "npc_warden",
+    "animation": "interact",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 8,
+    "palette": "npc_warden",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_archivist/npc_archivist_idle.png",
+    "category": "npc",
+    "owner": "npc_archivist",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "npc_archivist",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/npcs/npc_archivist/npc_archivist_interact.png",
+    "category": "npc",
+    "owner": "npc_archivist",
+    "animation": "interact",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 8,
+    "palette": "npc_archivist",
+    "usage": "NPCEntity",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/thorn_imp/thorn_imp_idle.png",
+    "category": "enemy",
+    "owner": "thorn_imp",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/thorn_imp/thorn_imp_walk.png",
+    "category": "enemy",
+    "owner": "thorn_imp",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/thorn_imp/thorn_imp_attack.png",
+    "category": "enemy",
+    "owner": "thorn_imp",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/thorn_imp/thorn_imp_hurt.png",
+    "category": "enemy",
+    "owner": "thorn_imp",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/thorn_imp/thorn_imp_death.png",
+    "category": "enemy",
+    "owner": "thorn_imp",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/thorn_imp/thorn_imp_special.png",
+    "category": "enemy",
+    "owner": "thorn_imp",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/ruin_archer/ruin_archer_idle.png",
+    "category": "enemy",
+    "owner": "ruin_archer",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/ruin_archer/ruin_archer_walk.png",
+    "category": "enemy",
+    "owner": "ruin_archer",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/ruin_archer/ruin_archer_attack.png",
+    "category": "enemy",
+    "owner": "ruin_archer",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/ruin_archer/ruin_archer_hurt.png",
+    "category": "enemy",
+    "owner": "ruin_archer",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/ruin_archer/ruin_archer_death.png",
+    "category": "enemy",
+    "owner": "ruin_archer",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/ruin_archer/ruin_archer_special.png",
+    "category": "enemy",
+    "owner": "ruin_archer",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/spore_shaman/spore_shaman_idle.png",
+    "category": "enemy",
+    "owner": "spore_shaman",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/spore_shaman/spore_shaman_walk.png",
+    "category": "enemy",
+    "owner": "spore_shaman",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/spore_shaman/spore_shaman_attack.png",
+    "category": "enemy",
+    "owner": "spore_shaman",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/spore_shaman/spore_shaman_hurt.png",
+    "category": "enemy",
+    "owner": "spore_shaman",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/spore_shaman/spore_shaman_death.png",
+    "category": "enemy",
+    "owner": "spore_shaman",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/spore_shaman/spore_shaman_special.png",
+    "category": "enemy",
+    "owner": "spore_shaman",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/moss_golem/moss_golem_idle.png",
+    "category": "enemy",
+    "owner": "moss_golem",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/moss_golem/moss_golem_walk.png",
+    "category": "enemy",
+    "owner": "moss_golem",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/moss_golem/moss_golem_attack.png",
+    "category": "enemy",
+    "owner": "moss_golem",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/moss_golem/moss_golem_hurt.png",
+    "category": "enemy",
+    "owner": "moss_golem",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/moss_golem/moss_golem_death.png",
+    "category": "enemy",
+    "owner": "moss_golem",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/forest/moss_golem/moss_golem_special.png",
+    "category": "enemy",
+    "owner": "moss_golem",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -635,6 +1321,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -646,6 +1334,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -657,6 +1347,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -668,6 +1360,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -679,6 +1373,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -690,6 +1386,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -701,6 +1399,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -712,6 +1412,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -723,6 +1425,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -734,6 +1438,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -745,6 +1451,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -756,6 +1464,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -767,6 +1477,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -778,6 +1490,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -789,6 +1503,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -800,6 +1516,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -811,6 +1529,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -822,6 +1542,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -833,6 +1555,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -844,6 +1568,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -855,6 +1581,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -866,6 +1594,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -877,6 +1607,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -888,6 +1620,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -899,6 +1633,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -910,6 +1646,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -921,6 +1659,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -932,6 +1672,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -943,6 +1685,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -954,6 +1698,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -965,6 +1711,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -976,6 +1724,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -987,6 +1737,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -998,6 +1750,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1009,6 +1763,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1020,6 +1776,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1031,6 +1789,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1042,6 +1802,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1053,6 +1815,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1064,6 +1828,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1075,6 +1841,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1086,6 +1854,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1097,6 +1867,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1108,6 +1880,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1119,6 +1893,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1130,6 +1906,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1141,6 +1919,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1152,6 +1932,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "bay",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1163,6 +1945,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1174,6 +1958,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1185,6 +1971,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1196,6 +1984,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1207,6 +1997,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1218,6 +2010,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1229,6 +2023,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 6,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1240,6 +2036,8 @@
     "cell_h": 32,
     "frames": 6,
     "fps": 9,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1251,6 +2049,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 12,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1262,6 +2062,8 @@
     "cell_h": 32,
     "frames": 2,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1273,6 +2075,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1284,6 +2088,86 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/citadel/arcane_weaver/arcane_weaver_idle.png",
+    "category": "enemy",
+    "owner": "arcane_weaver",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/citadel/arcane_weaver/arcane_weaver_walk.png",
+    "category": "enemy",
+    "owner": "arcane_weaver",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/citadel/arcane_weaver/arcane_weaver_attack.png",
+    "category": "enemy",
+    "owner": "arcane_weaver",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/citadel/arcane_weaver/arcane_weaver_hurt.png",
+    "category": "enemy",
+    "owner": "arcane_weaver",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/citadel/arcane_weaver/arcane_weaver_death.png",
+    "category": "enemy",
+    "owner": "arcane_weaver",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/citadel/arcane_weaver/arcane_weaver_special.png",
+    "category": "enemy",
+    "owner": "arcane_weaver",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1295,6 +2179,8 @@
     "cell_h": 48,
     "frames": 4,
     "fps": 6,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1306,6 +2192,8 @@
     "cell_h": 48,
     "frames": 6,
     "fps": 9,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1317,6 +2205,8 @@
     "cell_h": 48,
     "frames": 4,
     "fps": 12,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1328,6 +2218,8 @@
     "cell_h": 48,
     "frames": 2,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1339,6 +2231,8 @@
     "cell_h": 48,
     "frames": 5,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1350,6 +2244,411 @@
     "cell_h": 48,
     "frames": 4,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/void_stalker/void_stalker_idle.png",
+    "category": "enemy",
+    "owner": "void_stalker",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/void_stalker/void_stalker_walk.png",
+    "category": "enemy",
+    "owner": "void_stalker",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/void_stalker/void_stalker_attack.png",
+    "category": "enemy",
+    "owner": "void_stalker",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/void_stalker/void_stalker_hurt.png",
+    "category": "enemy",
+    "owner": "void_stalker",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/void_stalker/void_stalker_death.png",
+    "category": "enemy",
+    "owner": "void_stalker",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/void_stalker/void_stalker_special.png",
+    "category": "enemy",
+    "owner": "void_stalker",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_idle.png",
+    "category": "enemy",
+    "owner": "abyssal_pyromancer",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_walk.png",
+    "category": "enemy",
+    "owner": "abyssal_pyromancer",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_attack.png",
+    "category": "enemy",
+    "owner": "abyssal_pyromancer",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_hurt.png",
+    "category": "enemy",
+    "owner": "abyssal_pyromancer",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_death.png",
+    "category": "enemy",
+    "owner": "abyssal_pyromancer",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_special.png",
+    "category": "enemy",
+    "owner": "abyssal_pyromancer",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/null_eye/null_eye_idle.png",
+    "category": "enemy",
+    "owner": "null_eye",
+    "animation": "idle",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 6,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/null_eye/null_eye_walk.png",
+    "category": "enemy",
+    "owner": "null_eye",
+    "animation": "walk",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 6,
+    "fps": 9,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/null_eye/null_eye_attack.png",
+    "category": "enemy",
+    "owner": "null_eye",
+    "animation": "attack",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 12,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/null_eye/null_eye_hurt.png",
+    "category": "enemy",
+    "owner": "null_eye",
+    "animation": "hurt",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 2,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/null_eye/null_eye_death.png",
+    "category": "enemy",
+    "owner": "null_eye",
+    "animation": "death",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 5,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/null_eye/null_eye_special.png",
+    "category": "enemy",
+    "owner": "null_eye",
+    "animation": "special",
+    "cell_w": 32,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/dread_juggernaut/dread_juggernaut_idle.png",
+    "category": "enemy",
+    "owner": "dread_juggernaut",
+    "animation": "idle",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 4,
+    "fps": 6,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/dread_juggernaut/dread_juggernaut_walk.png",
+    "category": "enemy",
+    "owner": "dread_juggernaut",
+    "animation": "walk",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 6,
+    "fps": 9,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/dread_juggernaut/dread_juggernaut_attack.png",
+    "category": "enemy",
+    "owner": "dread_juggernaut",
+    "animation": "attack",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 4,
+    "fps": 12,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/dread_juggernaut/dread_juggernaut_hurt.png",
+    "category": "enemy",
+    "owner": "dread_juggernaut",
+    "animation": "hurt",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 2,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/dread_juggernaut/dread_juggernaut_death.png",
+    "category": "enemy",
+    "owner": "dread_juggernaut",
+    "animation": "death",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 5,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/enemies/abyss/dread_juggernaut/dread_juggernaut_special.png",
+    "category": "enemy",
+    "owner": "dread_juggernaut",
+    "animation": "special",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 4,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_idle.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "idle",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 6,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_move.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "move",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 8,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_telegraph.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "telegraph",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 10,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_attack.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "attack",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 6,
+    "fps": 12,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_recover.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "recover",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 3,
+    "fps": 6,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_phase_shift.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "phase_shift",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 6,
+    "fps": 10,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/ancient_treant/ancient_treant_death.png",
+    "category": "boss",
+    "owner": "ancient_treant",
+    "animation": "death",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 8,
+    "fps": 8,
+    "palette": "ancient_treant",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1361,6 +2660,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 6,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1372,6 +2673,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 8,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1383,6 +2686,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 10,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1394,6 +2699,8 @@
     "cell_h": 64,
     "frames": 6,
     "fps": 12,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1405,6 +2712,8 @@
     "cell_h": 64,
     "frames": 3,
     "fps": 6,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1416,6 +2725,8 @@
     "cell_h": 64,
     "frames": 6,
     "fps": 10,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1427,6 +2738,8 @@
     "cell_h": 64,
     "frames": 8,
     "fps": 8,
+    "palette": "crowned_specter",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1438,6 +2751,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 6,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1449,6 +2764,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 8,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1460,6 +2777,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 10,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1471,6 +2790,8 @@
     "cell_h": 64,
     "frames": 6,
     "fps": 12,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1482,6 +2803,8 @@
     "cell_h": 64,
     "frames": 3,
     "fps": 6,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1493,6 +2816,8 @@
     "cell_h": 64,
     "frames": 6,
     "fps": 10,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1504,6 +2829,8 @@
     "cell_h": 64,
     "frames": 8,
     "fps": 8,
+    "palette": "iron_corsair",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1515,6 +2842,8 @@
     "cell_h": 96,
     "frames": 4,
     "fps": 6,
+    "palette": "archon_core",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1526,6 +2855,8 @@
     "cell_h": 96,
     "frames": 4,
     "fps": 8,
+    "palette": "archon_core",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1537,6 +2868,8 @@
     "cell_h": 96,
     "frames": 4,
     "fps": 10,
+    "palette": "archon_core",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1548,6 +2881,8 @@
     "cell_h": 96,
     "frames": 6,
     "fps": 12,
+    "palette": "archon_core",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1559,6 +2894,8 @@
     "cell_h": 96,
     "frames": 3,
     "fps": 6,
+    "palette": "archon_core",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1570,6 +2907,8 @@
     "cell_h": 96,
     "frames": 6,
     "fps": 10,
+    "palette": "archon_core",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1581,6 +2920,99 @@
     "cell_h": 96,
     "frames": 8,
     "fps": 8,
+    "palette": "archon_core",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_idle.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "idle",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 4,
+    "fps": 6,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_move.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "move",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 4,
+    "fps": 8,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_telegraph.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "telegraph",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 4,
+    "fps": 10,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_attack.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "attack",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 6,
+    "fps": 12,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_recover.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "recover",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 3,
+    "fps": 6,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_phase_shift.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "phase_shift",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 6,
+    "fps": 10,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/bosses/abyssal_sovereign/abyssal_sovereign_death.png",
+    "category": "boss",
+    "owner": "abyssal_sovereign",
+    "animation": "death",
+    "cell_w": 96,
+    "cell_h": 96,
+    "frames": 8,
+    "fps": 8,
+    "palette": "abyssal_sovereign",
+    "usage": "EnemyController",
     "status": "implemented"
   },
   {
@@ -1588,10 +3020,25 @@
     "category": "weapon",
     "owner": "aether_pistol",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/aether_pistol.png",
+    "category": "ui_icon",
+    "owner": "aether_pistol",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1599,10 +3046,51 @@
     "category": "weapon",
     "owner": "crimson_revolver",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/crimson_revolver.png",
+    "category": "ui_icon",
+    "owner": "crimson_revolver",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/pistols/viper_burst_pistol.png",
+    "category": "weapon",
+    "owner": "viper_burst_pistol",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/viper_burst_pistol.png",
+    "category": "ui_icon",
+    "owner": "viper_burst_pistol",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1610,10 +3098,129 @@
     "category": "weapon",
     "owner": "twin_sync_pistols",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/twin_sync_pistols.png",
+    "category": "ui_icon",
+    "owner": "twin_sync_pistols",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/pistols/ricochet_magnum.png",
+    "category": "weapon",
+    "owner": "ricochet_magnum",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/ricochet_magnum.png",
+    "category": "ui_icon",
+    "owner": "ricochet_magnum",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/pistols/marksman_handcannon.png",
+    "category": "weapon",
+    "owner": "marksman_handcannon",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/marksman_handcannon.png",
+    "category": "ui_icon",
+    "owner": "marksman_handcannon",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/pistols/frostbite_duelist.png",
+    "category": "weapon",
+    "owner": "frostbite_duelist",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/frostbite_duelist.png",
+    "category": "ui_icon",
+    "owner": "frostbite_duelist",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/pistols/seraph_judgement.png",
+    "category": "weapon",
+    "owner": "seraph_judgement",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "pistols",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/seraph_judgement.png",
+    "category": "ui_icon",
+    "owner": "seraph_judgement",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "pistols",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1621,10 +3228,77 @@
     "category": "weapon",
     "owner": "assault_carbine",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "rifles",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/assault_carbine.png",
+    "category": "ui_icon",
+    "owner": "assault_carbine",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "rifles",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/rifles/needle_smg.png",
+    "category": "weapon",
+    "owner": "needle_smg",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "rifles",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/needle_smg.png",
+    "category": "ui_icon",
+    "owner": "needle_smg",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "rifles",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/rifles/arcane_pulse_carbine.png",
+    "category": "weapon",
+    "owner": "arcane_pulse_carbine",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "rifles",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/arcane_pulse_carbine.png",
+    "category": "ui_icon",
+    "owner": "arcane_pulse_carbine",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "rifles",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1632,54 +3306,51 @@
     "category": "weapon",
     "owner": "triple_pulse_rifle",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "rifles",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
-    "path": "assets/weapons/machineguns/tempest_smg.png",
-    "category": "weapon",
-    "owner": "tempest_smg",
-    "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
-    "frames": 4,
-    "fps": 16,
+    "path": "assets/ui/icons_weapons/triple_pulse_rifle.png",
+    "category": "ui_icon",
+    "owner": "triple_pulse_rifle",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "rifles",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
-    "path": "assets/weapons/machineguns/vulcan_minigun.png",
+    "path": "assets/weapons/rifles/hellfire_rifle.png",
     "category": "weapon",
-    "owner": "vulcan_minigun",
+    "owner": "hellfire_rifle",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "rifles",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
-    "path": "assets/weapons/shotguns/double_shotgun.png",
-    "category": "weapon",
-    "owner": "double_shotgun",
-    "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
-    "frames": 4,
-    "fps": 16,
-    "status": "implemented"
-  },
-  {
-    "path": "assets/weapons/shotguns/cryo_shotgun.png",
-    "category": "weapon",
-    "owner": "cryo_shotgun",
-    "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
-    "frames": 4,
-    "fps": 16,
+    "path": "assets/ui/icons_weapons/hellfire_rifle.png",
+    "category": "ui_icon",
+    "owner": "hellfire_rifle",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "rifles",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1687,10 +3358,25 @@
     "category": "weapon",
     "owner": "aurora_sniper",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "snipers",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/aurora_sniper.png",
+    "category": "ui_icon",
+    "owner": "aurora_sniper",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "snipers",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1698,10 +3384,311 @@
     "category": "weapon",
     "owner": "cobalt_railgun",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "snipers",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/cobalt_railgun.png",
+    "category": "ui_icon",
+    "owner": "cobalt_railgun",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "snipers",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/snipers/gauss_lancer.png",
+    "category": "weapon",
+    "owner": "gauss_lancer",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "snipers",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/gauss_lancer.png",
+    "category": "ui_icon",
+    "owner": "gauss_lancer",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "snipers",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/snipers/void_sniper.png",
+    "category": "weapon",
+    "owner": "void_sniper",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "snipers",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/void_sniper.png",
+    "category": "ui_icon",
+    "owner": "void_sniper",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "snipers",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/shotguns/double_shotgun.png",
+    "category": "weapon",
+    "owner": "double_shotgun",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "shotguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/double_shotgun.png",
+    "category": "ui_icon",
+    "owner": "double_shotgun",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "shotguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/shotguns/thunder_blunderbuss.png",
+    "category": "weapon",
+    "owner": "thunder_blunderbuss",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "shotguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/thunder_blunderbuss.png",
+    "category": "ui_icon",
+    "owner": "thunder_blunderbuss",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "shotguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/shotguns/cryo_shotgun.png",
+    "category": "weapon",
+    "owner": "cryo_shotgun",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "shotguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/cryo_shotgun.png",
+    "category": "ui_icon",
+    "owner": "cryo_shotgun",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "shotguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/shotguns/prism_shatter_shotgun.png",
+    "category": "weapon",
+    "owner": "prism_shatter_shotgun",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "shotguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/prism_shatter_shotgun.png",
+    "category": "ui_icon",
+    "owner": "prism_shatter_shotgun",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "shotguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/shotguns/plague_spreader.png",
+    "category": "weapon",
+    "owner": "plague_spreader",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "shotguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/plague_spreader.png",
+    "category": "ui_icon",
+    "owner": "plague_spreader",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "shotguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/shotguns/magma_slug_shotgun.png",
+    "category": "weapon",
+    "owner": "magma_slug_shotgun",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "shotguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/magma_slug_shotgun.png",
+    "category": "ui_icon",
+    "owner": "magma_slug_shotgun",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "shotguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/machineguns/tempest_smg.png",
+    "category": "weapon",
+    "owner": "tempest_smg",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "machineguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/tempest_smg.png",
+    "category": "ui_icon",
+    "owner": "tempest_smg",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "machineguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/machineguns/siege_autocannon.png",
+    "category": "weapon",
+    "owner": "siege_autocannon",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "machineguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/siege_autocannon.png",
+    "category": "ui_icon",
+    "owner": "siege_autocannon",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "machineguns",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/machineguns/vulcan_minigun.png",
+    "category": "weapon",
+    "owner": "vulcan_minigun",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "machineguns",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/vulcan_minigun.png",
+    "category": "ui_icon",
+    "owner": "vulcan_minigun",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "machineguns",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1709,10 +3696,25 @@
     "category": "weapon",
     "owner": "plasma_blaster",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "energy",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/plasma_blaster.png",
+    "category": "ui_icon",
+    "owner": "plasma_blaster",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "energy",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1720,10 +3722,51 @@
     "category": "weapon",
     "owner": "prismatic_beam",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "energy",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/prismatic_beam.png",
+    "category": "ui_icon",
+    "owner": "prismatic_beam",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "energy",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/energy/tesla_arc_cannon.png",
+    "category": "weapon",
+    "owner": "tesla_arc_cannon",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "energy",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/tesla_arc_cannon.png",
+    "category": "ui_icon",
+    "owner": "tesla_arc_cannon",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "energy",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1731,43 +3774,51 @@
     "category": "weapon",
     "owner": "photon_cannon",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
-    "frames": 4,
-    "fps": 16,
-    "status": "implemented"
-  },
-  {
-    "path": "assets/weapons/magic/starlight_staff.png",
-    "category": "weapon",
-    "owner": "starlight_staff",
-    "animation": "sheet_4f",
-    "cell_w": 32,
+    "cell_w": 64,
     "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "energy",
+    "usage": "PlayerController",
     "status": "implemented"
   },
   {
-    "path": "assets/weapons/magic/flame_grimoire.png",
-    "category": "weapon",
-    "owner": "flame_grimoire",
-    "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 32,
-    "frames": 4,
-    "fps": 16,
+    "path": "assets/ui/icons_weapons/photon_cannon.png",
+    "category": "ui_icon",
+    "owner": "photon_cannon",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "energy",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
-    "path": "assets/weapons/magic/storm_scepter.png",
+    "path": "assets/weapons/energy/omega_sun_buster.png",
     "category": "weapon",
-    "owner": "storm_scepter",
+    "owner": "omega_sun_buster",
     "animation": "sheet_4f",
-    "cell_w": 32,
+    "cell_w": 64,
     "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "energy",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/omega_sun_buster.png",
+    "category": "ui_icon",
+    "owner": "omega_sun_buster",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "energy",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1775,10 +3826,51 @@
     "category": "weapon",
     "owner": "demolisher_gl",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "explosives",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/demolisher_gl.png",
+    "category": "ui_icon",
+    "owner": "demolisher_gl",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "explosives",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/explosives/sticky_cluster_launcher.png",
+    "category": "weapon",
+    "owner": "sticky_cluster_launcher",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "explosives",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/sticky_cluster_launcher.png",
+    "category": "ui_icon",
+    "owner": "sticky_cluster_launcher",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "explosives",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1786,10 +3878,259 @@
     "category": "weapon",
     "owner": "core_rocket",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "explosives",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/core_rocket.png",
+    "category": "ui_icon",
+    "owner": "core_rocket",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "explosives",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/explosives/gravity_mortar.png",
+    "category": "weapon",
+    "owner": "gravity_mortar",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "explosives",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/gravity_mortar.png",
+    "category": "ui_icon",
+    "owner": "gravity_mortar",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "explosives",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/venom_wand.png",
+    "category": "weapon",
+    "owner": "venom_wand",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/venom_wand.png",
+    "category": "ui_icon",
+    "owner": "venom_wand",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/starlight_staff.png",
+    "category": "weapon",
+    "owner": "starlight_staff",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/starlight_staff.png",
+    "category": "ui_icon",
+    "owner": "starlight_staff",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/flame_grimoire.png",
+    "category": "weapon",
+    "owner": "flame_grimoire",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/flame_grimoire.png",
+    "category": "ui_icon",
+    "owner": "flame_grimoire",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/astral_tempest_orb.png",
+    "category": "weapon",
+    "owner": "astral_tempest_orb",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/astral_tempest_orb.png",
+    "category": "ui_icon",
+    "owner": "astral_tempest_orb",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/storm_scepter.png",
+    "category": "weapon",
+    "owner": "storm_scepter",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/storm_scepter.png",
+    "category": "ui_icon",
+    "owner": "storm_scepter",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/necromancer_skull_tome.png",
+    "category": "weapon",
+    "owner": "necromancer_skull_tome",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/necromancer_skull_tome.png",
+    "category": "ui_icon",
+    "owner": "necromancer_skull_tome",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/sanctified_rod.png",
+    "category": "weapon",
+    "owner": "sanctified_rod",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/sanctified_rod.png",
+    "category": "ui_icon",
+    "owner": "sanctified_rod",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/magic/chaos_archmage_staff.png",
+    "category": "weapon",
+    "owner": "chaos_archmage_staff",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "magic",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/chaos_archmage_staff.png",
+    "category": "ui_icon",
+    "owner": "chaos_archmage_staff",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "magic",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1797,10 +4138,25 @@
     "category": "weapon",
     "owner": "iron_saber",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 32,
+    "cell_w": 64,
+    "cell_h": 64,
     "frames": 4,
     "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/iron_saber.png",
+    "category": "ui_icon",
+    "owner": "iron_saber",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1808,10 +4164,51 @@
     "category": "weapon",
     "owner": "wind_katana",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 32,
+    "cell_w": 64,
+    "cell_h": 64,
     "frames": 4,
     "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/wind_katana.png",
+    "category": "ui_icon",
+    "owner": "wind_katana",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/melee/twin_fang_daggers.png",
+    "category": "weapon",
+    "owner": "twin_fang_daggers",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/twin_fang_daggers.png",
+    "category": "ui_icon",
+    "owner": "twin_fang_daggers",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1819,10 +4216,129 @@
     "category": "weapon",
     "owner": "seismic_hammer",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 32,
+    "cell_w": 64,
+    "cell_h": 64,
     "frames": 4,
     "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/seismic_hammer.png",
+    "category": "ui_icon",
+    "owner": "seismic_hammer",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/melee/valkyrie_spear.png",
+    "category": "weapon",
+    "owner": "valkyrie_spear",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/valkyrie_spear.png",
+    "category": "ui_icon",
+    "owner": "valkyrie_spear",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/melee/executioner_greataxe.png",
+    "category": "weapon",
+    "owner": "executioner_greataxe",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/executioner_greataxe.png",
+    "category": "ui_icon",
+    "owner": "executioner_greataxe",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/melee/chain_flame_whip.png",
+    "category": "weapon",
+    "owner": "chain_flame_whip",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/chain_flame_whip.png",
+    "category": "ui_icon",
+    "owner": "chain_flame_whip",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/melee/soul_reaper_scythe.png",
+    "category": "weapon",
+    "owner": "soul_reaper_scythe",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 64,
+    "frames": 4,
+    "fps": 16,
+    "palette": "melee",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/soul_reaper_scythe.png",
+    "category": "ui_icon",
+    "owner": "soul_reaper_scythe",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "melee",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1830,10 +4346,77 @@
     "category": "weapon",
     "owner": "shadow_kunai",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "special",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/shadow_kunai.png",
+    "category": "ui_icon",
+    "owner": "shadow_kunai",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "special",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/special/chakram_disc.png",
+    "category": "weapon",
+    "owner": "chakram_disc",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "special",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/chakram_disc.png",
+    "category": "ui_icon",
+    "owner": "chakram_disc",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "special",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/special/arcanist_mine_layer.png",
+    "category": "weapon",
+    "owner": "arcanist_mine_layer",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "special",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/arcanist_mine_layer.png",
+    "category": "ui_icon",
+    "owner": "arcanist_mine_layer",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "special",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1841,10 +4424,51 @@
     "category": "weapon",
     "owner": "crystal_crossbow",
     "animation": "sheet_4f",
-    "cell_w": 32,
-    "cell_h": 16,
+    "cell_w": 64,
+    "cell_h": 32,
     "frames": 4,
     "fps": 16,
+    "palette": "special",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/crystal_crossbow.png",
+    "category": "ui_icon",
+    "owner": "crystal_crossbow",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "special",
+    "usage": "InventoryUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/weapons/special/supernova_ring_caster.png",
+    "category": "weapon",
+    "owner": "supernova_ring_caster",
+    "animation": "sheet_4f",
+    "cell_w": 64,
+    "cell_h": 32,
+    "frames": 4,
+    "fps": 16,
+    "palette": "special",
+    "usage": "PlayerController",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/icons_weapons/supernova_ring_caster.png",
+    "category": "ui_icon",
+    "owner": "supernova_ring_caster",
+    "animation": "icon",
+    "cell_w": 48,
+    "cell_h": 48,
+    "frames": 1,
+    "fps": 1,
+    "palette": "special",
+    "usage": "InventoryUI",
     "status": "implemented"
   },
   {
@@ -1856,6 +4480,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#FBBF24",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1867,6 +4493,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#FB923C",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1878,6 +4506,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#38BDF8",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1889,6 +4519,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#22D3EE",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1900,6 +4532,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#C084FC",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1911,6 +4545,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#2DD4BF",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1922,6 +4558,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#F97316",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1933,6 +4571,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#FDE047",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1944,6 +4584,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#4ADE80",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1955,6 +4597,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#EF4444",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1966,6 +4610,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#A855F7",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1977,6 +4623,86 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#38BDF8",
+    "usage": "Projectile",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/projectiles/venom_dart.png",
+    "category": "projectile",
+    "owner": "venom_dart",
+    "animation": "loop",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 2,
+    "fps": 12,
+    "palette": "#22C55E",
+    "usage": "Projectile",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/projectiles/holy_bolt.png",
+    "category": "projectile",
+    "owner": "holy_bolt",
+    "animation": "loop",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 2,
+    "fps": 12,
+    "palette": "#FACC15",
+    "usage": "Projectile",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/projectiles/shadow_bolt.png",
+    "category": "projectile",
+    "owner": "shadow_bolt",
+    "animation": "loop",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 2,
+    "fps": 12,
+    "palette": "#9333EA",
+    "usage": "Projectile",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/projectiles/skull_wisp.png",
+    "category": "projectile",
+    "owner": "skull_wisp",
+    "animation": "loop",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 2,
+    "fps": 12,
+    "palette": "#C084FC",
+    "usage": "Projectile",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/projectiles/chakram_disc_proj.png",
+    "category": "projectile",
+    "owner": "chakram_disc_proj",
+    "animation": "loop",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 2,
+    "fps": 12,
+    "palette": "#38BDF8",
+    "usage": "Projectile",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/projectiles/rune_mine.png",
+    "category": "projectile",
+    "owner": "rune_mine",
+    "animation": "loop",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 2,
+    "fps": 12,
+    "palette": "#14B8A6",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1988,6 +4714,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#FF1E42",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -1999,6 +4727,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#FF2A4B",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -2010,6 +4740,8 @@
     "cell_h": 16,
     "frames": 2,
     "fps": 12,
+    "palette": "#1E293B",
+    "usage": "Projectile",
     "status": "implemented"
   },
   {
@@ -2021,6 +4753,8 @@
     "cell_h": 64,
     "frames": 7,
     "fps": 16,
+    "palette": "WarmBlast",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2032,6 +4766,8 @@
     "cell_h": 48,
     "frames": 4,
     "fps": 20,
+    "palette": "SlashCyan",
+    "usage": "MeleeSlash",
     "status": "implemented"
   },
   {
@@ -2043,6 +4779,8 @@
     "cell_h": 64,
     "frames": 6,
     "fps": 12,
+    "palette": "ice_nova",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2054,6 +4792,8 @@
     "cell_h": 64,
     "frames": 6,
     "fps": 12,
+    "palette": "heal_pulse",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2065,6 +4805,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 12,
+    "palette": "shield_dome",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2076,6 +4818,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 14,
+    "palette": "smoke",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2087,6 +4831,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "fire_pool",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2098,6 +4844,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 14,
+    "palette": "lightning_arc",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2109,6 +4857,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 14,
+    "palette": "magic_cast",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2120,6 +4870,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 14,
+    "palette": "teleport_fx",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2131,6 +4883,8 @@
     "cell_h": 32,
     "frames": 5,
     "fps": 14,
+    "palette": "death_poof",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2142,6 +4896,8 @@
     "cell_h": 16,
     "frames": 3,
     "fps": 24,
+    "palette": "FlashGold",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2153,6 +4909,8 @@
     "cell_h": 48,
     "frames": 6,
     "fps": 10,
+    "palette": "AetherPortal",
+    "usage": "PortalEntity",
     "status": "implemented"
   },
   {
@@ -2164,6 +4922,8 @@
     "cell_h": 64,
     "frames": 4,
     "fps": 12,
+    "palette": "SpawnRed",
+    "usage": "VfxSpawner",
     "status": "implemented"
   },
   {
@@ -2175,6 +4935,8 @@
     "cell_h": 32,
     "frames": 4,
     "fps": 8,
+    "palette": "Turret",
+    "usage": "SummonEntities",
     "status": "implemented"
   },
   {
@@ -2186,6 +4948,8 @@
     "cell_h": 24,
     "frames": 4,
     "fps": 10,
+    "palette": "Drone",
+    "usage": "SummonEntities",
     "status": "implemented"
   },
   {
@@ -2197,6 +4961,164 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 12,
+    "palette": "StarOrb",
+    "usage": "SummonEntities",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/floor_tiles.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "floor_variants",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 6,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/wall_top.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "wall_top",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 1,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/wall_top_autotile.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "wall_top_autotile",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 16,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/wall_front.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "wall_front",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 1,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/wall_front_variants.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "wall_front_variants",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 4,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/door_gate.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "door_gate",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "forest",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/door_gate_v.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "door_gate_v",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "forest",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/crate.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "crate",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 1,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/barrel_explosive.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "barrel_explosive",
+    "cell_w": 16,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "HazardRed",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/pillar.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "pillar",
+    "cell_w": 16,
+    "cell_h": 28,
+    "frames": 1,
+    "fps": 1,
+    "palette": "forest",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/spikes.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "spikes",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 3,
+    "fps": 8,
+    "palette": "forest",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/forest/torch.png",
+    "category": "tileset",
+    "owner": "forest",
+    "animation": "torch",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 10,
+    "palette": "forest",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2208,6 +5130,8 @@
     "cell_h": 16,
     "frames": 6,
     "fps": 1,
+    "palette": "crypt",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2219,6 +5143,21 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "crypt",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/crypt/wall_top_autotile.png",
+    "category": "tileset",
+    "owner": "crypt",
+    "animation": "wall_top_autotile",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 16,
+    "fps": 1,
+    "palette": "crypt",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2230,6 +5169,21 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "crypt",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/crypt/wall_front_variants.png",
+    "category": "tileset",
+    "owner": "crypt",
+    "animation": "wall_front_variants",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 4,
+    "fps": 1,
+    "palette": "crypt",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2240,7 +5194,22 @@
     "cell_w": 16,
     "cell_h": 16,
     "frames": 4,
-    "fps": 12,
+    "fps": 14,
+    "palette": "crypt",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/crypt/door_gate_v.png",
+    "category": "tileset",
+    "owner": "crypt",
+    "animation": "door_gate_v",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "crypt",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2252,6 +5221,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "crypt",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2263,6 +5234,8 @@
     "cell_h": 20,
     "frames": 1,
     "fps": 1,
+    "palette": "HazardRed",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2274,6 +5247,8 @@
     "cell_h": 28,
     "frames": 1,
     "fps": 1,
+    "palette": "crypt",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2285,6 +5260,8 @@
     "cell_h": 16,
     "frames": 3,
     "fps": 8,
+    "palette": "crypt",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2296,6 +5273,8 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 10,
+    "palette": "crypt",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2307,6 +5286,8 @@
     "cell_h": 16,
     "frames": 6,
     "fps": 1,
+    "palette": "bay",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2318,6 +5299,21 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "bay",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/bay/wall_top_autotile.png",
+    "category": "tileset",
+    "owner": "bay",
+    "animation": "wall_top_autotile",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 16,
+    "fps": 1,
+    "palette": "bay",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2329,6 +5325,21 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "bay",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/bay/wall_front_variants.png",
+    "category": "tileset",
+    "owner": "bay",
+    "animation": "wall_front_variants",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 4,
+    "fps": 1,
+    "palette": "bay",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2339,7 +5350,22 @@
     "cell_w": 16,
     "cell_h": 16,
     "frames": 4,
-    "fps": 12,
+    "fps": 14,
+    "palette": "bay",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/bay/door_gate_v.png",
+    "category": "tileset",
+    "owner": "bay",
+    "animation": "door_gate_v",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "bay",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2351,6 +5377,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "bay",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2362,6 +5390,8 @@
     "cell_h": 20,
     "frames": 1,
     "fps": 1,
+    "palette": "HazardRed",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2373,6 +5403,8 @@
     "cell_h": 28,
     "frames": 1,
     "fps": 1,
+    "palette": "bay",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2384,6 +5416,8 @@
     "cell_h": 16,
     "frames": 3,
     "fps": 8,
+    "palette": "bay",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2395,6 +5429,8 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 10,
+    "palette": "bay",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2406,6 +5442,8 @@
     "cell_h": 16,
     "frames": 6,
     "fps": 1,
+    "palette": "citadel",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2417,6 +5455,21 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "citadel",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/citadel/wall_top_autotile.png",
+    "category": "tileset",
+    "owner": "citadel",
+    "animation": "wall_top_autotile",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 16,
+    "fps": 1,
+    "palette": "citadel",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2428,6 +5481,21 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "citadel",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/citadel/wall_front_variants.png",
+    "category": "tileset",
+    "owner": "citadel",
+    "animation": "wall_front_variants",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 4,
+    "fps": 1,
+    "palette": "citadel",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2438,7 +5506,22 @@
     "cell_w": 16,
     "cell_h": 16,
     "frames": 4,
-    "fps": 12,
+    "fps": 14,
+    "palette": "citadel",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/citadel/door_gate_v.png",
+    "category": "tileset",
+    "owner": "citadel",
+    "animation": "door_gate_v",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "citadel",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2450,6 +5533,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "citadel",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2461,6 +5546,8 @@
     "cell_h": 20,
     "frames": 1,
     "fps": 1,
+    "palette": "HazardRed",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2472,6 +5559,8 @@
     "cell_h": 28,
     "frames": 1,
     "fps": 1,
+    "palette": "citadel",
+    "usage": "DungeonRun",
     "status": "implemented"
   },
   {
@@ -2483,6 +5572,8 @@
     "cell_h": 16,
     "frames": 3,
     "fps": 8,
+    "palette": "citadel",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2494,6 +5585,164 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 10,
+    "palette": "citadel",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/floor_tiles.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "floor_variants",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 6,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/wall_top.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "wall_top",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 1,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/wall_top_autotile.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "wall_top_autotile",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 16,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/wall_front.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "wall_front",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 1,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/wall_front_variants.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "wall_front_variants",
+    "cell_w": 16,
+    "cell_h": 24,
+    "frames": 4,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/door_gate.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "door_gate",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "abyss",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/door_gate_v.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "door_gate_v",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 14,
+    "palette": "abyss",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/crate.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "crate",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 1,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/barrel_explosive.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "barrel_explosive",
+    "cell_w": 16,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "HazardRed",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/pillar.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "pillar",
+    "cell_w": 16,
+    "cell_h": 28,
+    "frames": 1,
+    "fps": 1,
+    "palette": "abyss",
+    "usage": "DungeonRun",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/spikes.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "spikes",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 3,
+    "fps": 8,
+    "palette": "abyss",
+    "usage": "WorldProps",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/tilesets/abyss/torch.png",
+    "category": "tileset",
+    "owner": "abyss",
+    "animation": "torch",
+    "cell_w": 16,
+    "cell_h": 16,
+    "frames": 4,
+    "fps": 10,
+    "palette": "abyss",
+    "usage": "WorldProps",
     "status": "implemented"
   },
   {
@@ -2505,6 +5754,8 @@
     "cell_h": 24,
     "frames": 4,
     "fps": 10,
+    "palette": "chest_wood",
+    "usage": "ChestEntity",
     "status": "implemented"
   },
   {
@@ -2516,6 +5767,8 @@
     "cell_h": 24,
     "frames": 4,
     "fps": 10,
+    "palette": "chest_blue",
+    "usage": "ChestEntity",
     "status": "implemented"
   },
   {
@@ -2527,6 +5780,8 @@
     "cell_h": 24,
     "frames": 4,
     "fps": 10,
+    "palette": "chest_gold",
+    "usage": "ChestEntity",
     "status": "implemented"
   },
   {
@@ -2538,6 +5793,8 @@
     "cell_h": 24,
     "frames": 4,
     "fps": 10,
+    "palette": "chest_boss",
+    "usage": "ChestEntity",
     "status": "implemented"
   },
   {
@@ -2549,6 +5806,8 @@
     "cell_h": 12,
     "frames": 4,
     "fps": 10,
+    "palette": "#FBBF24",
+    "usage": "MagneticPickup",
     "status": "implemented"
   },
   {
@@ -2560,6 +5819,8 @@
     "cell_h": 12,
     "frames": 4,
     "fps": 10,
+    "palette": "#38BDF8",
+    "usage": "MagneticPickup",
     "status": "implemented"
   },
   {
@@ -2571,6 +5832,8 @@
     "cell_h": 16,
     "frames": 4,
     "fps": 10,
+    "palette": "#C084FC",
+    "usage": "MagneticPickup",
     "status": "implemented"
   },
   {
@@ -2582,6 +5845,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#EF4444",
+    "usage": "MagneticPickup",
     "status": "implemented"
   },
   {
@@ -2593,6 +5858,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#0EA5E9",
+    "usage": "MagneticPickup",
     "status": "implemented"
   },
   {
@@ -2604,6 +5871,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "Pedestal",
+    "usage": "ShopPedestal",
     "status": "implemented"
   },
   {
@@ -2615,6 +5884,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "Forge",
+    "usage": "SpecialNpcProp",
     "status": "implemented"
   },
   {
@@ -2626,6 +5897,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "Statue",
+    "usage": "SpecialNpcProp",
     "status": "implemented"
   },
   {
@@ -2637,28 +5910,190 @@
     "cell_h": 32,
     "frames": 1,
     "fps": 1,
+    "palette": "Fountain",
+    "usage": "SpecialNpcProp",
     "status": "implemented"
   },
   {
-    "path": "assets/tilesets/common/npc_merchant.png",
-    "category": "npc",
-    "owner": "npc_merchant",
-    "animation": "idle",
-    "cell_w": 32,
-    "cell_h": 32,
-    "frames": 4,
-    "fps": 6,
+    "path": "assets/ui/panel_hud.png",
+    "category": "ui",
+    "owner": "panel_hud",
+    "animation": "9slice",
+    "cell_w": 24,
+    "cell_h": 24,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
     "status": "implemented"
   },
   {
-    "path": "assets/tilesets/common/npc_smith.png",
-    "category": "npc",
-    "owner": "npc_smith",
-    "animation": "idle",
+    "path": "assets/ui/panel_window.png",
+    "category": "ui",
+    "owner": "panel_window",
+    "animation": "9slice",
     "cell_w": 32,
     "cell_h": 32,
-    "frames": 4,
-    "fps": 6,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/panel_card.png",
+    "category": "ui",
+    "owner": "panel_card",
+    "animation": "9slice",
+    "cell_w": 24,
+    "cell_h": 24,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/slot_normal.png",
+    "category": "ui",
+    "owner": "slot_normal",
+    "animation": "9slice",
+    "cell_w": 20,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/slot_active.png",
+    "category": "ui",
+    "owner": "slot_active",
+    "animation": "9slice",
+    "cell_w": 20,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/btn_normal.png",
+    "category": "ui",
+    "owner": "btn_normal",
+    "animation": "9slice",
+    "cell_w": 24,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/btn_hover.png",
+    "category": "ui",
+    "owner": "btn_hover",
+    "animation": "9slice",
+    "cell_w": 24,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/btn_pressed.png",
+    "category": "ui",
+    "owner": "btn_pressed",
+    "animation": "9slice",
+    "cell_w": 24,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/btn_disabled.png",
+    "category": "ui",
+    "owner": "btn_disabled",
+    "animation": "9slice",
+    "cell_w": 24,
+    "cell_h": 20,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIPlaque",
+    "usage": "PixelTheme",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/bar_bg.png",
+    "category": "ui",
+    "owner": "bar_bg",
+    "animation": "bar",
+    "cell_w": 16,
+    "cell_h": 10,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIBar",
+    "usage": "GameplayHUD",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/bar_hp.png",
+    "category": "ui",
+    "owner": "bar_hp",
+    "animation": "bar",
+    "cell_w": 16,
+    "cell_h": 10,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIBar",
+    "usage": "GameplayHUD",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/bar_armor.png",
+    "category": "ui",
+    "owner": "bar_armor",
+    "animation": "bar",
+    "cell_w": 16,
+    "cell_h": 10,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIBar",
+    "usage": "GameplayHUD",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/bar_energy.png",
+    "category": "ui",
+    "owner": "bar_energy",
+    "animation": "bar",
+    "cell_w": 16,
+    "cell_h": 10,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIBar",
+    "usage": "GameplayHUD",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/bar_boss.png",
+    "category": "ui",
+    "owner": "bar_boss",
+    "animation": "bar",
+    "cell_w": 16,
+    "cell_h": 10,
+    "frames": 1,
+    "fps": 1,
+    "palette": "UIBar",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2670,6 +6105,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "Crosshair",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2681,6 +6118,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#EF4444",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2692,6 +6131,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#94A3B8",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2703,6 +6144,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#38BDF8",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2714,6 +6157,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#FBBF24",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2725,6 +6170,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#C084FC",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2736,6 +6183,8 @@
     "cell_h": 16,
     "frames": 1,
     "fps": 1,
+    "palette": "#F43F5E",
+    "usage": "GameplayHUD",
     "status": "implemented"
   },
   {
@@ -2747,6 +6196,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#EF4444",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2758,6 +6209,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#94A3B8",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2769,6 +6222,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#38BDF8",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2780,6 +6235,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#F97316",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2791,6 +6248,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#F59E0B",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2802,6 +6261,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#FACC15",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2813,6 +6274,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#0EA5E9",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2824,6 +6287,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#818CF8",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2835,6 +6300,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#2DD4BF",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2846,6 +6313,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#A78BFA",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2857,6 +6326,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#EC4899",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2868,6 +6339,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#64748B",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2879,6 +6352,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#FB923C",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2890,6 +6365,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#C084FC",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2901,6 +6378,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#4ADE80",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2912,6 +6391,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#FDE047",
+    "usage": "BuffUI",
     "status": "implemented"
   },
   {
@@ -2923,6 +6404,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#EF4444",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -2934,6 +6417,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#F97316",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -2945,6 +6430,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#22D3EE",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -2956,6 +6443,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#38BDF8",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -2967,6 +6456,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#7DD3FC",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -2978,6 +6469,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#2DD4BF",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -2989,6 +6482,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#C084FC",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -3000,6 +6495,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#A855F7",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -3011,6 +6508,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#F59E0B",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -3022,6 +6521,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#38BDF8",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -3033,6 +6534,8 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#60A5FA",
+    "usage": "SkillUI",
     "status": "implemented"
   },
   {
@@ -3044,6 +6547,21 @@
     "cell_h": 24,
     "frames": 1,
     "fps": 1,
+    "palette": "#4ADE80",
+    "usage": "SkillUI",
+    "status": "implemented"
+  },
+  {
+    "path": "assets/ui/menu_backdrop.png",
+    "category": "ui",
+    "owner": "main_menu",
+    "animation": "backdrop",
+    "cell_w": 480,
+    "cell_h": 270,
+    "frames": 1,
+    "fps": 1,
+    "palette": "CitadelArch",
+    "usage": "MainMenu",
     "status": "implemented"
   }
 ]

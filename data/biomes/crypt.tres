@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_57f80")
 id = "crypt"
-display_name = "Cripta de Obsidiana"
+display_name = "Cavernas Sombrias"
+world_index = 2
 tileset_dir = "res://assets/tilesets/crypt"
 ambient_color = Color(0.84, 0.8, 0.96, 1)
 floor_tint = Color(0.16470589, 0.13333334, 0.21960784, 1)

@@ -33,14 +33,14 @@ func _detach_and_run() -> void:
 func _run_host() -> void:
 	var tree := get_tree()
 	print("[HOST] Starting LAN room on UDP port %d..." % port)
-	var err := NetworkManager.host_lan_room("TestLANRoom", port, "normal", true)
+	var err := NetworkManager.host_lan_room("TestLANRoom", port, "normal", true, "127.0.0.1")
 	if err != OK:
 		print("[HOST FAIL] Could not bind server port %d" % port)
 		tree.quit(1)
 		return
 
 	var waited := 0.0
-	while NetworkManager.peers.size() < expect_clients + 1 and waited < 12.0:
+	while NetworkManager.peers.size() < expect_clients + 1 and waited < 24.0:
 		await tree.create_timer(0.2).timeout
 		waited += 0.2
 

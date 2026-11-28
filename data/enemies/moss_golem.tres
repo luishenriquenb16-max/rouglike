@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_1dfm4"]
+
+[resource]
+script = ExtResource("1_1dfm4")
+id = "moss_golem"
+display_name = "Golem Musgoso"
+biome_id = "forest"
+ai_type = 12
+max_hp = 38
+max_armor = 6
+damage = 3
+move_speed = 44.0
+preferred_distance = 68.0
+attack_cooldown = 2.1
+telegraph_time = 0.52
+projectile_speed = 145.0
+collision_radius = 6.5
+hurtbox_shape = 1
+hurtbox_offset = Vector2(0, -11)
+hurtbox_size = Vector2(18, 20)
+coin_min = 2
+coin_drop_chance = 0.9
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/forest/moss_golem"
+threat_weight = 2

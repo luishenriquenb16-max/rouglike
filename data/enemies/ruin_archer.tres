@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_c60d3"]
+
+[resource]
+script = ExtResource("1_c60d3")
+id = "ruin_archer"
+display_name = "Arqueiro Silvestre"
+biome_id = "forest"
+ai_type = 1
+move_speed = 56.0
+attack_range = 195.0
+preferred_distance = 118.0
+attack_cooldown = 1.55
+telegraph_time = 0.42
+projectile_speed = 175.0
+hurtbox_offset = Vector2(0, -11)
+coin_max = 2
+coin_drop_chance = 0.8
+sprite_dir = "res://assets/enemies/forest/ruin_archer"

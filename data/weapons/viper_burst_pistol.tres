@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_h4uwm"]
+
+[resource]
+script = ExtResource("1_h4uwm")
+id = "viper_burst_pistol"
+display_name = "Pistola Víbora"
+subfamily = "Pistola de Rajada"
+fire_mode = 2
+rarity = 1
+description = "Rajadas rápidas de 3 dardos corrosivos que envenenam alvos."
+damage = 5
+fire_rate = 2.5
+magazine_size = 18
+energy_cost = 1
+reload_time = 1.1
+projectile_speed = 460.0
+attack_range = 330.0
+spread_degrees = 4.5
+crit_chance = 0.12
+burst_count = 3
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+element = 4
+element_chance = 0.45
+sprite_path = "res://assets/weapons/pistols/viper_burst_pistol.png"
+projectile_sprite_path = "res://assets/projectiles/venom_dart.png"
+projectile_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+shop_price = 50

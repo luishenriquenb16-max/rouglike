@@ -1,11 +1,10 @@
 class_name PlayerController
 extends CharacterBody2D
 ## Playable Hero Controller supporting:
-## - 8-direction normalized WASD + gamepad movement
-## - Independent 360-degree mouse/right-stick aiming
-## - 2-3 slot weapon inventory with all 10 categories & 7 fire modes (semi, auto, burst, charge, melee, laser, continuous laser)
-## - Active skill + Dash + Passive + Buffs/Synergies + Downed/Co-op Revive
-## - Host-Authoritative LAN input/state synchronization & smooth client interpolation
+## - 8-direction normalized WASD + gamepad movement & 360-degree mouse/right-stick aiming
+## - 56-weapon arsenal across 7 families, 6 rarities, 8 elements & 15 exclusive mechanics
+## - 3-hit melee/magic combos, dual-mode charged shots, summons, rune mines, 360° rings, weapon drop [G] & upgrades
+## - Active skill + Dash + Passive + Buffs/Synergies + Downed/Co-op Revive + Host-Authoritative LAN sync.
 
 var peer_id: int = 1
 var player_name: String = "Explorador"
@@ -22,6 +21,7 @@ var stats: StatModifierComponent
 # Weapons & Combat state
 var weapon_ids: Array[String] = []
 var weapon_ammo: Array[int] = []
+var weapon_upgrades: Dictionary = {} # weapon_id -> upgrade tier (0..3)
 var active_slot: int = 0
 var _fire_cd: float = 0.0
 var _reload_timer: float = 0.0
@@ -31,7 +31,11 @@ var _charging: bool = false
 var _burst_remaining: int = 0
 var _burst_timer: float = 0.0
 var _spinup_time: float = 0.0
+var _combo_step: int = 0
+var _combo_reset_t: float = 0.0
+var _recoil_offset: float = 0.0
 var _siphon_kill_counter: int = 0
+var _holy_crit_counter: int = 0
 
 # Skills, Dash & Special states
 var skill_cd: float = 0.0
@@ -89,7 +93,6 @@ func setup(p_peer_id: int, p_name: String, p_char_id: String, p_skill_id: String
 	collision_layer = (1 << 2)
 	collision_mask = (1 << 0) | (1 << 1)
 
-	# Components
 	stats = StatModifierComponent.new()
 	add_child(stats)
 	stats.setup(char_data.passive_id, char_level)
@@ -113,7 +116,6 @@ func setup(p_peer_id: int, p_name: String, p_char_id: String, p_skill_id: String
 	status_effects.fire_immune = stats.fire_and_blast_shield
 	status_effects.dot_tick.connect(_on_dot_tick)
 
-	# Weapons
 	if not saved_state.is_empty():
 		var sb: Array = saved_state.get("buffs", [])
 		for bid in sb:
@@ -128,22 +130,31 @@ func setup(p_peer_id: int, p_name: String, p_char_id: String, p_skill_id: String
 		weapon_ammo.clear()
 		for am in saved_state.get("ammo", [0]):
 			weapon_ammo.append(int(am))
+		weapon_upgrades = saved_state.get("weapon_upgrades", {}).duplicate()
 		active_slot = clampi(int(saved_state.get("active_slot", 0)), 0, maxi(0, weapon_ids.size() - 1))
 	else:
 		weapon_ids = [char_data.starter_weapon_id]
 		var w0 := ContentDB.get_weapon(char_data.starter_weapon_id)
 		weapon_ammo = [w0.magazine_size if w0 != null else 0]
+		weapon_upgrades.clear()
 		active_slot = 0
 
 	_build_visuals()
 	_refresh_weapon_visual()
+	if not EventBus.run_ended.is_connected(_on_run_ended_anim):
+		EventBus.run_ended.connect(_on_run_ended_anim)
 	call_deferred("_emit_initial_ui")
 
+func _on_run_ended_anim(victory: bool, _summary: Dictionary) -> void:
+	if victory and _sprite != null and not health.is_dead and not health.is_downed:
+		if _sprite.sprite_frames.has_animation(&"victory"):
+			_current_anim = &"victory"
+			_sprite.play(&"victory")
+
 func _build_visuals() -> void:
-	# Fixed foot collider (independent of animation!)
 	var col := CollisionShape2D.new()
 	var sh := CircleShape2D.new()
-	sh.radius = 5.5
+	sh.radius = 5.2
 	col.shape = sh
 	col.position = Vector2(0, 2)
 	add_child(col)
@@ -213,8 +224,27 @@ func get_active_weapon() -> WeaponData:
 		return ContentDB.get_weapon("aether_pistol")
 	return ContentDB.get_weapon(weapon_ids[clampi(active_slot, 0, weapon_ids.size() - 1)])
 
+func get_weapon_upgrade_tier(wid: String) -> int:
+	return int(weapon_upgrades.get(wid, 0))
+
+func upgrade_active_weapon() -> bool:
+	var w := get_active_weapon()
+	if w == null:
+		return false
+	var cur := get_weapon_upgrade_tier(w.id)
+	if cur >= 3:
+		return false
+	weapon_upgrades[w.id] = cur + 1
+	_emit_weapon_changed()
+	return true
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_local_controlled() or get_tree().paused:
+		return
+	if event.is_action_pressed("toggle_hitbox_debug"):
+		var on := CombatDebugOverlay.toggle()
+		EventBus.floating_text.emit(global_position + Vector2(0, -16), "DEBUG HITBOX: ON" if on else "DEBUG HITBOX: OFF", Color("#22C55E") if on else Color("#94A3B8"))
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseButton and event.pressed:
 		var mb := event as InputEventMouseButton
@@ -222,10 +252,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			request_swap_weapon()
 
 func _physics_process(delta: float) -> void:
+	if _recoil_offset > 0.01:
+		_recoil_offset = lerpf(_recoil_offset, 0.0, clampf(delta * 18.0, 0.0, 1.0))
+	else:
+		_recoil_offset = 0.0
+	if _weapon_sprite != null:
+		var w := get_active_weapon()
+		var base_grip := w.grip_offset if w != null else Vector2(8.0, 0.0)
+		_weapon_sprite.position = Vector2(base_grip.x - _recoil_offset, base_grip.y)
+
 	if is_local_controlled():
 		_process_local_controls(delta)
 	elif not NetworkManager.is_host():
-		# Smooth interpolation for remote players on clients
 		if _has_net_pos:
 			global_position = global_position.lerp(_target_net_pos, clampf(delta * 16.0, 0.0, 1.0))
 		_update_visual_orientation()
@@ -234,7 +272,6 @@ func _physics_process(delta: float) -> void:
 	if NetworkManager.is_host():
 		_simulate_host_tick(delta)
 	else:
-		# Client-side prediction for responsive feel + smooth host reconciliation
 		var spd := _effective_move_speed()
 		velocity = move_input * spd
 		move_and_slide()
@@ -248,7 +285,6 @@ func _physics_process(delta: float) -> void:
 		_update_move_anim(move_input.length() > 0.1)
 
 func _process_local_controls(delta: float) -> void:
-	# 8-direction normalized movement
 	var mv := Vector2(
 		Input.get_axis("move_left", "move_right"),
 		Input.get_axis("move_up", "move_down")
@@ -257,7 +293,6 @@ func _process_local_controls(delta: float) -> void:
 		mv = mv.normalized()
 	move_input = mv
 
-	# Aim via mouse (or right gamepad stick if moved)
 	var joy_aim := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if joy_aim.length() > 0.3:
 		aim_angle = joy_aim.angle()
@@ -272,6 +307,8 @@ func _process_local_controls(delta: float) -> void:
 
 	if Input.is_action_just_pressed("swap_weapon"):
 		request_swap_weapon()
+	if Input.is_action_just_pressed("drop_weapon"):
+		request_drop_weapon()
 	if Input.is_action_just_pressed("reload"):
 		request_reload()
 	if Input.is_action_just_pressed("skill"):
@@ -314,8 +351,11 @@ func _simulate_host_tick(delta: float) -> void:
 		dash_cd = maxf(0.0, dash_cd - delta)
 	if _fire_cd > 0.0:
 		_fire_cd = maxf(0.0, _fire_cd - delta)
+	if _combo_reset_t > 0.0:
+		_combo_reset_t -= delta
+		if _combo_reset_t <= 0.0:
+			_combo_step = 0
 
-	# Invisibility timer (Shadow Veil)
 	if is_invisible:
 		_invis_timer -= delta
 		if _invis_timer <= 0.0:
@@ -323,13 +363,11 @@ func _simulate_host_tick(delta: float) -> void:
 			stats.set_temp_bonuses(0.0, 0.0)
 			_sprite.modulate.a = 1.0
 
-	# Reload timer
 	if _reloading:
 		_reload_timer -= delta
 		if _reload_timer <= 0.0:
 			_finish_reload()
 
-	# Burst fire queue
 	if _burst_remaining > 0:
 		_burst_timer -= delta
 		if _burst_timer <= 0.0:
@@ -343,7 +381,6 @@ func _simulate_host_tick(delta: float) -> void:
 	var fire_held: bool = bool(remote_input.get("fire_held", false))
 	var interact_held: bool = bool(remote_input.get("interact_held", false))
 
-	# Movement execution
 	if health.is_dead:
 		_seismic_rush_timer = 0.0
 		_dash_timer = 0.0
@@ -361,12 +398,11 @@ func _simulate_host_tick(delta: float) -> void:
 		velocity = mv * _effective_move_speed()
 		move_and_slide()
 
-	# Combat inputs (only when alive & not downed)
 	if not health.is_downed and not health.is_dead:
 		var w := get_active_weapon()
 		if w != null:
 			if fire_held:
-				if w.fire_mode in [WeaponData.FireMode.AUTO, WeaponData.FireMode.CONTINUOUS_LASER]:
+				if w.fire_mode in [WeaponData.FireMode.AUTO, WeaponData.FireMode.CONTINUOUS_LASER] or (w.fire_mode == WeaponData.FireMode.MELEE and w.fire_rate >= 3.0):
 					_spinup_time = minf(2.0, _spinup_time + delta)
 					if _fire_cd <= 0.0 and not _reloading:
 						_try_trigger_fire()
@@ -378,7 +414,6 @@ func _simulate_host_tick(delta: float) -> void:
 				if _charging:
 					_release_charge_shot()
 
-		# Co-op Revive handling (hold E near downed ally)
 		if interact_held:
 			_try_revive_nearby_ally(delta)
 
@@ -386,7 +421,6 @@ func _simulate_host_tick(delta: float) -> void:
 	_update_move_anim(velocity.length() > 4.0)
 	_bar_draw.queue_redraw()
 
-	# Replicate snapshot to clients in LAN
 	if NetworkManager.is_multiplayer_active():
 		_net_send_accum += delta
 		if _net_send_accum >= 0.04:
@@ -400,7 +434,7 @@ func _effective_move_speed() -> float:
 		return char_data.move_speed * 0.25
 	var sp := char_data.move_speed * stats.move_speed_mult * status_effects.get_speed_multiplier()
 	if _charging:
-		sp *= 0.72
+		sp *= 0.74
 	return sp
 
 func _effective_skill_cooldown() -> float:
@@ -408,7 +442,7 @@ func _effective_skill_cooldown() -> float:
 		return 5.0
 	return maxf(1.5, skill_data.cooldown * stats.cooldown_mult)
 
-# --- Weapon Firing ---
+# --- Weapon Firing & Exclusive Mechanics ---
 func _on_fire_pressed() -> void:
 	if health.is_downed or health.is_dead or _reloading:
 		return
@@ -439,12 +473,13 @@ func _try_trigger_fire(charge_ratio: float = 1.0) -> void:
 	var w := get_active_weapon()
 	if w == null or health.is_downed or health.is_dead:
 		return
-	# Check magazine
 	if w.magazine_size > 0 and weapon_ammo[active_slot] <= 0:
 		_start_reload()
 		return
-	# Check energy
-	if w.energy_cost > 0 and not health.spend_energy(w.energy_cost):
+	var eff_en_cost := w.energy_cost
+	if w.charge_slug_mode and charge_ratio >= 0.85:
+		eff_en_cost += 2
+	if eff_en_cost > 0 and not health.spend_energy(eff_en_cost):
 		AudioManager.play_sfx("empty", 0.05, -2.0)
 		EventBus.floating_text.emit(global_position, "SEM ENERGIA", Color("#38BDF8"))
 		_fire_cd = 0.28
@@ -471,11 +506,16 @@ func _perform_weapon_fire(charge_ratio: float) -> void:
 		_emit_weapon_changed()
 
 	var aim_dir := Vector2.from_angle(aim_angle)
-	var muzzle := global_position + Vector2(0, -4) + aim_dir * 12.0
+	var muzzle := global_position + Vector2(0, -4) + aim_dir * maxf(12.0, w.muzzle_distance)
+	_recoil_offset = clampf(w.recoil_px, 1.5, 5.5)
 
-	# Crit calculation
+	# 3-Hit Combo progression
+	_combo_step = (_combo_step + 1) % 3
+	_combo_reset_t = 1.35
+	var is_combo_finisher := (_combo_step == 0 and w.combo_finisher != "")
+
 	var crit_chance := char_data.base_crit_chance + w.crit_chance + stats.crit_chance_add
-	var is_crit := guaranteed_crit_next or (randf() < crit_chance)
+	var is_crit := guaranteed_crit_next or is_combo_finisher or (randf() < crit_chance)
 	var crit_mult := w.crit_multiplier
 	if guaranteed_crit_next:
 		crit_mult = 2.5
@@ -485,38 +525,101 @@ func _perform_weapon_fire(charge_ratio: float) -> void:
 			stats.set_temp_bonuses(0.0, 0.0)
 			_sprite.modulate.a = 1.0
 
-	var raw_dmg := float(w.damage) * stats.damage_mult * charge_ratio
+	var upg_mult := 1.0 + 0.18 * float(get_weapon_upgrade_tier(w.id))
+	var raw_dmg := float(w.damage) * upg_mult * stats.damage_mult * charge_ratio
 	if is_last_bullet and w.last_shot_bonus > 1.0:
 		raw_dmg *= w.last_shot_bonus
-	if w.element != WeaponData.ElementType.NONE:
+	if w.element != WeaponData.ElementType.NONE or w.multi_elements.size() > 0:
 		raw_dmg *= stats.elemental_damage_mult
 	if is_crit:
 		raw_dmg *= crit_mult
 	var final_dmg := maxi(1, int(round(raw_dmg)))
 
+	# Holy Sanctified Rod passive: every 6 crits restores +1 Armor!
+	if is_crit and w.element == WeaponData.ElementType.HOLY:
+		_holy_crit_counter += 1
+		if _holy_crit_counter >= 6:
+			_holy_crit_counter = 0
+			health.add_armor(1)
+
 	var world := get_effects_parent()
 	AudioManager.play_sfx(w.sfx_fire, 0.08, -2.0)
 	_play_attack_anim(w.fire_mode == WeaponData.FireMode.MELEE)
 
-	if w.fire_mode == WeaponData.FireMode.MELEE:
+	# 1. Weapon Summoning (e.g. Necromancer Skull Tome)
+	if w.summon_kind == "skull_wisp":
+		var existing := get_tree().get_nodes_in_group("skull_summons")
+		if existing.size() >= maxi(1, w.max_summons) and is_instance_valid(existing[0]):
+			existing[0].queue_free()
+		var sk := SummonEntities.SpectralSkullSummon.new()
+		sk.owner_peer_id = peer_id
+		sk.damage = final_dmg
+		sk.global_position = muzzle + Vector2(randf_range(-6, 6), randf_range(-6, 6))
+		world.add_child(sk)
+		VfxSpawner.spawn_anim(world, "magic_cast", muzzle, 0.0, w.projectile_color, 0.75)
+
+	# 2. Proximity Rune Mine Layer
+	elif w.is_mine:
+		var mines := get_tree().get_nodes_in_group("player_mines")
+		if mines.size() >= maxi(1, w.max_summons) and is_instance_valid(mines[0]):
+			mines[0].queue_free()
+		var mn := SummonEntities.ProximityMineEntity.new()
+		mn.owner_peer_id = peer_id
+		mn.damage = final_dmg
+		mn.blast_radius = maxf(48.0, w.explosion_radius)
+		mn.element = w.element
+		mn.global_position = global_position + aim_dir * 20.0
+		world.add_child(mn)
+
+	# 3. Diverse Melee Weapons + 3-Hit Combo Finishers
+	elif w.fire_mode == WeaponData.FireMode.MELEE:
+		var eff_arc := w.melee_arc_degrees
+		var eff_style := w.melee_style
+		var eff_dmg := final_dmg
+		if is_combo_finisher and w.combo_finisher == "spin_360":
+			eff_arc = 360.0
+			eff_style = "spin_360"
+			eff_dmg = int(round(float(final_dmg) * 1.35))
+			EventBus.floating_text.emit(global_position + Vector2(0, -16), "GIRO 360°!", w.projectile_color)
+
 		var sl := MeleeSlash.new()
 		sl.configure({
 			"owner_peer_id": peer_id,
 			"pos": global_position + Vector2(0, -4),
 			"dir": aim_dir,
 			"reach": w.attack_range * stats.melee_range_mult,
-			"arc_deg": w.melee_arc_degrees,
-			"damage": final_dmg,
+			"arc_deg": eff_arc,
+			"style": eff_style,
+			"damage": eff_dmg,
 			"is_crit": is_crit,
 			"knockback": w.knockback,
-			"stun": w.stun_duration,
+			"stun": w.stun_duration + (0.35 if is_combo_finisher and w.combo_finisher == "shockwave" else 0.0),
 			"cut_bullets": w.destroys_projectiles,
 			"reflect_bullets": stats.melee_reflects_bullets,
+			"element": w.element,
+			"element_chance": w.element_chance,
+			"elemental_mult": stats.elemental_damage_mult,
+			"applies_mark": w.applies_mark,
+			"pull_inward": w.vortex_pull_force,
 			"color": w.projectile_color,
 		})
 		world.add_child(sl)
-		# Phantom Slash synergy: melee crits fire a flying piercing slash wave!
-		if is_crit and stats.syn_phantom_slash:
+
+		# Combo Finisher projectiles (Venom Fangs, Crescent Wave, Thunder Lance) or Phantom Slash Synergy!
+		if is_combo_finisher and w.combo_finisher in ["venom_fangs", "crescent_wave", "thunder_lance"]:
+			var wave_count := 2 if w.combo_finisher == "venom_fangs" else 1
+			for wi in wave_count:
+				var wang := aim_angle + (lerpf(-0.18, 0.18, float(wi)) if wave_count > 1 else 0.0)
+				var cw := Projectile.new()
+				cw.configure({
+					"player_owned": true, "owner_peer_id": peer_id, "pos": muzzle, "dir": Vector2.from_angle(wang),
+					"speed": 440.0, "damage": maxi(4, int(round(float(final_dmg) * 0.85))), "is_crit": true,
+					"range": 240.0, "pierce": 3, "element": w.element, "element_chance": 0.85,
+					"chain_lightning": 2 if w.combo_finisher == "thunder_lance" else 0,
+					"sprite": w.projectile_sprite_path, "color": w.projectile_color,
+				})
+				world.add_child(cw)
+		elif is_crit and stats.syn_phantom_slash:
 			var wave := Projectile.new()
 			wave.configure({
 				"player_owned": true, "owner_peer_id": peer_id, "pos": muzzle, "dir": aim_dir,
@@ -524,51 +627,86 @@ func _perform_weapon_fire(charge_ratio: float) -> void:
 				"sprite": "res://assets/projectiles/sniper_beam.png", "color": Color("#2DD4BF"),
 			})
 			world.add_child(wave)
+
+	# 4. Instant & Continuous Bouncing / Chain Lasers
 	elif w.fire_mode in [WeaponData.FireMode.LASER, WeaponData.FireMode.CONTINUOUS_LASER]:
 		_fire_bouncing_laser(muzzle, aim_dir, w, final_dmg, is_crit, world)
+
+	# 5. Ballistic, Elemental, Radial 360°, Splitting, Sticky, Vortex & Multi-Element Projectiles
 	else:
 		VfxSpawner.spawn_anim(world, "muzzle_flash", muzzle, aim_angle, w.projectile_color, 0.9)
 		var count := maxi(1, w.pellets)
-		var spread_rad := deg_to_rad(w.spread_degrees * stats.spread_mult)
+		var use_ring := w.radial_ring_fire
+		var eff_expl := w.explosion_radius
+		var eff_pierce := w.pierce_count + (1 if charge_ratio >= 0.92 and w.fire_mode == WeaponData.FireMode.CHARGE else 0)
+		var eff_dmg_p := final_dmg
+		var eff_spread_deg := w.spread_degrees * stats.spread_mult
+
+		# Dual-mode Charge Slug (Magma Slug Shotgun / Supernova Caster): full charge condenses spread into a devastating super-shot!
+		if w.charge_slug_mode and charge_ratio >= 0.85:
+			use_ring = false
+			eff_dmg_p = int(round(float(final_dmg) * float(maxi(2, count)) * 0.72))
+			count = 1
+			eff_spread_deg = 0.0
+			eff_pierce += 3
+			eff_expl = maxf(eff_expl, 52.0)
+
+		var spread_rad := deg_to_rad(eff_spread_deg)
 		for i in count:
 			var ang := aim_angle
-			if count > 1:
-				ang += lerpf(-spread_rad * 0.5, spread_rad * 0.5, float(i) / float(count - 1)) + randf_range(-0.03, 0.03)
+			if use_ring:
+				ang = aim_angle + TAU * (float(i) / float(maxi(1, count)))
+			elif count > 1:
+				ang += lerpf(-spread_rad * 0.5, spread_rad * 0.5, float(i) / float(count - 1)) + randf_range(-0.02, 0.02)
 			else:
 				ang += randf_range(-spread_rad * 0.5, spread_rad * 0.5)
+
 			var pdir := Vector2.from_angle(ang)
+			var p_elem := w.element
+			var p_col := w.projectile_color
+			if w.multi_elements.size() > 0:
+				p_elem = int(w.multi_elements[i % w.multi_elements.size()]) as WeaponData.ElementType
+				p_col = WeaponData.element_color(p_elem)
+
 			var p := Projectile.new()
 			p.configure({
 				"player_owned": true,
 				"owner_peer_id": peer_id,
 				"owner_node": self,
-				"pos": muzzle,
+				"pos": (global_position + Vector2(0, -4) + pdir * 12.0) if use_ring else muzzle,
 				"dir": pdir,
-				"speed": w.projectile_speed * stats.projectile_speed_mult * (1.2 if charge_ratio >= 0.95 else 1.0),
-				"damage": final_dmg,
+				"speed": w.projectile_speed * stats.projectile_speed_mult * (1.22 if charge_ratio >= 0.92 else 1.0),
+				"damage": eff_dmg_p,
 				"is_crit": is_crit,
 				"knockback": w.knockback,
 				"range": w.attack_range,
-				"pierce": w.pierce_count + (1 if charge_ratio >= 0.95 and w.fire_mode == WeaponData.FireMode.CHARGE else 0),
+				"pierce": eff_pierce,
 				"bounces": w.bounce_count + stats.extra_bounces,
+				"enemy_bounces": w.enemy_bounce_count,
 				"homing": w.homing_strength,
-				"explosion_radius": w.explosion_radius,
+				"explosion_radius": eff_expl,
 				"fire_pool": w.leaves_fire_pool,
 				"chain_lightning": w.chain_lightning_targets,
 				"boomerang": w.boomerang_return,
-				"element": w.element,
+				"split_count": w.split_count,
+				"split_ratio": w.split_damage_ratio,
+				"sticky_fuse": w.sticky_fuse_time,
+				"vortex_pull": w.vortex_pull_force,
+				"field_duration": w.field_duration,
+				"damage_trail": w.leaves_damage_trail,
+				"applies_mark": w.applies_mark,
+				"element": p_elem,
 				"element_chance": w.element_chance,
 				"elemental_mult": stats.elemental_damage_mult,
 				"syn_prism": stats.syn_elemental_prism,
 				"crit_chain": stats.crit_chain_lightning,
 				"sprite": w.projectile_sprite_path,
-				"color": w.projectile_color,
+				"color": p_col,
 			})
 			world.add_child(p)
 			if NetworkManager.is_multiplayer_active():
-				_rpc_visual_projectile.rpc(muzzle, pdir, w.projectile_speed * stats.projectile_speed_mult, w.attack_range, w.projectile_sprite_path, w.projectile_color, w.sfx_fire)
+				_rpc_visual_projectile.rpc(p.global_position, pdir, p.speed, w.attack_range, w.projectile_sprite_path, p_col, w.sfx_fire)
 
-	# Trigger Stellar Orbs synergy if active!
 	if is_instance_valid(active_stellar_orbs) and active_stellar_orbs.has_method("trigger_coordinated_strike"):
 		active_stellar_orbs.call("trigger_coordinated_strike", aim_dir, w, stats.damage_mult)
 
@@ -593,20 +731,34 @@ func _fire_bouncing_laser(origin: Vector2, dir: Vector2, w: WeaponData, dmg: int
 			seg_end = Vector2(hit["position"])
 		pts.append(seg_end)
 
-		# Hit every enemy intersecting this laser segment
 		for e in get_tree().get_nodes_in_group("enemies"):
 			if not is_instance_valid(e) or not (e is Node2D):
 				continue
-			var closest := Geometry2D.get_closest_point_to_segment((e as Node2D).global_position, cur_pos, seg_end)
-			if closest.distance_to((e as Node2D).global_position) <= 13.0 and e.has_method("apply_hit"):
+			var hit_ok := false
+			var imp_pt := (e as Node2D).global_position
+			if e.has_method("intersects_segment"):
+				var hres: Dictionary = e.call("intersects_segment", cur_pos, seg_end, 5.5)
+				hit_ok = bool(hres.get("hit", false))
+				imp_pt = Vector2(hres.get("point", imp_pt))
+			else:
+				var cl := Geometry2D.get_closest_point_to_segment((e as Node2D).global_position, cur_pos, seg_end)
+				hit_ok = cl.distance_to((e as Node2D).global_position) <= 13.0
+				imp_pt = cl
+
+			if hit_ok and e.has_method("apply_hit"):
 				e.call("apply_hit", {
 					"damage": seg_dmg,
 					"is_crit": is_crit,
 					"knockback": cur_dir * 45.0,
 					"element": w.element if randf() <= maxf(w.element_chance, 0.5) else WeaponData.ElementType.NONE,
 					"elemental_mult": stats.elemental_damage_mult,
+					"applies_mark": w.applies_mark,
+					"impact_pos": imp_pt,
 					"attacker_peer_id": peer_id,
 				})
+				# Chain-lightning Tesla beam jump!
+				if w.chain_lightning_targets > 0:
+					_laser_chain_jump(e as Node2D, w.chain_lightning_targets, maxi(2, int(round(float(seg_dmg) * 0.55))), world)
 
 		if hit.is_empty():
 			break
@@ -624,7 +776,31 @@ func _fire_bouncing_laser(origin: Vector2, dir: Vector2, w: WeaponData, dmg: int
 	if NetworkManager.is_multiplayer_active():
 		_rpc_visual_laser.rpc(pts, w.projectile_color, w.sfx_fire)
 
-# --- Reload, Weapon Swap & Pickup ---
+func _laser_chain_jump(first_e: Node2D, jumps: int, jdmg: int, world: Node) -> void:
+	var visited := {first_e.get_instance_id(): true}
+	var cpos: Vector2 = first_e.call("get_hurtbox_center") if first_e.has_method("get_hurtbox_center") else first_e.global_position
+	var pts := PackedVector2Array([cpos])
+	for _i in jumps:
+		var best: Node2D = null
+		var bd := 96.0
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if is_instance_valid(e) and e is Node2D and not visited.has(e.get_instance_id()) and e.get("is_intangible") != true:
+				var ep: Vector2 = e.call("get_hurtbox_center") if e.has_method("get_hurtbox_center") else (e as Node2D).global_position
+				var d := ep.distance_to(cpos)
+				if d < bd:
+					bd = d
+					best = e as Node2D
+		if best == null:
+			break
+		visited[best.get_instance_id()] = true
+		cpos = best.call("get_hurtbox_center") if best.has_method("get_hurtbox_center") else best.global_position
+		pts.append(cpos)
+		if best.has_method("apply_hit"):
+			best.call("apply_hit", {"damage": jdmg, "is_crit": false, "knockback": Vector2.ZERO, "element": WeaponData.ElementType.LIGHTNING, "attacker_peer_id": peer_id})
+	if pts.size() >= 2 and world != null:
+		VfxSpawner.spawn_laser_beam(world, pts, Color("#FDE047"), 2.0, 0.12)
+
+# --- Reload, Weapon Swap, Drop & Pickup ---
 func _start_reload() -> void:
 	var w := get_active_weapon()
 	if w == null or w.magazine_size <= 0 or _reloading:
@@ -633,6 +809,9 @@ func _start_reload() -> void:
 		return
 	_reloading = true
 	_reload_timer = maxf(0.25, w.reload_time / maxf(0.5, stats.fire_rate_mult))
+	if _sprite != null and _sprite.sprite_frames.has_animation(&"reload") and not health.is_downed and not health.is_dead:
+		_current_anim = &"reload"
+		_sprite.play(&"reload")
 	AudioManager.play_sfx("reload", 0.05, -2.0)
 
 func _finish_reload() -> void:
@@ -654,15 +833,41 @@ func request_swap_weapon() -> void:
 	else:
 		_rpc_client_action.rpc_id(1, "swap", aim_angle)
 
+func request_drop_weapon() -> void:
+	if NetworkManager.is_host():
+		_do_drop_weapon()
+	else:
+		_rpc_client_action.rpc_id(1, "drop", aim_angle)
+
 func _do_swap_weapon() -> void:
 	if weapon_ids.size() <= 1:
 		return
 	_reloading = false
 	_charging = false
+	_combo_step = 0
 	active_slot = (active_slot + 1) % weapon_ids.size()
 	_refresh_weapon_visual()
 	_emit_weapon_changed()
 	AudioManager.play_sfx("ui_hover", 0.06, -3.0)
+	if NetworkManager.is_multiplayer_active():
+		_rpc_sync_weapons.rpc(weapon_ids, weapon_ammo, active_slot)
+
+func _do_drop_weapon() -> void:
+	if weapon_ids.size() <= 1 or health.is_downed or health.is_dead:
+		EventBus.floating_text.emit(global_position, "MANTENHA 1 ARMA!", Color("#94A3B8"))
+		return
+	var dropped_id := weapon_ids[active_slot]
+	weapon_ids.remove_at(active_slot)
+	weapon_ammo.remove_at(active_slot)
+	active_slot = clampi(active_slot, 0, weapon_ids.size() - 1)
+	_reloading = false
+	_charging = false
+	_refresh_weapon_visual()
+	_emit_weapon_changed()
+	var wp := WeaponPickup.new()
+	wp.setup(randi(), dropped_id, global_position + Vector2.from_angle(aim_angle) * 18.0)
+	get_effects_parent().add_child(wp)
+	AudioManager.play_sfx("ui_click", 0.06, -2.0)
 	if NetworkManager.is_multiplayer_active():
 		_rpc_sync_weapons.rpc(weapon_ids, weapon_ammo, active_slot)
 
@@ -680,6 +885,8 @@ func pickup_weapon(new_weapon_id: String) -> String:
 		weapon_ids[active_slot] = new_weapon_id
 		weapon_ammo[active_slot] = wd.magazine_size
 	_reloading = false
+	_charging = false
+	_combo_step = 0
 	_refresh_weapon_visual()
 	_emit_weapon_changed()
 	if NetworkManager.is_multiplayer_active():
@@ -714,7 +921,8 @@ func start_seismic_rush(dir: Vector2, dmg: int, dur: float) -> void:
 func _tick_seismic_rush_hits() -> void:
 	for e in get_tree().get_nodes_in_group("enemies"):
 		if is_instance_valid(e) and e is Node2D and not _seismic_hit_ids.has(e.get_instance_id()):
-			if (e as Node2D).global_position.distance_to(global_position) <= 26.0:
+			var hit_ok := bool(e.call("intersects_circle", global_position, 26.0)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= 26.0)
+			if hit_ok:
 				_seismic_hit_ids[e.get_instance_id()] = true
 				if e.has_method("apply_hit"):
 					e.call("apply_hit", {"damage": _seismic_rush_dmg, "is_crit": false, "knockback": _seismic_rush_dir * 210.0, "stun": 0.4, "attacker_peer_id": peer_id})
@@ -802,6 +1010,9 @@ func _recompute_max_stats(preserve_ratio: bool) -> void:
 	_emit_stats_changed()
 
 func on_enemy_killed_by_me() -> void:
+	var w := get_active_weapon()
+	if w != null and w.id == "void_sniper":
+		health.restore_energy(6)
 	if char_data.passive_id == "shadow_agility":
 		skill_cd = maxf(0.0, skill_cd - 1.0)
 		dash_cd = maxf(0.0, dash_cd - 1.0)
@@ -873,14 +1084,15 @@ func _on_died() -> void:
 	EventBus.floating_text.emit(global_position, "VOCÊ MORREU!", Color("#F43F5E"))
 	EventBus.player_downed_changed.emit(peer_id, true, 0.0)
 
-# --- Visuals & Prompts ---
+# --- Visuals & Comparison Prompts ---
 func _refresh_weapon_visual() -> void:
 	var w := get_active_weapon()
 	if w == null or _weapon_sprite == null:
 		return
 	var is_tall := w.category in [WeaponData.Category.MELEE, WeaponData.Category.MAGIC]
-	var sf := SpriteFramesBuilder.build_single_anim(w.sprite_path, "fire", 32, 32 if is_tall else 16, 18.0, false)
+	var sf := SpriteFramesBuilder.build_single_anim(w.sprite_path, "fire", 64, 64 if is_tall else 32, 18.0, false)
 	_weapon_sprite.sprite_frames = sf
+	_weapon_sprite.scale = Vector2(0.5, 0.5)
 	_weapon_sprite.animation = &"fire"
 	_weapon_sprite.frame = 0
 	_weapon_sprite.stop()
@@ -906,6 +1118,7 @@ func _update_visual_orientation() -> void:
 
 	_weapon_pivot.visible = not health.is_downed and not health.is_dead
 	_weapon_pivot.rotation = aim_angle
+	_weapon_pivot.z_index = -1 if sin(aim_angle) < -0.35 else 2
 	_weapon_sprite.flip_v = facing_left
 
 func _update_move_anim(is_moving: bool) -> void:
@@ -913,7 +1126,15 @@ func _update_move_anim(is_moving: bool) -> void:
 		return
 	if _sprite.animation in [&"attack", &"shoot", &"skill", &"hurt"] and _sprite.is_playing():
 		return
-	var target: StringName = &"walk" if is_moving else &"idle"
+	var target: StringName = &"idle"
+	if is_moving:
+		var sprinting := (_dash_timer > 0.0 or _seismic_rush_timer > 0.0 or (stats != null and stats.move_speed_mult >= 1.14))
+		if sprinting and _sprite.sprite_frames.has_animation(&"run"):
+			target = &"run"
+		else:
+			target = &"walk"
+	elif _reloading and _sprite.sprite_frames.has_animation(&"reload"):
+		target = &"reload"
 	if _sprite.animation != target:
 		_current_anim = target
 		_sprite.play(target)
@@ -931,7 +1152,6 @@ func _find_nearest_interactable() -> Node:
 	return best
 
 func _update_local_interact_prompt() -> void:
-	# Check downed ally revive prompt first
 	for pl in get_tree().get_nodes_in_group("players"):
 		if pl != self and is_instance_valid(pl):
 			var other := pl as PlayerController
@@ -939,11 +1159,16 @@ func _update_local_interact_prompt() -> void:
 				EventBus.interact_prompt_changed.emit(true, "[Segurar E] Reviver %s (%d%%)" % [other.player_name, int(other.health.revive_progress * 100.0)], "Ressuscita com 50% HP", Color("#4ADE80"))
 				return
 	var inter := _find_nearest_interactable()
-	if inter != null and inter.has_method("get_prompt_info"):
-		var info: Dictionary = inter.call("get_prompt_info")
-		EventBus.interact_prompt_changed.emit(true, String(info.get("text", "[E] Interagir")), String(info.get("detail", "")), Color(info.get("color", Color.WHITE)))
-	else:
-		EventBus.interact_prompt_changed.emit(false, "", "", Color.WHITE)
+	if inter != null:
+		if inter is WeaponPickup and inter.has_method("get_comparison_prompt"):
+			var info_w: Dictionary = inter.call("get_comparison_prompt", get_active_weapon())
+			EventBus.interact_prompt_changed.emit(true, String(info_w.get("text", "")), String(info_w.get("detail", "")), Color(info_w.get("color", Color.WHITE)))
+			return
+		elif inter.has_method("get_prompt_info"):
+			var info: Dictionary = inter.call("get_prompt_info")
+			EventBus.interact_prompt_changed.emit(true, String(info.get("text", "[E] Interagir")), String(info.get("detail", "")), Color(info.get("color", Color.WHITE)))
+			return
+	EventBus.interact_prompt_changed.emit(false, "", "", Color.WHITE)
 
 func _emit_stats_changed() -> void:
 	var d := health.to_dict()
@@ -963,6 +1188,7 @@ func export_run_state() -> Dictionary:
 		"energy": health.energy,
 		"weapons": weapon_ids.duplicate(),
 		"ammo": weapon_ammo.duplicate(),
+		"weapon_upgrades": weapon_upgrades.duplicate(),
 		"active_slot": active_slot,
 		"buffs": stats.owned_buff_ids.duplicate(),
 	}
@@ -987,6 +1213,7 @@ func _rpc_client_action(act: String, aim: float) -> void:
 		"fire_press": _on_fire_pressed()
 		"fire_release": _on_fire_released()
 		"swap": _do_swap_weapon()
+		"drop": _do_drop_weapon()
 		"reload": _start_reload()
 		"skill": _do_cast_skill()
 		"dash": _do_dash()
@@ -1067,20 +1294,17 @@ class _OverheadBars extends Node2D:
 	func _draw() -> void:
 		if player_ref == null:
 			return
-		# Reload progress bar
 		if player_ref._reloading:
 			var w := player_ref.get_active_weapon()
 			var total := maxf(0.1, w.reload_time) if w != null else 1.0
 			var t := 1.0 - clampf(player_ref._reload_timer / total, 0.0, 1.0)
 			draw_rect(Rect2(-12, -2, 24, 3), Color(0.1, 0.1, 0.15, 0.85))
 			draw_rect(Rect2(-11, -1, 22.0 * t, 1.5), Color("#FBBF24"))
-		# Charge weapon bar
 		elif player_ref._charging:
 			var w := player_ref.get_active_weapon()
 			var t := clampf(player_ref._charge_time / maxf(0.1, w.charge_time if w != null else 0.7), 0.0, 1.0)
 			draw_rect(Rect2(-12, -2, 24, 3), Color(0.1, 0.1, 0.15, 0.85))
-			draw_rect(Rect2(-11, -1, 22.0 * t, 1.5), Color("#22D3EE"))
-		# Downed revive ring
+			draw_rect(Rect2(-11, -1, 22.0 * t, 1.5), Color("#FF3B6B") if t >= 0.92 else Color("#22D3EE"))
 		if player_ref.health.is_downed:
 			draw_arc(Vector2(0, 14), 11.0, -PI * 0.5, -PI * 0.5 + TAU * player_ref.health.revive_progress, 24, Color("#4ADE80"), 2.5)
 			draw_arc(Vector2(0, 14), 11.0, 0.0, TAU, 24, Color(0.95, 0.25, 0.35, 0.45), 1.2)

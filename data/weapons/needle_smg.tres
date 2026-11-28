@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_pu2u5"]
+
+[resource]
+script = ExtResource("1_pu2u5")
+id = "needle_smg"
+display_name = "Submetralhadora Agulha"
+category = 1
+subfamily = "Submetralhadora"
+fire_mode = 1
+description = "Alta cadência de agulhas metálicas que atravessam o primeiro alvo."
+damage = 4
+fire_rate = 9.5
+magazine_size = 34
+energy_cost = 1
+reload_time = 1.25
+projectile_speed = 510.0
+attack_range = 330.0
+spread_degrees = 8.0
+crit_chance = 0.1
+charge_time = 0.65
+pierce_count = 1
+multi_elements = PackedInt32Array()
+sprite_path = "res://assets/weapons/rifles/needle_smg.png"
+projectile_sprite_path = "res://assets/projectiles/sniper_beam.png"
+projectile_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+sfx_fire = "minigun"
+shop_price = 36

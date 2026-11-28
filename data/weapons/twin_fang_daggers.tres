@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_g3s5t"]
+
+[resource]
+script = ExtResource("1_g3s5t")
+id = "twin_fang_daggers"
+display_name = "Adagas Presas Gêmeas"
+category = 8
+subfamily = "Adagas Duplas"
+fire_mode = 4
+rarity = 1
+description = "Velocidade extrema a curta distância; o 3º golpe lança duas presas venenosas!"
+damage = 8
+fire_rate = 5.0
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 34.0
+spread_degrees = 0.0
+crit_chance = 0.26
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+melee_arc_degrees = 76.0
+melee_style = "twin_daggers"
+combo_finisher = "venom_fangs"
+destroys_projectiles = true
+element = 4
+element_chance = 0.4
+sprite_path = "res://assets/weapons/melee/twin_fang_daggers.png"
+projectile_sprite_path = "res://assets/projectiles/venom_dart.png"
+projectile_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+sfx_fire = "melee"
+shop_price = 52

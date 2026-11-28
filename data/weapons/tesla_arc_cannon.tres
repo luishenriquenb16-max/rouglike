@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_y44x3"]
+
+[resource]
+script = ExtResource("1_y44x3")
+id = "tesla_arc_cannon"
+display_name = "Canhão de Arco Tesla"
+category = 5
+subfamily = "Feixe Elétrico Contínuo"
+fire_mode = 6
+rarity = 3
+description = "Feixe contínuo de alta tensão que salta entre até 3 inimigos vizinhos!"
+fire_rate = 6.2
+energy_cost = 2
+reload_time = 0.0
+projectile_speed = 999.0
+attack_range = 360.0
+spread_degrees = 0.0
+crit_chance = 0.16
+charge_time = 0.65
+chain_lightning_targets = 3
+multi_elements = PackedInt32Array()
+element = 3
+element_chance = 0.55
+sprite_path = "res://assets/weapons/energy/tesla_arc_cannon.png"
+projectile_sprite_path = "res://assets/projectiles/lightning_bolt.png"
+projectile_color = Color(0.99215686, 0.8784314, 0.2784314, 1)
+sfx_fire = "laser"
+shop_price = 110

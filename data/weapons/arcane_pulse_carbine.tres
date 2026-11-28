@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_aivh2"]
+
+[resource]
+script = ExtResource("1_aivh2")
+id = "arcane_pulse_carbine"
+display_name = "Carabina Rúnica"
+category = 1
+subfamily = "Rifle Arcano"
+fire_mode = 1
+rarity = 1
+description = "Pulsos guiados que acumulam Ressonância e detonam Ruptura Arcana."
+damage = 7
+fire_rate = 5.2
+magazine_size = 22
+energy_cost = 1
+reload_time = 1.2
+projectile_speed = 430.0
+attack_range = 390.0
+crit_chance = 0.12
+charge_time = 0.65
+homing_strength = 2.8
+multi_elements = PackedInt32Array()
+element = 5
+element_chance = 0.4
+sprite_path = "res://assets/weapons/rifles/arcane_pulse_carbine.png"
+projectile_sprite_path = "res://assets/projectiles/star_orb.png"
+projectile_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+sfx_fire = "rifle"
+shop_price = 52

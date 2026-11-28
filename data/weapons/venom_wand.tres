@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_wqb00"]
+
+[resource]
+script = ExtResource("1_wqb00")
+id = "venom_wand"
+display_name = "Varinha de Espinhos"
+category = 6
+subfamily = "Varinha Elemental"
+fire_mode = 1
+description = "Canaliza espinhos venenosos contínuos de baixo custo."
+fire_rate = 3.6
+energy_cost = 1
+reload_time = 0.0
+projectile_speed = 410.0
+attack_range = 330.0
+spread_degrees = 5.0
+crit_chance = 0.1
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+element = 4
+element_chance = 0.4
+sprite_path = "res://assets/weapons/magic/venom_wand.png"
+projectile_sprite_path = "res://assets/projectiles/venom_dart.png"
+projectile_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+sfx_fire = "magic"
+shop_price = 32

@@ -1,15 +1,18 @@
 extends Node
-## Orchestrates run lifecycle, floor progression (1-1 to 3-3 + Endless), difficulty scaling,
-## and scene transitions between Main Menu, Lobby, and Dungeon Run.
+## Orchestrates run lifecycle, 5-World 15-Stage campaign progression (1-1 to 5-3 + Post-Boss Endless Loop),
+## tactical difficulty scaling (Normal, Veterano, Caos, Extremo), balanced economy, and LAN transitions.
 
 const SCENE_MAIN_MENU := "res://src/ui/main_menu.tscn"
 const SCENE_LOBBY := "res://src/world/lobby_scene.tscn"
 const SCENE_DUNGEON := "res://src/world/dungeon_run.tscn"
+const MAX_CAMPAIGN_WORLDS := 5
+const FLOORS_PER_WORLD := 3
 
 var run_active: bool = false
 var run_seed: int = 0
 var world_idx: int = 1
 var floor_idx: int = 1
+var loop_cycle: int = 0 # 0 = standard 15-stage campaign; >=1 = Post-Final-Boss Endless Rift Cycle!
 var difficulty: String = "normal"
 var shared_coins_coop: bool = true
 var player_roster: Dictionary = {}
@@ -20,7 +23,7 @@ var run_crystals_earned: int = 0
 var run_kills: int = 0
 var run_bosses_killed: int = 0
 var run_start_time_ms: int = 0
-var saved_player_states: Dictionary = {} # peer_id -> {hp, armor, energy, weapons, ammo, active_slot, buffs}
+var saved_player_states: Dictionary = {}
 
 func _ready() -> void:
 	EventBus.host_disconnected.connect(_on_host_disconnected)
@@ -54,13 +57,15 @@ func begin_run_synced(seed_val: int, p_diff: String, p_shared: bool, roster: Dic
 	run_seed = seed_val
 	world_idx = 1
 	floor_idx = 1
+	loop_cycle = 0
 	difficulty = p_diff
 	shared_coins_coop = p_shared
 	player_roster = roster.duplicate(true)
 	saved_player_states.clear()
 
-	var start_bonus := int(SaveManager.profile["lobby_upgrades"].get("starting_coins", 0)) * 15
-	run_coins = 20 + start_bonus
+	# Balanced starting coin reserve (makes early Shop & Statue strategic!)
+	var start_bonus := int(SaveManager.profile["lobby_upgrades"].get("starting_coins", 0)) * 10
+	run_coins = 12 + start_bonus
 	run_crystals_earned = 0
 	run_kills = 0
 	run_bosses_killed = 0
@@ -70,58 +75,91 @@ func begin_run_synced(seed_val: int, p_diff: String, p_shared: bool, roster: Dic
 	get_tree().change_scene_to_file(SCENE_DUNGEON)
 
 func stage_label() -> String:
+	if loop_cycle > 0:
+		return "C%d·%d-%d" % [loop_cycle, world_idx, floor_idx]
 	return "%d-%d" % [world_idx, floor_idx]
 
 func is_boss_floor() -> bool:
-	return floor_idx == 3
+	return floor_idx == FLOORS_PER_WORLD
+
+func is_final_campaign_stage() -> bool:
+	return loop_cycle == 0 and world_idx == MAX_CAMPAIGN_WORLDS and floor_idx == FLOORS_PER_WORLD
 
 func get_floor_seed() -> int:
-	return run_seed + world_idx * 1009 + floor_idx * 97
+	return run_seed + loop_cycle * 13337 + world_idx * 1009 + floor_idx * 97
 
 func get_difficulty_hp_mult() -> float:
 	var base := 1.0
 	match difficulty:
-		"veteran": base = 1.35
-		"chaos": base = 1.75
+		"veteran": base = 1.32
+		"chaos": base = 1.68
+		"nightmare": base = 2.05
+	var world_prog := 1.0 + 0.08 * float(maxi(0, world_idx - 1)) + 0.45 * float(loop_cycle)
 	var n := maxi(1, NetworkManager.player_count())
-	return base * (1.0 + 0.55 * float(n - 1))
+	return base * world_prog * (1.0 + 0.55 * float(n - 1))
 
 func get_boss_hp_mult() -> float:
 	var base := 1.0
 	match difficulty:
 		"veteran": base = 1.35
-		"chaos": base = 1.75
+		"chaos": base = 1.72
+		"nightmare": base = 2.15
+	var loop_scale := 1.0 + 0.55 * float(loop_cycle)
 	var n := maxi(1, NetworkManager.player_count())
-	return base * (1.0 + 0.70 * float(n - 1))
+	return base * loop_scale * (1.0 + 0.70 * float(n - 1))
 
 func get_difficulty_speed_mult() -> float:
+	var base := 1.04 + 0.03 * float(maxi(0, world_idx - 1)) + 0.08 * float(loop_cycle)
 	match difficulty:
-		"veteran": return 1.12
-		"chaos": return 1.24
-	return 1.0
+		"veteran": base *= 1.12
+		"chaos": base *= 1.22
+		"nightmare": base *= 1.32
+	return base
+
+func get_elite_chance() -> float:
+	var ch := 0.06 + 0.055 * float(world_idx - 1) + 0.02 * float(floor_idx - 1) + 0.14 * float(loop_cycle)
+	match difficulty:
+		"veteran": ch += 0.06
+		"chaos": ch += 0.12
+		"nightmare": ch += 0.20
+	return clampf(ch, 0.0, 0.60)
+
+func get_shop_price_mult() -> float:
+	return 1.0 + 0.16 * float(maxi(0, world_idx - 1)) + 0.35 * float(loop_cycle)
 
 func get_crystal_mult() -> float:
 	match difficulty:
 		"veteran": return 1.4
-		"chaos": return 2.0
+		"chaos": return 1.9
+		"nightmare": return 2.5
 	return 1.0
 
 func advance_to_next_floor() -> bool:
-	# Returns false when campaign 3-3 is completed (victory!)
-	if world_idx == 3 and floor_idx == 3:
+	# Returns false when the 5-World Campaign (5-3) is beaten on loop_cycle 0!
+	if loop_cycle == 0 and world_idx == MAX_CAMPAIGN_WORLDS and floor_idx == FLOORS_PER_WORLD:
 		return false
 	floor_idx += 1
-	if floor_idx > 3:
+	if floor_idx > FLOORS_PER_WORLD:
 		floor_idx = 1
 		world_idx += 1
+		if world_idx > MAX_CAMPAIGN_WORLDS:
+			world_idx = 1
+			loop_cycle += 1
 	return true
+
+func continue_into_endless_loop() -> void:
+	run_active = true
+	loop_cycle += 1
+	world_idx = 1
+	floor_idx = 1
+	get_tree().paused = false
 
 func finish_run(victory: bool) -> void:
 	if not run_active:
 		return
 	run_active = false
 	var elapsed_s := int((Time.get_ticks_msec() - run_start_time_ms) / 1000.0)
-	var bonus_crystals := int(round((15 * world_idx + 10 * floor_idx + (120 if victory else 0) + run_kills) * get_crystal_mult()))
+	var bonus_crystals := int(round((14 * world_idx + 8 * floor_idx + (150 if victory else 0) + run_kills) * get_crystal_mult()))
 	run_crystals_earned += bonus_crystals
 	SaveManager.add_crystals(run_crystals_earned)
 	SaveManager.record_run_stats(victory, stage_label(), run_kills, run_bosses_killed)
@@ -134,6 +172,7 @@ func finish_run(victory: bool) -> void:
 		"crystals": run_crystals_earned,
 		"duration_s": elapsed_s,
 		"difficulty": difficulty,
+		"loop_cycle": loop_cycle,
 	}
 	EventBus.run_ended.emit(victory, summary)
 

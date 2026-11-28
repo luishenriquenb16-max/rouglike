@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_pejnx"]
+
+[resource]
+script = ExtResource("1_pejnx")
+id = "hellfire_rifle"
+display_name = "Rifle Piroclasto"
+category = 1
+subfamily = "Rifle Explosivo"
+fire_mode = 1
+rarity = 2
+description = "Projéteis girojet explosivos que incendeiam grupos de inimigos."
+damage = 11
+fire_rate = 3.8
+magazine_size = 18
+energy_cost = 2
+reload_time = 1.45
+projectile_speed = 440.0
+attack_range = 380.0
+spread_degrees = 4.5
+crit_chance = 0.14
+charge_time = 0.65
+explosion_radius = 28.0
+multi_elements = PackedInt32Array()
+element = 1
+element_chance = 0.45
+sprite_path = "res://assets/weapons/rifles/hellfire_rifle.png"
+projectile_sprite_path = "res://assets/projectiles/fireball.png"
+projectile_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+sfx_fire = "rifle"
+shop_price = 78

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_t15sa"]
+
+[resource]
+script = ExtResource("1_t15sa")
+id = "supernova_ring_caster"
+display_name = "Emissor Anel Estelar"
+category = 9
+subfamily = "Anel 360° Adaptativo"
+fire_mode = 3
+rarity = 5
+description = "Toque dispara 8 estrelas em 360° deixando rastro de dano; carregar foca super-estrela!"
+damage = 12
+fire_rate = 1.6
+energy_cost = 4
+reload_time = 0.0
+projectile_speed = 360.0
+attack_range = 320.0
+spread_degrees = 0.0
+crit_chance = 0.24
+pellets = 8
+charge_time = 0.6
+pierce_count = 1
+radial_ring_fire = true
+leaves_damage_trail = true
+charge_slug_mode = true
+multi_elements = PackedInt32Array()
+element = 5
+element_chance = 0.5
+sprite_path = "res://assets/weapons/special/supernova_ring_caster.png"
+projectile_sprite_path = "res://assets/projectiles/star_orb.png"
+projectile_color = Color(1, 0.23137255, 0.41960785, 1)
+sfx_fire = "magic"
+shop_price = 198

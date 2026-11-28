@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_j8obv"]
+
+[resource]
+script = ExtResource("1_j8obv")
+id = "astral_tempest_orb"
+display_name = "Orbe do Vórtice Arcano"
+category = 6
+subfamily = "Orbe · Campo de Energia"
+rarity = 2
+description = "Cria campo estacionário de energia arcana que desacelera e pulsa dano contínuo!"
+damage = 11
+fire_rate = 1.35
+energy_cost = 4
+reload_time = 0.0
+projectile_speed = 250.0
+attack_range = 240.0
+spread_degrees = 0.0
+crit_chance = 0.15
+charge_time = 0.65
+vortex_pull_force = 42.0
+field_duration = 2.8
+multi_elements = PackedInt32Array()
+element = 5
+element_chance = 0.65
+sprite_path = "res://assets/weapons/magic/astral_tempest_orb.png"
+projectile_sprite_path = "res://assets/projectiles/plasma_orb.png"
+projectile_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+sfx_fire = "magic"
+shop_price = 78

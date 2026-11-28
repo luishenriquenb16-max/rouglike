@@ -1,285 +1,542 @@
-# Inventário Oficial de Assets 2D — Aether Crypt
+# Catálogo e Inventário Oficial de Assets 2D — Aether Crypt
 
-- **Total de spritesheets auditadas:** 277
+## Resumo de Auditoria Técnica
+
+- **Total de spritesheets, tilesets e ícones auditados:** 505
+- **Formato técnico:** PNG RGBA sem artefatos de compressão (Nearest-Neighbor `filter=0`)
+- **Origem:** 100% autoral (`tools/art_pipeline/`), seguindo o Manual de DNA Visual
 - **Erros críticos:** 0
 - **Avisos:** 0
 
-| Asset | Categoria | Associado | Dimensão Célula | Frames | FPS | Animação | Estado |
-| :--- | :--- | :--- | :---: | :-: | :-: | :--- | :--- |
-| `assets/characters/vanguard/vanguard_idle.png` | character | `vanguard` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/characters/vanguard/vanguard_walk.png` | character | `vanguard` | 32×32 | 6 | 10 | `walk` | implemented |
-| `assets/characters/vanguard/vanguard_attack.png` | character | `vanguard` | 32×32 | 4 | 14 | `attack` | implemented |
-| `assets/characters/vanguard/vanguard_shoot.png` | character | `vanguard` | 32×32 | 3 | 16 | `shoot` | implemented |
-| `assets/characters/vanguard/vanguard_reload.png` | character | `vanguard` | 32×32 | 4 | 8 | `reload` | implemented |
-| `assets/characters/vanguard/vanguard_skill.png` | character | `vanguard` | 32×32 | 6 | 12 | `skill` | implemented |
-| `assets/characters/vanguard/vanguard_hurt.png` | character | `vanguard` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/characters/vanguard/vanguard_death.png` | character | `vanguard` | 32×32 | 6 | 8 | `death` | implemented |
-| `assets/characters/vanguard/vanguard_victory.png` | character | `vanguard` | 32×32 | 4 | 8 | `victory` | implemented |
-| `assets/characters/deadeye/deadeye_idle.png` | character | `deadeye` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/characters/deadeye/deadeye_walk.png` | character | `deadeye` | 32×32 | 6 | 10 | `walk` | implemented |
-| `assets/characters/deadeye/deadeye_attack.png` | character | `deadeye` | 32×32 | 4 | 14 | `attack` | implemented |
-| `assets/characters/deadeye/deadeye_shoot.png` | character | `deadeye` | 32×32 | 3 | 16 | `shoot` | implemented |
-| `assets/characters/deadeye/deadeye_reload.png` | character | `deadeye` | 32×32 | 4 | 8 | `reload` | implemented |
-| `assets/characters/deadeye/deadeye_skill.png` | character | `deadeye` | 32×32 | 6 | 12 | `skill` | implemented |
-| `assets/characters/deadeye/deadeye_hurt.png` | character | `deadeye` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/characters/deadeye/deadeye_death.png` | character | `deadeye` | 32×32 | 6 | 8 | `death` | implemented |
-| `assets/characters/deadeye/deadeye_victory.png` | character | `deadeye` | 32×32 | 4 | 8 | `victory` | implemented |
-| `assets/characters/arcanist/arcanist_idle.png` | character | `arcanist` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/characters/arcanist/arcanist_walk.png` | character | `arcanist` | 32×32 | 6 | 10 | `walk` | implemented |
-| `assets/characters/arcanist/arcanist_attack.png` | character | `arcanist` | 32×32 | 4 | 14 | `attack` | implemented |
-| `assets/characters/arcanist/arcanist_shoot.png` | character | `arcanist` | 32×32 | 3 | 16 | `shoot` | implemented |
-| `assets/characters/arcanist/arcanist_reload.png` | character | `arcanist` | 32×32 | 4 | 8 | `reload` | implemented |
-| `assets/characters/arcanist/arcanist_skill.png` | character | `arcanist` | 32×32 | 6 | 12 | `skill` | implemented |
-| `assets/characters/arcanist/arcanist_hurt.png` | character | `arcanist` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/characters/arcanist/arcanist_death.png` | character | `arcanist` | 32×32 | 6 | 8 | `death` | implemented |
-| `assets/characters/arcanist/arcanist_victory.png` | character | `arcanist` | 32×32 | 4 | 8 | `victory` | implemented |
-| `assets/characters/phantom/phantom_idle.png` | character | `phantom` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/characters/phantom/phantom_walk.png` | character | `phantom` | 32×32 | 6 | 10 | `walk` | implemented |
-| `assets/characters/phantom/phantom_attack.png` | character | `phantom` | 32×32 | 4 | 14 | `attack` | implemented |
-| `assets/characters/phantom/phantom_shoot.png` | character | `phantom` | 32×32 | 3 | 16 | `shoot` | implemented |
-| `assets/characters/phantom/phantom_reload.png` | character | `phantom` | 32×32 | 4 | 8 | `reload` | implemented |
-| `assets/characters/phantom/phantom_skill.png` | character | `phantom` | 32×32 | 6 | 12 | `skill` | implemented |
-| `assets/characters/phantom/phantom_hurt.png` | character | `phantom` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/characters/phantom/phantom_death.png` | character | `phantom` | 32×32 | 6 | 8 | `death` | implemented |
-| `assets/characters/phantom/phantom_victory.png` | character | `phantom` | 32×32 | 4 | 8 | `victory` | implemented |
-| `assets/characters/artificer/artificer_idle.png` | character | `artificer` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/characters/artificer/artificer_walk.png` | character | `artificer` | 32×32 | 6 | 10 | `walk` | implemented |
-| `assets/characters/artificer/artificer_attack.png` | character | `artificer` | 32×32 | 4 | 14 | `attack` | implemented |
-| `assets/characters/artificer/artificer_shoot.png` | character | `artificer` | 32×32 | 3 | 16 | `shoot` | implemented |
-| `assets/characters/artificer/artificer_reload.png` | character | `artificer` | 32×32 | 4 | 8 | `reload` | implemented |
-| `assets/characters/artificer/artificer_skill.png` | character | `artificer` | 32×32 | 6 | 12 | `skill` | implemented |
-| `assets/characters/artificer/artificer_hurt.png` | character | `artificer` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/characters/artificer/artificer_death.png` | character | `artificer` | 32×32 | 6 | 8 | `death` | implemented |
-| `assets/characters/artificer/artificer_victory.png` | character | `artificer` | 32×32 | 4 | 8 | `victory` | implemented |
-| `assets/characters/aegis/aegis_idle.png` | character | `aegis` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/characters/aegis/aegis_walk.png` | character | `aegis` | 32×32 | 6 | 10 | `walk` | implemented |
-| `assets/characters/aegis/aegis_attack.png` | character | `aegis` | 32×32 | 4 | 14 | `attack` | implemented |
-| `assets/characters/aegis/aegis_shoot.png` | character | `aegis` | 32×32 | 3 | 16 | `shoot` | implemented |
-| `assets/characters/aegis/aegis_reload.png` | character | `aegis` | 32×32 | 4 | 8 | `reload` | implemented |
-| `assets/characters/aegis/aegis_skill.png` | character | `aegis` | 32×32 | 6 | 12 | `skill` | implemented |
-| `assets/characters/aegis/aegis_hurt.png` | character | `aegis` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/characters/aegis/aegis_death.png` | character | `aegis` | 32×32 | 6 | 8 | `death` | implemented |
-| `assets/characters/aegis/aegis_victory.png` | character | `aegis` | 32×32 | 4 | 8 | `victory` | implemented |
-| `assets/characters/pet/aether_pup_idle.png` | pet | `aether_pup` | 16×16 | 4 | 6 | `idle` | implemented |
-| `assets/characters/pet/aether_pup_walk.png` | pet | `aether_pup` | 16×16 | 4 | 10 | `walk` | implemented |
-| `assets/characters/pet/aether_pup_attack.png` | pet | `aether_pup` | 16×16 | 3 | 12 | `attack` | implemented |
-| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_idle.png` | enemy | `skeleton_acolyte` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_walk.png` | enemy | `skeleton_acolyte` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_attack.png` | enemy | `skeleton_acolyte` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_hurt.png` | enemy | `skeleton_acolyte` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_death.png` | enemy | `skeleton_acolyte` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_special.png` | enemy | `skeleton_acolyte` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/crypt/bone_archer/bone_archer_idle.png` | enemy | `bone_archer` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/crypt/bone_archer/bone_archer_walk.png` | enemy | `bone_archer` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/crypt/bone_archer/bone_archer_attack.png` | enemy | `bone_archer` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/crypt/bone_archer/bone_archer_hurt.png` | enemy | `bone_archer` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/crypt/bone_archer/bone_archer_death.png` | enemy | `bone_archer` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/crypt/bone_archer/bone_archer_special.png` | enemy | `bone_archer` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/crypt/aether_cultist/aether_cultist_idle.png` | enemy | `aether_cultist` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/crypt/aether_cultist/aether_cultist_walk.png` | enemy | `aether_cultist` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/crypt/aether_cultist/aether_cultist_attack.png` | enemy | `aether_cultist` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/crypt/aether_cultist/aether_cultist_hurt.png` | enemy | `aether_cultist` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/crypt/aether_cultist/aether_cultist_death.png` | enemy | `aether_cultist` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/crypt/aether_cultist/aether_cultist_special.png` | enemy | `aether_cultist` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/crypt/volatile_slime/volatile_slime_idle.png` | enemy | `volatile_slime` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/crypt/volatile_slime/volatile_slime_walk.png` | enemy | `volatile_slime` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/crypt/volatile_slime/volatile_slime_attack.png` | enemy | `volatile_slime` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/crypt/volatile_slime/volatile_slime_hurt.png` | enemy | `volatile_slime` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/crypt/volatile_slime/volatile_slime_death.png` | enemy | `volatile_slime` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/crypt/volatile_slime/volatile_slime_special.png` | enemy | `volatile_slime` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/bay/mech_corsair/mech_corsair_idle.png` | enemy | `mech_corsair` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/bay/mech_corsair/mech_corsair_walk.png` | enemy | `mech_corsair` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/bay/mech_corsair/mech_corsair_attack.png` | enemy | `mech_corsair` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/bay/mech_corsair/mech_corsair_hurt.png` | enemy | `mech_corsair` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/bay/mech_corsair/mech_corsair_death.png` | enemy | `mech_corsair` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/bay/mech_corsair/mech_corsair_special.png` | enemy | `mech_corsair` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/bay/deck_bomber/deck_bomber_idle.png` | enemy | `deck_bomber` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/bay/deck_bomber/deck_bomber_walk.png` | enemy | `deck_bomber` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/bay/deck_bomber/deck_bomber_attack.png` | enemy | `deck_bomber` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/bay/deck_bomber/deck_bomber_hurt.png` | enemy | `deck_bomber` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/bay/deck_bomber/deck_bomber_death.png` | enemy | `deck_bomber` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/bay/deck_bomber/deck_bomber_special.png` | enemy | `deck_bomber` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/bay/watch_turret/watch_turret_idle.png` | enemy | `watch_turret` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/bay/watch_turret/watch_turret_walk.png` | enemy | `watch_turret` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/bay/watch_turret/watch_turret_attack.png` | enemy | `watch_turret` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/bay/watch_turret/watch_turret_hurt.png` | enemy | `watch_turret` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/bay/watch_turret/watch_turret_death.png` | enemy | `watch_turret` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/bay/watch_turret/watch_turret_special.png` | enemy | `watch_turret` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/bay/volt_siren/volt_siren_idle.png` | enemy | `volt_siren` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/bay/volt_siren/volt_siren_walk.png` | enemy | `volt_siren` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/bay/volt_siren/volt_siren_attack.png` | enemy | `volt_siren` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/bay/volt_siren/volt_siren_hurt.png` | enemy | `volt_siren` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/bay/volt_siren/volt_siren_death.png` | enemy | `volt_siren` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/bay/volt_siren/volt_siren_special.png` | enemy | `volt_siren` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/citadel/laser_sentinel/laser_sentinel_idle.png` | enemy | `laser_sentinel` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/citadel/laser_sentinel/laser_sentinel_walk.png` | enemy | `laser_sentinel` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/citadel/laser_sentinel/laser_sentinel_attack.png` | enemy | `laser_sentinel` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/citadel/laser_sentinel/laser_sentinel_hurt.png` | enemy | `laser_sentinel` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/citadel/laser_sentinel/laser_sentinel_death.png` | enemy | `laser_sentinel` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/citadel/laser_sentinel/laser_sentinel_special.png` | enemy | `laser_sentinel` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/citadel/core_summoner/core_summoner_idle.png` | enemy | `core_summoner` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/citadel/core_summoner/core_summoner_walk.png` | enemy | `core_summoner` | 32×32 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/citadel/core_summoner/core_summoner_attack.png` | enemy | `core_summoner` | 32×32 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/citadel/core_summoner/core_summoner_hurt.png` | enemy | `core_summoner` | 32×32 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/citadel/core_summoner/core_summoner_death.png` | enemy | `core_summoner` | 32×32 | 5 | 10 | `death` | implemented |
-| `assets/enemies/citadel/core_summoner/core_summoner_special.png` | enemy | `core_summoner` | 32×32 | 4 | 10 | `special` | implemented |
-| `assets/enemies/citadel/iron_colossus/iron_colossus_idle.png` | enemy | `iron_colossus` | 48×48 | 4 | 6 | `idle` | implemented |
-| `assets/enemies/citadel/iron_colossus/iron_colossus_walk.png` | enemy | `iron_colossus` | 48×48 | 6 | 9 | `walk` | implemented |
-| `assets/enemies/citadel/iron_colossus/iron_colossus_attack.png` | enemy | `iron_colossus` | 48×48 | 4 | 12 | `attack` | implemented |
-| `assets/enemies/citadel/iron_colossus/iron_colossus_hurt.png` | enemy | `iron_colossus` | 48×48 | 2 | 10 | `hurt` | implemented |
-| `assets/enemies/citadel/iron_colossus/iron_colossus_death.png` | enemy | `iron_colossus` | 48×48 | 5 | 10 | `death` | implemented |
-| `assets/enemies/citadel/iron_colossus/iron_colossus_special.png` | enemy | `iron_colossus` | 48×48 | 4 | 10 | `special` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_idle.png` | boss | `crowned_specter` | 64×64 | 4 | 6 | `idle` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_move.png` | boss | `crowned_specter` | 64×64 | 4 | 8 | `move` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_telegraph.png` | boss | `crowned_specter` | 64×64 | 4 | 10 | `telegraph` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_attack.png` | boss | `crowned_specter` | 64×64 | 6 | 12 | `attack` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_recover.png` | boss | `crowned_specter` | 64×64 | 3 | 6 | `recover` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_phase_shift.png` | boss | `crowned_specter` | 64×64 | 6 | 10 | `phase_shift` | implemented |
-| `assets/bosses/crowned_specter/crowned_specter_death.png` | boss | `crowned_specter` | 64×64 | 8 | 8 | `death` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_idle.png` | boss | `iron_corsair` | 64×64 | 4 | 6 | `idle` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_move.png` | boss | `iron_corsair` | 64×64 | 4 | 8 | `move` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_telegraph.png` | boss | `iron_corsair` | 64×64 | 4 | 10 | `telegraph` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_attack.png` | boss | `iron_corsair` | 64×64 | 6 | 12 | `attack` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_recover.png` | boss | `iron_corsair` | 64×64 | 3 | 6 | `recover` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_phase_shift.png` | boss | `iron_corsair` | 64×64 | 6 | 10 | `phase_shift` | implemented |
-| `assets/bosses/iron_corsair/iron_corsair_death.png` | boss | `iron_corsair` | 64×64 | 8 | 8 | `death` | implemented |
-| `assets/bosses/archon_core/archon_core_idle.png` | boss | `archon_core` | 96×96 | 4 | 6 | `idle` | implemented |
-| `assets/bosses/archon_core/archon_core_move.png` | boss | `archon_core` | 96×96 | 4 | 8 | `move` | implemented |
-| `assets/bosses/archon_core/archon_core_telegraph.png` | boss | `archon_core` | 96×96 | 4 | 10 | `telegraph` | implemented |
-| `assets/bosses/archon_core/archon_core_attack.png` | boss | `archon_core` | 96×96 | 6 | 12 | `attack` | implemented |
-| `assets/bosses/archon_core/archon_core_recover.png` | boss | `archon_core` | 96×96 | 3 | 6 | `recover` | implemented |
-| `assets/bosses/archon_core/archon_core_phase_shift.png` | boss | `archon_core` | 96×96 | 6 | 10 | `phase_shift` | implemented |
-| `assets/bosses/archon_core/archon_core_death.png` | boss | `archon_core` | 96×96 | 8 | 8 | `death` | implemented |
-| `assets/weapons/pistols/aether_pistol.png` | weapon | `aether_pistol` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/pistols/crimson_revolver.png` | weapon | `crimson_revolver` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/pistols/twin_sync_pistols.png` | weapon | `twin_sync_pistols` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/rifles/assault_carbine.png` | weapon | `assault_carbine` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/rifles/triple_pulse_rifle.png` | weapon | `triple_pulse_rifle` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/machineguns/tempest_smg.png` | weapon | `tempest_smg` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/machineguns/vulcan_minigun.png` | weapon | `vulcan_minigun` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/shotguns/double_shotgun.png` | weapon | `double_shotgun` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/shotguns/cryo_shotgun.png` | weapon | `cryo_shotgun` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/snipers/aurora_sniper.png` | weapon | `aurora_sniper` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/snipers/cobalt_railgun.png` | weapon | `cobalt_railgun` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/energy/plasma_blaster.png` | weapon | `plasma_blaster` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/energy/prismatic_beam.png` | weapon | `prismatic_beam` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/energy/photon_cannon.png` | weapon | `photon_cannon` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/magic/starlight_staff.png` | weapon | `starlight_staff` | 32×32 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/magic/flame_grimoire.png` | weapon | `flame_grimoire` | 32×32 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/magic/storm_scepter.png` | weapon | `storm_scepter` | 32×32 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/explosives/demolisher_gl.png` | weapon | `demolisher_gl` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/explosives/core_rocket.png` | weapon | `core_rocket` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/melee/iron_saber.png` | weapon | `iron_saber` | 32×32 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/melee/wind_katana.png` | weapon | `wind_katana` | 32×32 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/melee/seismic_hammer.png` | weapon | `seismic_hammer` | 32×32 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/special/shadow_kunai.png` | weapon | `shadow_kunai` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/weapons/special/crystal_crossbow.png` | weapon | `crystal_crossbow` | 32×16 | 4 | 16 | `sheet_4f` | implemented |
-| `assets/projectiles/bullet_gold.png` | projectile | `bullet_gold` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/bullet_heavy.png` | projectile | `bullet_heavy` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/pellet_ice.png` | projectile | `pellet_ice` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/sniper_beam.png` | projectile | `sniper_beam` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/plasma_orb.png` | projectile | `plasma_orb` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/star_orb.png` | projectile | `star_orb` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/fireball.png` | projectile | `fireball` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/lightning_bolt.png` | projectile | `lightning_bolt` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/grenade.png` | projectile | `grenade` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/rocket.png` | projectile | `rocket` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/kunai.png` | projectile | `kunai` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/crystal_bolt.png` | projectile | `crystal_bolt` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/enemy_orb_red.png` | projectile | `enemy_orb_red` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/enemy_needle_red.png` | projectile | `enemy_needle_red` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/projectiles/enemy_bomb.png` | projectile | `enemy_bomb` | 16×16 | 2 | 12 | `loop` | implemented |
-| `assets/effects/explosion.png` | vfx | `explosion` | 64×64 | 7 | 16 | `play` | implemented |
-| `assets/effects/melee_slash.png` | vfx | `melee_slash` | 48×48 | 4 | 20 | `play` | implemented |
-| `assets/effects/ice_nova.png` | vfx | `ice_nova` | 64×64 | 6 | 12 | `play` | implemented |
-| `assets/effects/heal_pulse.png` | vfx | `heal_pulse` | 64×64 | 6 | 12 | `play` | implemented |
-| `assets/effects/shield_dome.png` | vfx | `shield_dome` | 64×64 | 4 | 12 | `play` | implemented |
-| `assets/effects/smoke.png` | vfx | `smoke` | 32×32 | 5 | 14 | `play` | implemented |
-| `assets/effects/fire_pool.png` | vfx | `fire_pool` | 32×32 | 4 | 14 | `play` | implemented |
-| `assets/effects/lightning_arc.png` | vfx | `lightning_arc` | 32×32 | 4 | 14 | `play` | implemented |
-| `assets/effects/magic_cast.png` | vfx | `magic_cast` | 32×32 | 5 | 14 | `play` | implemented |
-| `assets/effects/teleport_fx.png` | vfx | `teleport_fx` | 32×32 | 5 | 14 | `play` | implemented |
-| `assets/effects/death_poof.png` | vfx | `death_poof` | 32×32 | 5 | 14 | `play` | implemented |
-| `assets/effects/muzzle_flash.png` | vfx | `muzzle_flash` | 16×16 | 3 | 24 | `play` | implemented |
-| `assets/effects/portal_loop.png` | vfx | `portal` | 48×48 | 6 | 10 | `loop` | implemented |
-| `assets/effects/spawn_alert.png` | vfx | `spawn_alert` | 32×64 | 4 | 12 | `play` | implemented |
-| `assets/effects/summon_turret.png` | summon | `auto_turret` | 32×32 | 4 | 8 | `idle` | implemented |
-| `assets/effects/summon_drone.png` | summon | `sentinel_drone` | 24×24 | 4 | 10 | `idle` | implemented |
-| `assets/effects/stellar_orb.png` | summon | `stellar_orb` | 16×16 | 4 | 12 | `loop` | implemented |
-| `assets/tilesets/crypt/floor_tiles.png` | tileset | `crypt` | 16×16 | 6 | 1 | `floor_variants` | implemented |
-| `assets/tilesets/crypt/wall_top.png` | tileset | `crypt` | 16×16 | 1 | 1 | `wall_top` | implemented |
-| `assets/tilesets/crypt/wall_front.png` | tileset | `crypt` | 16×24 | 1 | 1 | `wall_front` | implemented |
-| `assets/tilesets/crypt/door_gate.png` | tileset | `crypt` | 16×16 | 4 | 12 | `door_gate` | implemented |
-| `assets/tilesets/crypt/crate.png` | tileset | `crypt` | 16×16 | 1 | 1 | `crate` | implemented |
-| `assets/tilesets/crypt/barrel_explosive.png` | tileset | `crypt` | 16×20 | 1 | 1 | `barrel_explosive` | implemented |
-| `assets/tilesets/crypt/pillar.png` | tileset | `crypt` | 16×28 | 1 | 1 | `pillar` | implemented |
-| `assets/tilesets/crypt/spikes.png` | tileset | `crypt` | 16×16 | 3 | 8 | `spikes` | implemented |
-| `assets/tilesets/crypt/torch.png` | tileset | `crypt` | 16×16 | 4 | 10 | `torch` | implemented |
-| `assets/tilesets/bay/floor_tiles.png` | tileset | `bay` | 16×16 | 6 | 1 | `floor_variants` | implemented |
-| `assets/tilesets/bay/wall_top.png` | tileset | `bay` | 16×16 | 1 | 1 | `wall_top` | implemented |
-| `assets/tilesets/bay/wall_front.png` | tileset | `bay` | 16×24 | 1 | 1 | `wall_front` | implemented |
-| `assets/tilesets/bay/door_gate.png` | tileset | `bay` | 16×16 | 4 | 12 | `door_gate` | implemented |
-| `assets/tilesets/bay/crate.png` | tileset | `bay` | 16×16 | 1 | 1 | `crate` | implemented |
-| `assets/tilesets/bay/barrel_explosive.png` | tileset | `bay` | 16×20 | 1 | 1 | `barrel_explosive` | implemented |
-| `assets/tilesets/bay/pillar.png` | tileset | `bay` | 16×28 | 1 | 1 | `pillar` | implemented |
-| `assets/tilesets/bay/spikes.png` | tileset | `bay` | 16×16 | 3 | 8 | `spikes` | implemented |
-| `assets/tilesets/bay/torch.png` | tileset | `bay` | 16×16 | 4 | 10 | `torch` | implemented |
-| `assets/tilesets/citadel/floor_tiles.png` | tileset | `citadel` | 16×16 | 6 | 1 | `floor_variants` | implemented |
-| `assets/tilesets/citadel/wall_top.png` | tileset | `citadel` | 16×16 | 1 | 1 | `wall_top` | implemented |
-| `assets/tilesets/citadel/wall_front.png` | tileset | `citadel` | 16×24 | 1 | 1 | `wall_front` | implemented |
-| `assets/tilesets/citadel/door_gate.png` | tileset | `citadel` | 16×16 | 4 | 12 | `door_gate` | implemented |
-| `assets/tilesets/citadel/crate.png` | tileset | `citadel` | 16×16 | 1 | 1 | `crate` | implemented |
-| `assets/tilesets/citadel/barrel_explosive.png` | tileset | `citadel` | 16×20 | 1 | 1 | `barrel_explosive` | implemented |
-| `assets/tilesets/citadel/pillar.png` | tileset | `citadel` | 16×28 | 1 | 1 | `pillar` | implemented |
-| `assets/tilesets/citadel/spikes.png` | tileset | `citadel` | 16×16 | 3 | 8 | `spikes` | implemented |
-| `assets/tilesets/citadel/torch.png` | tileset | `citadel` | 16×16 | 4 | 10 | `torch` | implemented |
-| `assets/tilesets/common/chest_wood.png` | prop | `chest_wood` | 24×24 | 4 | 10 | `open` | implemented |
-| `assets/tilesets/common/chest_blue.png` | prop | `chest_blue` | 24×24 | 4 | 10 | `open` | implemented |
-| `assets/tilesets/common/chest_gold.png` | prop | `chest_gold` | 24×24 | 4 | 10 | `open` | implemented |
-| `assets/tilesets/common/chest_boss.png` | prop | `chest_boss` | 24×24 | 4 | 10 | `open` | implemented |
-| `assets/tilesets/common/coin.png` | pickup | `coin` | 12×12 | 4 | 10 | `spin` | implemented |
-| `assets/tilesets/common/energy_orb.png` | pickup | `energy_orb` | 12×12 | 4 | 10 | `spin` | implemented |
-| `assets/tilesets/common/crystal.png` | pickup | `crystal` | 16×16 | 4 | 10 | `spin` | implemented |
-| `assets/tilesets/common/potion_hp.png` | pickup | `potion_hp` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/tilesets/common/potion_energy.png` | pickup | `potion_energy` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/tilesets/common/shop_pedestal.png` | prop | `shop_pedestal` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/tilesets/common/forge_anvil.png` | prop | `forge_anvil` | 24×24 | 1 | 1 | `static` | implemented |
-| `assets/tilesets/common/statue.png` | prop | `statue` | 24×24 | 1 | 1 | `static` | implemented |
-| `assets/tilesets/common/fountain.png` | prop | `fountain` | 32×32 | 1 | 1 | `static` | implemented |
-| `assets/tilesets/common/npc_merchant.png` | npc | `npc_merchant` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/tilesets/common/npc_smith.png` | npc | `npc_smith` | 32×32 | 4 | 6 | `idle` | implemented |
-| `assets/ui/crosshair.png` | ui | `crosshair` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icon_hp.png` | ui | `icon_hp` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icon_armor.png` | ui | `icon_armor` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icon_energy.png` | ui | `icon_energy` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icon_coin.png` | ui | `icon_coin` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icon_crystal.png` | ui | `icon_crystal` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icon_downed.png` | ui | `icon_downed` | 16×16 | 1 | 1 | `static` | implemented |
-| `assets/ui/icons_buffs/iron_vitality.png` | ui_buff | `iron_vitality` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/reinforced_plates.png` | ui_buff | `reinforced_plates` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/lightning_step.png` | ui_buff | `lightning_step` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/high_impact.png` | ui_buff | `high_impact` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/quick_trigger.png` | ui_buff | `quick_trigger` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/eagle_eye.png` | ui_buff | `eagle_eye` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/arcane_flow.png` | ui_buff | `arcane_flow` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/focused_mind.png` | ui_buff | `focused_mind` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/deflecting_blade.png` | ui_buff | `deflecting_blade` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/ricochet_rounds.png` | ui_buff | `ricochet_rounds` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/elemental_mastery.png` | ui_buff | `elemental_mastery` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/trap_immunity.png` | ui_buff | `trap_immunity` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/blast_shield.png` | ui_buff | `blast_shield` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/third_holster.png` | ui_buff | `third_holster` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/aether_siphon.png` | ui_buff | `aether_siphon` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_buffs/critical_overload.png` | ui_buff | `critical_overload` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/seismic_rush.png` | ui_skill | `seismic_rush` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/volcanic_rupture.png` | ui_skill | `volcanic_rupture` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/piercing_barrage.png` | ui_skill | `piercing_barrage` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/orbital_snipe.png` | ui_skill | `orbital_snipe` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/frost_nova.png` | ui_skill | `frost_nova` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/stellar_orbs.png` | ui_skill | `stellar_orbs` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/shadow_veil.png` | ui_skill | `shadow_veil` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/dimensional_blink.png` | ui_skill | `dimensional_blink` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/auto_turret.png` | ui_skill | `auto_turret` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/sentinel_drone.png` | ui_skill | `sentinel_drone` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/sanctuary_dome.png` | ui_skill | `sanctuary_dome` | 24×24 | 1 | 1 | `icon` | implemented |
-| `assets/ui/icons_skills/vital_sanctuary.png` | ui_skill | `vital_sanctuary` | 24×24 | 1 | 1 | `icon` | implemented |
+### Pranchas Visuais de Catálogo (`assets/catalog/`)
+- `assets/catalog/catalog_heroes_and_npcs.png` — Os 6 Heróis Jogáveis + Os 6 NPCs do Universo (escala 3×)
+- `assets/catalog/catalog_enemies_and_bosses.png` — Os 20 Inimigos por Bioma + Os 5 Chefes Multi-Fase (5 Mundos)
+- `assets/catalog/catalog_weapons_and_icons.png` — As 56 Armas + 12 Ícones de Skills + 16 Ícones de Buffs
+
+### Distribuição por Categoria
+- **boss:** 35 arquivos
+- **character:** 60 arquivos
+- **enemy:** 120 arquivos
+- **npc:** 14 arquivos
+- **pet:** 3 arquivos
+- **pickup:** 5 arquivos
+- **projectile:** 21 arquivos
+- **prop:** 8 arquivos
+- **summon:** 3 arquivos
+- **tileset:** 60 arquivos
+- **ui:** 22 arquivos
+- **ui_buff:** 16 arquivos
+- **ui_icon:** 56 arquivos
+- **ui_skill:** 12 arquivos
+- **vfx:** 14 arquivos
+- **weapon:** 56 arquivos
+
+## Tabela Completa de Especificação de Assets
+
+| Asset | Categoria | Associado | Célula (px) | Frames | FPS | Paleta / Família | Uso no Jogo | Estado |
+| :--- | :--- | :--- | :---: | :-: | :-: | :--- | :--- | :--- |
+| `assets/characters/vanguard/vanguard_idle.png` | `character` | `vanguard` | 32×32 | 4 | 6 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_walk.png` | `character` | `vanguard` | 32×32 | 6 | 10 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_run.png` | `character` | `vanguard` | 32×32 | 6 | 13 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_attack.png` | `character` | `vanguard` | 32×32 | 4 | 14 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_shoot.png` | `character` | `vanguard` | 32×32 | 3 | 16 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_reload.png` | `character` | `vanguard` | 32×32 | 4 | 8 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_skill.png` | `character` | `vanguard` | 32×32 | 6 | 12 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_hurt.png` | `character` | `vanguard` | 32×32 | 2 | 10 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_death.png` | `character` | `vanguard` | 32×32 | 6 | 8 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/vanguard/vanguard_victory.png` | `character` | `vanguard` | 32×32 | 4 | 8 | `vanguard` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_idle.png` | `character` | `deadeye` | 32×32 | 4 | 6 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_walk.png` | `character` | `deadeye` | 32×32 | 6 | 10 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_run.png` | `character` | `deadeye` | 32×32 | 6 | 13 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_attack.png` | `character` | `deadeye` | 32×32 | 4 | 14 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_shoot.png` | `character` | `deadeye` | 32×32 | 3 | 16 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_reload.png` | `character` | `deadeye` | 32×32 | 4 | 8 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_skill.png` | `character` | `deadeye` | 32×32 | 6 | 12 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_hurt.png` | `character` | `deadeye` | 32×32 | 2 | 10 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_death.png` | `character` | `deadeye` | 32×32 | 6 | 8 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/deadeye/deadeye_victory.png` | `character` | `deadeye` | 32×32 | 4 | 8 | `deadeye` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_idle.png` | `character` | `arcanist` | 32×32 | 4 | 6 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_walk.png` | `character` | `arcanist` | 32×32 | 6 | 10 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_run.png` | `character` | `arcanist` | 32×32 | 6 | 13 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_attack.png` | `character` | `arcanist` | 32×32 | 4 | 14 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_shoot.png` | `character` | `arcanist` | 32×32 | 3 | 16 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_reload.png` | `character` | `arcanist` | 32×32 | 4 | 8 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_skill.png` | `character` | `arcanist` | 32×32 | 6 | 12 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_hurt.png` | `character` | `arcanist` | 32×32 | 2 | 10 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_death.png` | `character` | `arcanist` | 32×32 | 6 | 8 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/arcanist/arcanist_victory.png` | `character` | `arcanist` | 32×32 | 4 | 8 | `arcanist` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_idle.png` | `character` | `phantom` | 32×32 | 4 | 6 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_walk.png` | `character` | `phantom` | 32×32 | 6 | 10 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_run.png` | `character` | `phantom` | 32×32 | 6 | 13 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_attack.png` | `character` | `phantom` | 32×32 | 4 | 14 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_shoot.png` | `character` | `phantom` | 32×32 | 3 | 16 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_reload.png` | `character` | `phantom` | 32×32 | 4 | 8 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_skill.png` | `character` | `phantom` | 32×32 | 6 | 12 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_hurt.png` | `character` | `phantom` | 32×32 | 2 | 10 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_death.png` | `character` | `phantom` | 32×32 | 6 | 8 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/phantom/phantom_victory.png` | `character` | `phantom` | 32×32 | 4 | 8 | `phantom` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_idle.png` | `character` | `artificer` | 32×32 | 4 | 6 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_walk.png` | `character` | `artificer` | 32×32 | 6 | 10 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_run.png` | `character` | `artificer` | 32×32 | 6 | 13 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_attack.png` | `character` | `artificer` | 32×32 | 4 | 14 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_shoot.png` | `character` | `artificer` | 32×32 | 3 | 16 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_reload.png` | `character` | `artificer` | 32×32 | 4 | 8 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_skill.png` | `character` | `artificer` | 32×32 | 6 | 12 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_hurt.png` | `character` | `artificer` | 32×32 | 2 | 10 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_death.png` | `character` | `artificer` | 32×32 | 6 | 8 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/artificer/artificer_victory.png` | `character` | `artificer` | 32×32 | 4 | 8 | `artificer` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_idle.png` | `character` | `aegis` | 32×32 | 4 | 6 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_walk.png` | `character` | `aegis` | 32×32 | 6 | 10 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_run.png` | `character` | `aegis` | 32×32 | 6 | 13 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_attack.png` | `character` | `aegis` | 32×32 | 4 | 14 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_shoot.png` | `character` | `aegis` | 32×32 | 3 | 16 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_reload.png` | `character` | `aegis` | 32×32 | 4 | 8 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_skill.png` | `character` | `aegis` | 32×32 | 6 | 12 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_hurt.png` | `character` | `aegis` | 32×32 | 2 | 10 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_death.png` | `character` | `aegis` | 32×32 | 6 | 8 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/aegis/aegis_victory.png` | `character` | `aegis` | 32×32 | 4 | 8 | `aegis` | `PlayerController` | `implemented` |
+| `assets/characters/pet/aether_pup_idle.png` | `pet` | `aether_pup` | 16×16 | 4 | 6 | `AetherPup` | `SummonEntities` | `implemented` |
+| `assets/characters/pet/aether_pup_walk.png` | `pet` | `aether_pup` | 16×16 | 4 | 10 | `AetherPup` | `SummonEntities` | `implemented` |
+| `assets/characters/pet/aether_pup_attack.png` | `pet` | `aether_pup` | 16×16 | 3 | 12 | `AetherPup` | `SummonEntities` | `implemented` |
+| `assets/npcs/npc_merchant/npc_merchant_idle.png` | `npc` | `npc_merchant` | 32×32 | 4 | 6 | `npc_merchant` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_merchant/npc_merchant_interact.png` | `npc` | `npc_merchant` | 32×32 | 4 | 8 | `npc_merchant` | `NPCEntity` | `implemented` |
+| `assets/tilesets/common/npc_merchant.png` | `npc` | `npc_merchant` | 32×32 | 4 | 6 | `npc_merchant` | `ShopRoom` | `implemented` |
+| `assets/npcs/npc_blacksmith/npc_blacksmith_idle.png` | `npc` | `npc_blacksmith` | 32×32 | 4 | 6 | `npc_blacksmith` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_blacksmith/npc_blacksmith_interact.png` | `npc` | `npc_blacksmith` | 32×32 | 4 | 8 | `npc_blacksmith` | `NPCEntity` | `implemented` |
+| `assets/tilesets/common/npc_smith.png` | `npc` | `npc_blacksmith` | 32×32 | 4 | 6 | `npc_blacksmith` | `ForgeRoom` | `implemented` |
+| `assets/npcs/npc_medic/npc_medic_idle.png` | `npc` | `npc_medic` | 32×32 | 4 | 6 | `npc_medic` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_medic/npc_medic_interact.png` | `npc` | `npc_medic` | 32×32 | 4 | 8 | `npc_medic` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_mystic/npc_mystic_idle.png` | `npc` | `npc_mystic` | 32×32 | 4 | 6 | `npc_mystic` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_mystic/npc_mystic_interact.png` | `npc` | `npc_mystic` | 32×32 | 4 | 8 | `npc_mystic` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_warden/npc_warden_idle.png` | `npc` | `npc_warden` | 32×32 | 4 | 6 | `npc_warden` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_warden/npc_warden_interact.png` | `npc` | `npc_warden` | 32×32 | 4 | 8 | `npc_warden` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_archivist/npc_archivist_idle.png` | `npc` | `npc_archivist` | 32×32 | 4 | 6 | `npc_archivist` | `NPCEntity` | `implemented` |
+| `assets/npcs/npc_archivist/npc_archivist_interact.png` | `npc` | `npc_archivist` | 32×32 | 4 | 8 | `npc_archivist` | `NPCEntity` | `implemented` |
+| `assets/enemies/forest/thorn_imp/thorn_imp_idle.png` | `enemy` | `thorn_imp` | 32×32 | 4 | 6 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/thorn_imp/thorn_imp_walk.png` | `enemy` | `thorn_imp` | 32×32 | 6 | 9 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/thorn_imp/thorn_imp_attack.png` | `enemy` | `thorn_imp` | 32×32 | 4 | 12 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/thorn_imp/thorn_imp_hurt.png` | `enemy` | `thorn_imp` | 32×32 | 2 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/thorn_imp/thorn_imp_death.png` | `enemy` | `thorn_imp` | 32×32 | 5 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/thorn_imp/thorn_imp_special.png` | `enemy` | `thorn_imp` | 32×32 | 4 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/ruin_archer/ruin_archer_idle.png` | `enemy` | `ruin_archer` | 32×32 | 4 | 6 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/ruin_archer/ruin_archer_walk.png` | `enemy` | `ruin_archer` | 32×32 | 6 | 9 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/ruin_archer/ruin_archer_attack.png` | `enemy` | `ruin_archer` | 32×32 | 4 | 12 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/ruin_archer/ruin_archer_hurt.png` | `enemy` | `ruin_archer` | 32×32 | 2 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/ruin_archer/ruin_archer_death.png` | `enemy` | `ruin_archer` | 32×32 | 5 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/ruin_archer/ruin_archer_special.png` | `enemy` | `ruin_archer` | 32×32 | 4 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/spore_shaman/spore_shaman_idle.png` | `enemy` | `spore_shaman` | 32×32 | 4 | 6 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/spore_shaman/spore_shaman_walk.png` | `enemy` | `spore_shaman` | 32×32 | 6 | 9 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/spore_shaman/spore_shaman_attack.png` | `enemy` | `spore_shaman` | 32×32 | 4 | 12 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/spore_shaman/spore_shaman_hurt.png` | `enemy` | `spore_shaman` | 32×32 | 2 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/spore_shaman/spore_shaman_death.png` | `enemy` | `spore_shaman` | 32×32 | 5 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/spore_shaman/spore_shaman_special.png` | `enemy` | `spore_shaman` | 32×32 | 4 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/moss_golem/moss_golem_idle.png` | `enemy` | `moss_golem` | 32×32 | 4 | 6 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/moss_golem/moss_golem_walk.png` | `enemy` | `moss_golem` | 32×32 | 6 | 9 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/moss_golem/moss_golem_attack.png` | `enemy` | `moss_golem` | 32×32 | 4 | 12 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/moss_golem/moss_golem_hurt.png` | `enemy` | `moss_golem` | 32×32 | 2 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/moss_golem/moss_golem_death.png` | `enemy` | `moss_golem` | 32×32 | 5 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/forest/moss_golem/moss_golem_special.png` | `enemy` | `moss_golem` | 32×32 | 4 | 10 | `forest` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_idle.png` | `enemy` | `skeleton_acolyte` | 32×32 | 4 | 6 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_walk.png` | `enemy` | `skeleton_acolyte` | 32×32 | 6 | 9 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_attack.png` | `enemy` | `skeleton_acolyte` | 32×32 | 4 | 12 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_hurt.png` | `enemy` | `skeleton_acolyte` | 32×32 | 2 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_death.png` | `enemy` | `skeleton_acolyte` | 32×32 | 5 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/skeleton_acolyte/skeleton_acolyte_special.png` | `enemy` | `skeleton_acolyte` | 32×32 | 4 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/bone_archer/bone_archer_idle.png` | `enemy` | `bone_archer` | 32×32 | 4 | 6 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/bone_archer/bone_archer_walk.png` | `enemy` | `bone_archer` | 32×32 | 6 | 9 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/bone_archer/bone_archer_attack.png` | `enemy` | `bone_archer` | 32×32 | 4 | 12 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/bone_archer/bone_archer_hurt.png` | `enemy` | `bone_archer` | 32×32 | 2 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/bone_archer/bone_archer_death.png` | `enemy` | `bone_archer` | 32×32 | 5 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/bone_archer/bone_archer_special.png` | `enemy` | `bone_archer` | 32×32 | 4 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/aether_cultist/aether_cultist_idle.png` | `enemy` | `aether_cultist` | 32×32 | 4 | 6 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/aether_cultist/aether_cultist_walk.png` | `enemy` | `aether_cultist` | 32×32 | 6 | 9 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/aether_cultist/aether_cultist_attack.png` | `enemy` | `aether_cultist` | 32×32 | 4 | 12 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/aether_cultist/aether_cultist_hurt.png` | `enemy` | `aether_cultist` | 32×32 | 2 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/aether_cultist/aether_cultist_death.png` | `enemy` | `aether_cultist` | 32×32 | 5 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/aether_cultist/aether_cultist_special.png` | `enemy` | `aether_cultist` | 32×32 | 4 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/volatile_slime/volatile_slime_idle.png` | `enemy` | `volatile_slime` | 32×32 | 4 | 6 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/volatile_slime/volatile_slime_walk.png` | `enemy` | `volatile_slime` | 32×32 | 6 | 9 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/volatile_slime/volatile_slime_attack.png` | `enemy` | `volatile_slime` | 32×32 | 4 | 12 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/volatile_slime/volatile_slime_hurt.png` | `enemy` | `volatile_slime` | 32×32 | 2 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/volatile_slime/volatile_slime_death.png` | `enemy` | `volatile_slime` | 32×32 | 5 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/crypt/volatile_slime/volatile_slime_special.png` | `enemy` | `volatile_slime` | 32×32 | 4 | 10 | `crypt` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/mech_corsair/mech_corsair_idle.png` | `enemy` | `mech_corsair` | 32×32 | 4 | 6 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/mech_corsair/mech_corsair_walk.png` | `enemy` | `mech_corsair` | 32×32 | 6 | 9 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/mech_corsair/mech_corsair_attack.png` | `enemy` | `mech_corsair` | 32×32 | 4 | 12 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/mech_corsair/mech_corsair_hurt.png` | `enemy` | `mech_corsair` | 32×32 | 2 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/mech_corsair/mech_corsair_death.png` | `enemy` | `mech_corsair` | 32×32 | 5 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/mech_corsair/mech_corsair_special.png` | `enemy` | `mech_corsair` | 32×32 | 4 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/deck_bomber/deck_bomber_idle.png` | `enemy` | `deck_bomber` | 32×32 | 4 | 6 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/deck_bomber/deck_bomber_walk.png` | `enemy` | `deck_bomber` | 32×32 | 6 | 9 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/deck_bomber/deck_bomber_attack.png` | `enemy` | `deck_bomber` | 32×32 | 4 | 12 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/deck_bomber/deck_bomber_hurt.png` | `enemy` | `deck_bomber` | 32×32 | 2 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/deck_bomber/deck_bomber_death.png` | `enemy` | `deck_bomber` | 32×32 | 5 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/deck_bomber/deck_bomber_special.png` | `enemy` | `deck_bomber` | 32×32 | 4 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/watch_turret/watch_turret_idle.png` | `enemy` | `watch_turret` | 32×32 | 4 | 6 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/watch_turret/watch_turret_walk.png` | `enemy` | `watch_turret` | 32×32 | 6 | 9 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/watch_turret/watch_turret_attack.png` | `enemy` | `watch_turret` | 32×32 | 4 | 12 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/watch_turret/watch_turret_hurt.png` | `enemy` | `watch_turret` | 32×32 | 2 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/watch_turret/watch_turret_death.png` | `enemy` | `watch_turret` | 32×32 | 5 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/watch_turret/watch_turret_special.png` | `enemy` | `watch_turret` | 32×32 | 4 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/volt_siren/volt_siren_idle.png` | `enemy` | `volt_siren` | 32×32 | 4 | 6 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/volt_siren/volt_siren_walk.png` | `enemy` | `volt_siren` | 32×32 | 6 | 9 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/volt_siren/volt_siren_attack.png` | `enemy` | `volt_siren` | 32×32 | 4 | 12 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/volt_siren/volt_siren_hurt.png` | `enemy` | `volt_siren` | 32×32 | 2 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/volt_siren/volt_siren_death.png` | `enemy` | `volt_siren` | 32×32 | 5 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/bay/volt_siren/volt_siren_special.png` | `enemy` | `volt_siren` | 32×32 | 4 | 10 | `bay` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/laser_sentinel/laser_sentinel_idle.png` | `enemy` | `laser_sentinel` | 32×32 | 4 | 6 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/laser_sentinel/laser_sentinel_walk.png` | `enemy` | `laser_sentinel` | 32×32 | 6 | 9 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/laser_sentinel/laser_sentinel_attack.png` | `enemy` | `laser_sentinel` | 32×32 | 4 | 12 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/laser_sentinel/laser_sentinel_hurt.png` | `enemy` | `laser_sentinel` | 32×32 | 2 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/laser_sentinel/laser_sentinel_death.png` | `enemy` | `laser_sentinel` | 32×32 | 5 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/laser_sentinel/laser_sentinel_special.png` | `enemy` | `laser_sentinel` | 32×32 | 4 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/core_summoner/core_summoner_idle.png` | `enemy` | `core_summoner` | 32×32 | 4 | 6 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/core_summoner/core_summoner_walk.png` | `enemy` | `core_summoner` | 32×32 | 6 | 9 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/core_summoner/core_summoner_attack.png` | `enemy` | `core_summoner` | 32×32 | 4 | 12 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/core_summoner/core_summoner_hurt.png` | `enemy` | `core_summoner` | 32×32 | 2 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/core_summoner/core_summoner_death.png` | `enemy` | `core_summoner` | 32×32 | 5 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/core_summoner/core_summoner_special.png` | `enemy` | `core_summoner` | 32×32 | 4 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/arcane_weaver/arcane_weaver_idle.png` | `enemy` | `arcane_weaver` | 32×32 | 4 | 6 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/arcane_weaver/arcane_weaver_walk.png` | `enemy` | `arcane_weaver` | 32×32 | 6 | 9 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/arcane_weaver/arcane_weaver_attack.png` | `enemy` | `arcane_weaver` | 32×32 | 4 | 12 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/arcane_weaver/arcane_weaver_hurt.png` | `enemy` | `arcane_weaver` | 32×32 | 2 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/arcane_weaver/arcane_weaver_death.png` | `enemy` | `arcane_weaver` | 32×32 | 5 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/arcane_weaver/arcane_weaver_special.png` | `enemy` | `arcane_weaver` | 32×32 | 4 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/iron_colossus/iron_colossus_idle.png` | `enemy` | `iron_colossus` | 48×48 | 4 | 6 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/iron_colossus/iron_colossus_walk.png` | `enemy` | `iron_colossus` | 48×48 | 6 | 9 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/iron_colossus/iron_colossus_attack.png` | `enemy` | `iron_colossus` | 48×48 | 4 | 12 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/iron_colossus/iron_colossus_hurt.png` | `enemy` | `iron_colossus` | 48×48 | 2 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/iron_colossus/iron_colossus_death.png` | `enemy` | `iron_colossus` | 48×48 | 5 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/citadel/iron_colossus/iron_colossus_special.png` | `enemy` | `iron_colossus` | 48×48 | 4 | 10 | `citadel` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/void_stalker/void_stalker_idle.png` | `enemy` | `void_stalker` | 32×32 | 4 | 6 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/void_stalker/void_stalker_walk.png` | `enemy` | `void_stalker` | 32×32 | 6 | 9 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/void_stalker/void_stalker_attack.png` | `enemy` | `void_stalker` | 32×32 | 4 | 12 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/void_stalker/void_stalker_hurt.png` | `enemy` | `void_stalker` | 32×32 | 2 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/void_stalker/void_stalker_death.png` | `enemy` | `void_stalker` | 32×32 | 5 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/void_stalker/void_stalker_special.png` | `enemy` | `void_stalker` | 32×32 | 4 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_idle.png` | `enemy` | `abyssal_pyromancer` | 32×32 | 4 | 6 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_walk.png` | `enemy` | `abyssal_pyromancer` | 32×32 | 6 | 9 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_attack.png` | `enemy` | `abyssal_pyromancer` | 32×32 | 4 | 12 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_hurt.png` | `enemy` | `abyssal_pyromancer` | 32×32 | 2 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_death.png` | `enemy` | `abyssal_pyromancer` | 32×32 | 5 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/abyssal_pyromancer/abyssal_pyromancer_special.png` | `enemy` | `abyssal_pyromancer` | 32×32 | 4 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/null_eye/null_eye_idle.png` | `enemy` | `null_eye` | 32×32 | 4 | 6 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/null_eye/null_eye_walk.png` | `enemy` | `null_eye` | 32×32 | 6 | 9 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/null_eye/null_eye_attack.png` | `enemy` | `null_eye` | 32×32 | 4 | 12 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/null_eye/null_eye_hurt.png` | `enemy` | `null_eye` | 32×32 | 2 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/null_eye/null_eye_death.png` | `enemy` | `null_eye` | 32×32 | 5 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/null_eye/null_eye_special.png` | `enemy` | `null_eye` | 32×32 | 4 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/dread_juggernaut/dread_juggernaut_idle.png` | `enemy` | `dread_juggernaut` | 48×48 | 4 | 6 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/dread_juggernaut/dread_juggernaut_walk.png` | `enemy` | `dread_juggernaut` | 48×48 | 6 | 9 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/dread_juggernaut/dread_juggernaut_attack.png` | `enemy` | `dread_juggernaut` | 48×48 | 4 | 12 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/dread_juggernaut/dread_juggernaut_hurt.png` | `enemy` | `dread_juggernaut` | 48×48 | 2 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/dread_juggernaut/dread_juggernaut_death.png` | `enemy` | `dread_juggernaut` | 48×48 | 5 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/enemies/abyss/dread_juggernaut/dread_juggernaut_special.png` | `enemy` | `dread_juggernaut` | 48×48 | 4 | 10 | `abyss` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_idle.png` | `boss` | `ancient_treant` | 64×64 | 4 | 6 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_move.png` | `boss` | `ancient_treant` | 64×64 | 4 | 8 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_telegraph.png` | `boss` | `ancient_treant` | 64×64 | 4 | 10 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_attack.png` | `boss` | `ancient_treant` | 64×64 | 6 | 12 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_recover.png` | `boss` | `ancient_treant` | 64×64 | 3 | 6 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_phase_shift.png` | `boss` | `ancient_treant` | 64×64 | 6 | 10 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/ancient_treant/ancient_treant_death.png` | `boss` | `ancient_treant` | 64×64 | 8 | 8 | `ancient_treant` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_idle.png` | `boss` | `crowned_specter` | 64×64 | 4 | 6 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_move.png` | `boss` | `crowned_specter` | 64×64 | 4 | 8 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_telegraph.png` | `boss` | `crowned_specter` | 64×64 | 4 | 10 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_attack.png` | `boss` | `crowned_specter` | 64×64 | 6 | 12 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_recover.png` | `boss` | `crowned_specter` | 64×64 | 3 | 6 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_phase_shift.png` | `boss` | `crowned_specter` | 64×64 | 6 | 10 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/crowned_specter/crowned_specter_death.png` | `boss` | `crowned_specter` | 64×64 | 8 | 8 | `crowned_specter` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_idle.png` | `boss` | `iron_corsair` | 64×64 | 4 | 6 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_move.png` | `boss` | `iron_corsair` | 64×64 | 4 | 8 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_telegraph.png` | `boss` | `iron_corsair` | 64×64 | 4 | 10 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_attack.png` | `boss` | `iron_corsair` | 64×64 | 6 | 12 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_recover.png` | `boss` | `iron_corsair` | 64×64 | 3 | 6 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_phase_shift.png` | `boss` | `iron_corsair` | 64×64 | 6 | 10 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/iron_corsair/iron_corsair_death.png` | `boss` | `iron_corsair` | 64×64 | 8 | 8 | `iron_corsair` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_idle.png` | `boss` | `archon_core` | 96×96 | 4 | 6 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_move.png` | `boss` | `archon_core` | 96×96 | 4 | 8 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_telegraph.png` | `boss` | `archon_core` | 96×96 | 4 | 10 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_attack.png` | `boss` | `archon_core` | 96×96 | 6 | 12 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_recover.png` | `boss` | `archon_core` | 96×96 | 3 | 6 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_phase_shift.png` | `boss` | `archon_core` | 96×96 | 6 | 10 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/archon_core/archon_core_death.png` | `boss` | `archon_core` | 96×96 | 8 | 8 | `archon_core` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_idle.png` | `boss` | `abyssal_sovereign` | 96×96 | 4 | 6 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_move.png` | `boss` | `abyssal_sovereign` | 96×96 | 4 | 8 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_telegraph.png` | `boss` | `abyssal_sovereign` | 96×96 | 4 | 10 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_attack.png` | `boss` | `abyssal_sovereign` | 96×96 | 6 | 12 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_recover.png` | `boss` | `abyssal_sovereign` | 96×96 | 3 | 6 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_phase_shift.png` | `boss` | `abyssal_sovereign` | 96×96 | 6 | 10 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/bosses/abyssal_sovereign/abyssal_sovereign_death.png` | `boss` | `abyssal_sovereign` | 96×96 | 8 | 8 | `abyssal_sovereign` | `EnemyController` | `implemented` |
+| `assets/weapons/pistols/aether_pistol.png` | `weapon` | `aether_pistol` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/aether_pistol.png` | `ui_icon` | `aether_pistol` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/crimson_revolver.png` | `weapon` | `crimson_revolver` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/crimson_revolver.png` | `ui_icon` | `crimson_revolver` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/viper_burst_pistol.png` | `weapon` | `viper_burst_pistol` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/viper_burst_pistol.png` | `ui_icon` | `viper_burst_pistol` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/twin_sync_pistols.png` | `weapon` | `twin_sync_pistols` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/twin_sync_pistols.png` | `ui_icon` | `twin_sync_pistols` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/ricochet_magnum.png` | `weapon` | `ricochet_magnum` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/ricochet_magnum.png` | `ui_icon` | `ricochet_magnum` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/marksman_handcannon.png` | `weapon` | `marksman_handcannon` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/marksman_handcannon.png` | `ui_icon` | `marksman_handcannon` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/frostbite_duelist.png` | `weapon` | `frostbite_duelist` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/frostbite_duelist.png` | `ui_icon` | `frostbite_duelist` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/pistols/seraph_judgement.png` | `weapon` | `seraph_judgement` | 64×32 | 4 | 16 | `pistols` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/seraph_judgement.png` | `ui_icon` | `seraph_judgement` | 48×48 | 1 | 1 | `pistols` | `InventoryUI` | `implemented` |
+| `assets/weapons/rifles/assault_carbine.png` | `weapon` | `assault_carbine` | 64×32 | 4 | 16 | `rifles` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/assault_carbine.png` | `ui_icon` | `assault_carbine` | 48×48 | 1 | 1 | `rifles` | `InventoryUI` | `implemented` |
+| `assets/weapons/rifles/needle_smg.png` | `weapon` | `needle_smg` | 64×32 | 4 | 16 | `rifles` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/needle_smg.png` | `ui_icon` | `needle_smg` | 48×48 | 1 | 1 | `rifles` | `InventoryUI` | `implemented` |
+| `assets/weapons/rifles/arcane_pulse_carbine.png` | `weapon` | `arcane_pulse_carbine` | 64×32 | 4 | 16 | `rifles` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/arcane_pulse_carbine.png` | `ui_icon` | `arcane_pulse_carbine` | 48×48 | 1 | 1 | `rifles` | `InventoryUI` | `implemented` |
+| `assets/weapons/rifles/triple_pulse_rifle.png` | `weapon` | `triple_pulse_rifle` | 64×32 | 4 | 16 | `rifles` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/triple_pulse_rifle.png` | `ui_icon` | `triple_pulse_rifle` | 48×48 | 1 | 1 | `rifles` | `InventoryUI` | `implemented` |
+| `assets/weapons/rifles/hellfire_rifle.png` | `weapon` | `hellfire_rifle` | 64×32 | 4 | 16 | `rifles` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/hellfire_rifle.png` | `ui_icon` | `hellfire_rifle` | 48×48 | 1 | 1 | `rifles` | `InventoryUI` | `implemented` |
+| `assets/weapons/snipers/aurora_sniper.png` | `weapon` | `aurora_sniper` | 64×32 | 4 | 16 | `snipers` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/aurora_sniper.png` | `ui_icon` | `aurora_sniper` | 48×48 | 1 | 1 | `snipers` | `InventoryUI` | `implemented` |
+| `assets/weapons/snipers/cobalt_railgun.png` | `weapon` | `cobalt_railgun` | 64×32 | 4 | 16 | `snipers` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/cobalt_railgun.png` | `ui_icon` | `cobalt_railgun` | 48×48 | 1 | 1 | `snipers` | `InventoryUI` | `implemented` |
+| `assets/weapons/snipers/gauss_lancer.png` | `weapon` | `gauss_lancer` | 64×32 | 4 | 16 | `snipers` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/gauss_lancer.png` | `ui_icon` | `gauss_lancer` | 48×48 | 1 | 1 | `snipers` | `InventoryUI` | `implemented` |
+| `assets/weapons/snipers/void_sniper.png` | `weapon` | `void_sniper` | 64×32 | 4 | 16 | `snipers` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/void_sniper.png` | `ui_icon` | `void_sniper` | 48×48 | 1 | 1 | `snipers` | `InventoryUI` | `implemented` |
+| `assets/weapons/shotguns/double_shotgun.png` | `weapon` | `double_shotgun` | 64×32 | 4 | 16 | `shotguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/double_shotgun.png` | `ui_icon` | `double_shotgun` | 48×48 | 1 | 1 | `shotguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/shotguns/thunder_blunderbuss.png` | `weapon` | `thunder_blunderbuss` | 64×32 | 4 | 16 | `shotguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/thunder_blunderbuss.png` | `ui_icon` | `thunder_blunderbuss` | 48×48 | 1 | 1 | `shotguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/shotguns/cryo_shotgun.png` | `weapon` | `cryo_shotgun` | 64×32 | 4 | 16 | `shotguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/cryo_shotgun.png` | `ui_icon` | `cryo_shotgun` | 48×48 | 1 | 1 | `shotguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/shotguns/prism_shatter_shotgun.png` | `weapon` | `prism_shatter_shotgun` | 64×32 | 4 | 16 | `shotguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/prism_shatter_shotgun.png` | `ui_icon` | `prism_shatter_shotgun` | 48×48 | 1 | 1 | `shotguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/shotguns/plague_spreader.png` | `weapon` | `plague_spreader` | 64×32 | 4 | 16 | `shotguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/plague_spreader.png` | `ui_icon` | `plague_spreader` | 48×48 | 1 | 1 | `shotguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/shotguns/magma_slug_shotgun.png` | `weapon` | `magma_slug_shotgun` | 64×32 | 4 | 16 | `shotguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/magma_slug_shotgun.png` | `ui_icon` | `magma_slug_shotgun` | 48×48 | 1 | 1 | `shotguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/machineguns/tempest_smg.png` | `weapon` | `tempest_smg` | 64×32 | 4 | 16 | `machineguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/tempest_smg.png` | `ui_icon` | `tempest_smg` | 48×48 | 1 | 1 | `machineguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/machineguns/siege_autocannon.png` | `weapon` | `siege_autocannon` | 64×32 | 4 | 16 | `machineguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/siege_autocannon.png` | `ui_icon` | `siege_autocannon` | 48×48 | 1 | 1 | `machineguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/machineguns/vulcan_minigun.png` | `weapon` | `vulcan_minigun` | 64×32 | 4 | 16 | `machineguns` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/vulcan_minigun.png` | `ui_icon` | `vulcan_minigun` | 48×48 | 1 | 1 | `machineguns` | `InventoryUI` | `implemented` |
+| `assets/weapons/energy/plasma_blaster.png` | `weapon` | `plasma_blaster` | 64×32 | 4 | 16 | `energy` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/plasma_blaster.png` | `ui_icon` | `plasma_blaster` | 48×48 | 1 | 1 | `energy` | `InventoryUI` | `implemented` |
+| `assets/weapons/energy/prismatic_beam.png` | `weapon` | `prismatic_beam` | 64×32 | 4 | 16 | `energy` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/prismatic_beam.png` | `ui_icon` | `prismatic_beam` | 48×48 | 1 | 1 | `energy` | `InventoryUI` | `implemented` |
+| `assets/weapons/energy/tesla_arc_cannon.png` | `weapon` | `tesla_arc_cannon` | 64×32 | 4 | 16 | `energy` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/tesla_arc_cannon.png` | `ui_icon` | `tesla_arc_cannon` | 48×48 | 1 | 1 | `energy` | `InventoryUI` | `implemented` |
+| `assets/weapons/energy/photon_cannon.png` | `weapon` | `photon_cannon` | 64×32 | 4 | 16 | `energy` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/photon_cannon.png` | `ui_icon` | `photon_cannon` | 48×48 | 1 | 1 | `energy` | `InventoryUI` | `implemented` |
+| `assets/weapons/energy/omega_sun_buster.png` | `weapon` | `omega_sun_buster` | 64×32 | 4 | 16 | `energy` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/omega_sun_buster.png` | `ui_icon` | `omega_sun_buster` | 48×48 | 1 | 1 | `energy` | `InventoryUI` | `implemented` |
+| `assets/weapons/explosives/demolisher_gl.png` | `weapon` | `demolisher_gl` | 64×32 | 4 | 16 | `explosives` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/demolisher_gl.png` | `ui_icon` | `demolisher_gl` | 48×48 | 1 | 1 | `explosives` | `InventoryUI` | `implemented` |
+| `assets/weapons/explosives/sticky_cluster_launcher.png` | `weapon` | `sticky_cluster_launcher` | 64×32 | 4 | 16 | `explosives` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/sticky_cluster_launcher.png` | `ui_icon` | `sticky_cluster_launcher` | 48×48 | 1 | 1 | `explosives` | `InventoryUI` | `implemented` |
+| `assets/weapons/explosives/core_rocket.png` | `weapon` | `core_rocket` | 64×32 | 4 | 16 | `explosives` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/core_rocket.png` | `ui_icon` | `core_rocket` | 48×48 | 1 | 1 | `explosives` | `InventoryUI` | `implemented` |
+| `assets/weapons/explosives/gravity_mortar.png` | `weapon` | `gravity_mortar` | 64×32 | 4 | 16 | `explosives` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/gravity_mortar.png` | `ui_icon` | `gravity_mortar` | 48×48 | 1 | 1 | `explosives` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/venom_wand.png` | `weapon` | `venom_wand` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/venom_wand.png` | `ui_icon` | `venom_wand` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/starlight_staff.png` | `weapon` | `starlight_staff` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/starlight_staff.png` | `ui_icon` | `starlight_staff` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/flame_grimoire.png` | `weapon` | `flame_grimoire` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/flame_grimoire.png` | `ui_icon` | `flame_grimoire` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/astral_tempest_orb.png` | `weapon` | `astral_tempest_orb` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/astral_tempest_orb.png` | `ui_icon` | `astral_tempest_orb` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/storm_scepter.png` | `weapon` | `storm_scepter` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/storm_scepter.png` | `ui_icon` | `storm_scepter` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/necromancer_skull_tome.png` | `weapon` | `necromancer_skull_tome` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/necromancer_skull_tome.png` | `ui_icon` | `necromancer_skull_tome` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/sanctified_rod.png` | `weapon` | `sanctified_rod` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/sanctified_rod.png` | `ui_icon` | `sanctified_rod` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/magic/chaos_archmage_staff.png` | `weapon` | `chaos_archmage_staff` | 64×64 | 4 | 16 | `magic` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/chaos_archmage_staff.png` | `ui_icon` | `chaos_archmage_staff` | 48×48 | 1 | 1 | `magic` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/iron_saber.png` | `weapon` | `iron_saber` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/iron_saber.png` | `ui_icon` | `iron_saber` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/wind_katana.png` | `weapon` | `wind_katana` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/wind_katana.png` | `ui_icon` | `wind_katana` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/twin_fang_daggers.png` | `weapon` | `twin_fang_daggers` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/twin_fang_daggers.png` | `ui_icon` | `twin_fang_daggers` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/seismic_hammer.png` | `weapon` | `seismic_hammer` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/seismic_hammer.png` | `ui_icon` | `seismic_hammer` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/valkyrie_spear.png` | `weapon` | `valkyrie_spear` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/valkyrie_spear.png` | `ui_icon` | `valkyrie_spear` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/executioner_greataxe.png` | `weapon` | `executioner_greataxe` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/executioner_greataxe.png` | `ui_icon` | `executioner_greataxe` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/chain_flame_whip.png` | `weapon` | `chain_flame_whip` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/chain_flame_whip.png` | `ui_icon` | `chain_flame_whip` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/melee/soul_reaper_scythe.png` | `weapon` | `soul_reaper_scythe` | 64×64 | 4 | 16 | `melee` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/soul_reaper_scythe.png` | `ui_icon` | `soul_reaper_scythe` | 48×48 | 1 | 1 | `melee` | `InventoryUI` | `implemented` |
+| `assets/weapons/special/shadow_kunai.png` | `weapon` | `shadow_kunai` | 64×32 | 4 | 16 | `special` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/shadow_kunai.png` | `ui_icon` | `shadow_kunai` | 48×48 | 1 | 1 | `special` | `InventoryUI` | `implemented` |
+| `assets/weapons/special/chakram_disc.png` | `weapon` | `chakram_disc` | 64×32 | 4 | 16 | `special` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/chakram_disc.png` | `ui_icon` | `chakram_disc` | 48×48 | 1 | 1 | `special` | `InventoryUI` | `implemented` |
+| `assets/weapons/special/arcanist_mine_layer.png` | `weapon` | `arcanist_mine_layer` | 64×32 | 4 | 16 | `special` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/arcanist_mine_layer.png` | `ui_icon` | `arcanist_mine_layer` | 48×48 | 1 | 1 | `special` | `InventoryUI` | `implemented` |
+| `assets/weapons/special/crystal_crossbow.png` | `weapon` | `crystal_crossbow` | 64×32 | 4 | 16 | `special` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/crystal_crossbow.png` | `ui_icon` | `crystal_crossbow` | 48×48 | 1 | 1 | `special` | `InventoryUI` | `implemented` |
+| `assets/weapons/special/supernova_ring_caster.png` | `weapon` | `supernova_ring_caster` | 64×32 | 4 | 16 | `special` | `PlayerController` | `implemented` |
+| `assets/ui/icons_weapons/supernova_ring_caster.png` | `ui_icon` | `supernova_ring_caster` | 48×48 | 1 | 1 | `special` | `InventoryUI` | `implemented` |
+| `assets/projectiles/bullet_gold.png` | `projectile` | `bullet_gold` | 16×16 | 2 | 12 | `#FBBF24` | `Projectile` | `implemented` |
+| `assets/projectiles/bullet_heavy.png` | `projectile` | `bullet_heavy` | 16×16 | 2 | 12 | `#FB923C` | `Projectile` | `implemented` |
+| `assets/projectiles/pellet_ice.png` | `projectile` | `pellet_ice` | 16×16 | 2 | 12 | `#38BDF8` | `Projectile` | `implemented` |
+| `assets/projectiles/sniper_beam.png` | `projectile` | `sniper_beam` | 16×16 | 2 | 12 | `#22D3EE` | `Projectile` | `implemented` |
+| `assets/projectiles/plasma_orb.png` | `projectile` | `plasma_orb` | 16×16 | 2 | 12 | `#C084FC` | `Projectile` | `implemented` |
+| `assets/projectiles/star_orb.png` | `projectile` | `star_orb` | 16×16 | 2 | 12 | `#2DD4BF` | `Projectile` | `implemented` |
+| `assets/projectiles/fireball.png` | `projectile` | `fireball` | 16×16 | 2 | 12 | `#F97316` | `Projectile` | `implemented` |
+| `assets/projectiles/lightning_bolt.png` | `projectile` | `lightning_bolt` | 16×16 | 2 | 12 | `#FDE047` | `Projectile` | `implemented` |
+| `assets/projectiles/grenade.png` | `projectile` | `grenade` | 16×16 | 2 | 12 | `#4ADE80` | `Projectile` | `implemented` |
+| `assets/projectiles/rocket.png` | `projectile` | `rocket` | 16×16 | 2 | 12 | `#EF4444` | `Projectile` | `implemented` |
+| `assets/projectiles/kunai.png` | `projectile` | `kunai` | 16×16 | 2 | 12 | `#A855F7` | `Projectile` | `implemented` |
+| `assets/projectiles/crystal_bolt.png` | `projectile` | `crystal_bolt` | 16×16 | 2 | 12 | `#38BDF8` | `Projectile` | `implemented` |
+| `assets/projectiles/venom_dart.png` | `projectile` | `venom_dart` | 16×16 | 2 | 12 | `#22C55E` | `Projectile` | `implemented` |
+| `assets/projectiles/holy_bolt.png` | `projectile` | `holy_bolt` | 16×16 | 2 | 12 | `#FACC15` | `Projectile` | `implemented` |
+| `assets/projectiles/shadow_bolt.png` | `projectile` | `shadow_bolt` | 16×16 | 2 | 12 | `#9333EA` | `Projectile` | `implemented` |
+| `assets/projectiles/skull_wisp.png` | `projectile` | `skull_wisp` | 16×16 | 2 | 12 | `#C084FC` | `Projectile` | `implemented` |
+| `assets/projectiles/chakram_disc_proj.png` | `projectile` | `chakram_disc_proj` | 16×16 | 2 | 12 | `#38BDF8` | `Projectile` | `implemented` |
+| `assets/projectiles/rune_mine.png` | `projectile` | `rune_mine` | 16×16 | 2 | 12 | `#14B8A6` | `Projectile` | `implemented` |
+| `assets/projectiles/enemy_orb_red.png` | `projectile` | `enemy_orb_red` | 16×16 | 2 | 12 | `#FF1E42` | `Projectile` | `implemented` |
+| `assets/projectiles/enemy_needle_red.png` | `projectile` | `enemy_needle_red` | 16×16 | 2 | 12 | `#FF2A4B` | `Projectile` | `implemented` |
+| `assets/projectiles/enemy_bomb.png` | `projectile` | `enemy_bomb` | 16×16 | 2 | 12 | `#1E293B` | `Projectile` | `implemented` |
+| `assets/effects/explosion.png` | `vfx` | `explosion` | 64×64 | 7 | 16 | `WarmBlast` | `VfxSpawner` | `implemented` |
+| `assets/effects/melee_slash.png` | `vfx` | `melee_slash` | 48×48 | 4 | 20 | `SlashCyan` | `MeleeSlash` | `implemented` |
+| `assets/effects/ice_nova.png` | `vfx` | `ice_nova` | 64×64 | 6 | 12 | `ice_nova` | `VfxSpawner` | `implemented` |
+| `assets/effects/heal_pulse.png` | `vfx` | `heal_pulse` | 64×64 | 6 | 12 | `heal_pulse` | `VfxSpawner` | `implemented` |
+| `assets/effects/shield_dome.png` | `vfx` | `shield_dome` | 64×64 | 4 | 12 | `shield_dome` | `VfxSpawner` | `implemented` |
+| `assets/effects/smoke.png` | `vfx` | `smoke` | 32×32 | 5 | 14 | `smoke` | `VfxSpawner` | `implemented` |
+| `assets/effects/fire_pool.png` | `vfx` | `fire_pool` | 32×32 | 4 | 14 | `fire_pool` | `VfxSpawner` | `implemented` |
+| `assets/effects/lightning_arc.png` | `vfx` | `lightning_arc` | 32×32 | 4 | 14 | `lightning_arc` | `VfxSpawner` | `implemented` |
+| `assets/effects/magic_cast.png` | `vfx` | `magic_cast` | 32×32 | 5 | 14 | `magic_cast` | `VfxSpawner` | `implemented` |
+| `assets/effects/teleport_fx.png` | `vfx` | `teleport_fx` | 32×32 | 5 | 14 | `teleport_fx` | `VfxSpawner` | `implemented` |
+| `assets/effects/death_poof.png` | `vfx` | `death_poof` | 32×32 | 5 | 14 | `death_poof` | `VfxSpawner` | `implemented` |
+| `assets/effects/muzzle_flash.png` | `vfx` | `muzzle_flash` | 16×16 | 3 | 24 | `FlashGold` | `VfxSpawner` | `implemented` |
+| `assets/effects/portal_loop.png` | `vfx` | `portal` | 48×48 | 6 | 10 | `AetherPortal` | `PortalEntity` | `implemented` |
+| `assets/effects/spawn_alert.png` | `vfx` | `spawn_alert` | 32×64 | 4 | 12 | `SpawnRed` | `VfxSpawner` | `implemented` |
+| `assets/effects/summon_turret.png` | `summon` | `auto_turret` | 32×32 | 4 | 8 | `Turret` | `SummonEntities` | `implemented` |
+| `assets/effects/summon_drone.png` | `summon` | `sentinel_drone` | 24×24 | 4 | 10 | `Drone` | `SummonEntities` | `implemented` |
+| `assets/effects/stellar_orb.png` | `summon` | `stellar_orb` | 16×16 | 4 | 12 | `StarOrb` | `SummonEntities` | `implemented` |
+| `assets/tilesets/forest/floor_tiles.png` | `tileset` | `forest` | 16×16 | 6 | 1 | `forest` | `DungeonRun` | `implemented` |
+| `assets/tilesets/forest/wall_top.png` | `tileset` | `forest` | 16×16 | 1 | 1 | `forest` | `DungeonRun` | `implemented` |
+| `assets/tilesets/forest/wall_top_autotile.png` | `tileset` | `forest` | 16×16 | 16 | 1 | `forest` | `DungeonRun` | `implemented` |
+| `assets/tilesets/forest/wall_front.png` | `tileset` | `forest` | 16×24 | 1 | 1 | `forest` | `DungeonRun` | `implemented` |
+| `assets/tilesets/forest/wall_front_variants.png` | `tileset` | `forest` | 16×24 | 4 | 1 | `forest` | `DungeonRun` | `implemented` |
+| `assets/tilesets/forest/door_gate.png` | `tileset` | `forest` | 16×16 | 4 | 14 | `forest` | `WorldProps` | `implemented` |
+| `assets/tilesets/forest/door_gate_v.png` | `tileset` | `forest` | 16×16 | 4 | 14 | `forest` | `WorldProps` | `implemented` |
+| `assets/tilesets/forest/crate.png` | `tileset` | `forest` | 16×16 | 1 | 1 | `forest` | `WorldProps` | `implemented` |
+| `assets/tilesets/forest/barrel_explosive.png` | `tileset` | `forest` | 16×20 | 1 | 1 | `HazardRed` | `WorldProps` | `implemented` |
+| `assets/tilesets/forest/pillar.png` | `tileset` | `forest` | 16×28 | 1 | 1 | `forest` | `DungeonRun` | `implemented` |
+| `assets/tilesets/forest/spikes.png` | `tileset` | `forest` | 16×16 | 3 | 8 | `forest` | `WorldProps` | `implemented` |
+| `assets/tilesets/forest/torch.png` | `tileset` | `forest` | 16×16 | 4 | 10 | `forest` | `WorldProps` | `implemented` |
+| `assets/tilesets/crypt/floor_tiles.png` | `tileset` | `crypt` | 16×16 | 6 | 1 | `crypt` | `DungeonRun` | `implemented` |
+| `assets/tilesets/crypt/wall_top.png` | `tileset` | `crypt` | 16×16 | 1 | 1 | `crypt` | `DungeonRun` | `implemented` |
+| `assets/tilesets/crypt/wall_top_autotile.png` | `tileset` | `crypt` | 16×16 | 16 | 1 | `crypt` | `DungeonRun` | `implemented` |
+| `assets/tilesets/crypt/wall_front.png` | `tileset` | `crypt` | 16×24 | 1 | 1 | `crypt` | `DungeonRun` | `implemented` |
+| `assets/tilesets/crypt/wall_front_variants.png` | `tileset` | `crypt` | 16×24 | 4 | 1 | `crypt` | `DungeonRun` | `implemented` |
+| `assets/tilesets/crypt/door_gate.png` | `tileset` | `crypt` | 16×16 | 4 | 14 | `crypt` | `WorldProps` | `implemented` |
+| `assets/tilesets/crypt/door_gate_v.png` | `tileset` | `crypt` | 16×16 | 4 | 14 | `crypt` | `WorldProps` | `implemented` |
+| `assets/tilesets/crypt/crate.png` | `tileset` | `crypt` | 16×16 | 1 | 1 | `crypt` | `WorldProps` | `implemented` |
+| `assets/tilesets/crypt/barrel_explosive.png` | `tileset` | `crypt` | 16×20 | 1 | 1 | `HazardRed` | `WorldProps` | `implemented` |
+| `assets/tilesets/crypt/pillar.png` | `tileset` | `crypt` | 16×28 | 1 | 1 | `crypt` | `DungeonRun` | `implemented` |
+| `assets/tilesets/crypt/spikes.png` | `tileset` | `crypt` | 16×16 | 3 | 8 | `crypt` | `WorldProps` | `implemented` |
+| `assets/tilesets/crypt/torch.png` | `tileset` | `crypt` | 16×16 | 4 | 10 | `crypt` | `WorldProps` | `implemented` |
+| `assets/tilesets/bay/floor_tiles.png` | `tileset` | `bay` | 16×16 | 6 | 1 | `bay` | `DungeonRun` | `implemented` |
+| `assets/tilesets/bay/wall_top.png` | `tileset` | `bay` | 16×16 | 1 | 1 | `bay` | `DungeonRun` | `implemented` |
+| `assets/tilesets/bay/wall_top_autotile.png` | `tileset` | `bay` | 16×16 | 16 | 1 | `bay` | `DungeonRun` | `implemented` |
+| `assets/tilesets/bay/wall_front.png` | `tileset` | `bay` | 16×24 | 1 | 1 | `bay` | `DungeonRun` | `implemented` |
+| `assets/tilesets/bay/wall_front_variants.png` | `tileset` | `bay` | 16×24 | 4 | 1 | `bay` | `DungeonRun` | `implemented` |
+| `assets/tilesets/bay/door_gate.png` | `tileset` | `bay` | 16×16 | 4 | 14 | `bay` | `WorldProps` | `implemented` |
+| `assets/tilesets/bay/door_gate_v.png` | `tileset` | `bay` | 16×16 | 4 | 14 | `bay` | `WorldProps` | `implemented` |
+| `assets/tilesets/bay/crate.png` | `tileset` | `bay` | 16×16 | 1 | 1 | `bay` | `WorldProps` | `implemented` |
+| `assets/tilesets/bay/barrel_explosive.png` | `tileset` | `bay` | 16×20 | 1 | 1 | `HazardRed` | `WorldProps` | `implemented` |
+| `assets/tilesets/bay/pillar.png` | `tileset` | `bay` | 16×28 | 1 | 1 | `bay` | `DungeonRun` | `implemented` |
+| `assets/tilesets/bay/spikes.png` | `tileset` | `bay` | 16×16 | 3 | 8 | `bay` | `WorldProps` | `implemented` |
+| `assets/tilesets/bay/torch.png` | `tileset` | `bay` | 16×16 | 4 | 10 | `bay` | `WorldProps` | `implemented` |
+| `assets/tilesets/citadel/floor_tiles.png` | `tileset` | `citadel` | 16×16 | 6 | 1 | `citadel` | `DungeonRun` | `implemented` |
+| `assets/tilesets/citadel/wall_top.png` | `tileset` | `citadel` | 16×16 | 1 | 1 | `citadel` | `DungeonRun` | `implemented` |
+| `assets/tilesets/citadel/wall_top_autotile.png` | `tileset` | `citadel` | 16×16 | 16 | 1 | `citadel` | `DungeonRun` | `implemented` |
+| `assets/tilesets/citadel/wall_front.png` | `tileset` | `citadel` | 16×24 | 1 | 1 | `citadel` | `DungeonRun` | `implemented` |
+| `assets/tilesets/citadel/wall_front_variants.png` | `tileset` | `citadel` | 16×24 | 4 | 1 | `citadel` | `DungeonRun` | `implemented` |
+| `assets/tilesets/citadel/door_gate.png` | `tileset` | `citadel` | 16×16 | 4 | 14 | `citadel` | `WorldProps` | `implemented` |
+| `assets/tilesets/citadel/door_gate_v.png` | `tileset` | `citadel` | 16×16 | 4 | 14 | `citadel` | `WorldProps` | `implemented` |
+| `assets/tilesets/citadel/crate.png` | `tileset` | `citadel` | 16×16 | 1 | 1 | `citadel` | `WorldProps` | `implemented` |
+| `assets/tilesets/citadel/barrel_explosive.png` | `tileset` | `citadel` | 16×20 | 1 | 1 | `HazardRed` | `WorldProps` | `implemented` |
+| `assets/tilesets/citadel/pillar.png` | `tileset` | `citadel` | 16×28 | 1 | 1 | `citadel` | `DungeonRun` | `implemented` |
+| `assets/tilesets/citadel/spikes.png` | `tileset` | `citadel` | 16×16 | 3 | 8 | `citadel` | `WorldProps` | `implemented` |
+| `assets/tilesets/citadel/torch.png` | `tileset` | `citadel` | 16×16 | 4 | 10 | `citadel` | `WorldProps` | `implemented` |
+| `assets/tilesets/abyss/floor_tiles.png` | `tileset` | `abyss` | 16×16 | 6 | 1 | `abyss` | `DungeonRun` | `implemented` |
+| `assets/tilesets/abyss/wall_top.png` | `tileset` | `abyss` | 16×16 | 1 | 1 | `abyss` | `DungeonRun` | `implemented` |
+| `assets/tilesets/abyss/wall_top_autotile.png` | `tileset` | `abyss` | 16×16 | 16 | 1 | `abyss` | `DungeonRun` | `implemented` |
+| `assets/tilesets/abyss/wall_front.png` | `tileset` | `abyss` | 16×24 | 1 | 1 | `abyss` | `DungeonRun` | `implemented` |
+| `assets/tilesets/abyss/wall_front_variants.png` | `tileset` | `abyss` | 16×24 | 4 | 1 | `abyss` | `DungeonRun` | `implemented` |
+| `assets/tilesets/abyss/door_gate.png` | `tileset` | `abyss` | 16×16 | 4 | 14 | `abyss` | `WorldProps` | `implemented` |
+| `assets/tilesets/abyss/door_gate_v.png` | `tileset` | `abyss` | 16×16 | 4 | 14 | `abyss` | `WorldProps` | `implemented` |
+| `assets/tilesets/abyss/crate.png` | `tileset` | `abyss` | 16×16 | 1 | 1 | `abyss` | `WorldProps` | `implemented` |
+| `assets/tilesets/abyss/barrel_explosive.png` | `tileset` | `abyss` | 16×20 | 1 | 1 | `HazardRed` | `WorldProps` | `implemented` |
+| `assets/tilesets/abyss/pillar.png` | `tileset` | `abyss` | 16×28 | 1 | 1 | `abyss` | `DungeonRun` | `implemented` |
+| `assets/tilesets/abyss/spikes.png` | `tileset` | `abyss` | 16×16 | 3 | 8 | `abyss` | `WorldProps` | `implemented` |
+| `assets/tilesets/abyss/torch.png` | `tileset` | `abyss` | 16×16 | 4 | 10 | `abyss` | `WorldProps` | `implemented` |
+| `assets/tilesets/common/chest_wood.png` | `prop` | `chest_wood` | 24×24 | 4 | 10 | `chest_wood` | `ChestEntity` | `implemented` |
+| `assets/tilesets/common/chest_blue.png` | `prop` | `chest_blue` | 24×24 | 4 | 10 | `chest_blue` | `ChestEntity` | `implemented` |
+| `assets/tilesets/common/chest_gold.png` | `prop` | `chest_gold` | 24×24 | 4 | 10 | `chest_gold` | `ChestEntity` | `implemented` |
+| `assets/tilesets/common/chest_boss.png` | `prop` | `chest_boss` | 24×24 | 4 | 10 | `chest_boss` | `ChestEntity` | `implemented` |
+| `assets/tilesets/common/coin.png` | `pickup` | `coin` | 12×12 | 4 | 10 | `#FBBF24` | `MagneticPickup` | `implemented` |
+| `assets/tilesets/common/energy_orb.png` | `pickup` | `energy_orb` | 12×12 | 4 | 10 | `#38BDF8` | `MagneticPickup` | `implemented` |
+| `assets/tilesets/common/crystal.png` | `pickup` | `crystal` | 16×16 | 4 | 10 | `#C084FC` | `MagneticPickup` | `implemented` |
+| `assets/tilesets/common/potion_hp.png` | `pickup` | `potion_hp` | 16×16 | 1 | 1 | `#EF4444` | `MagneticPickup` | `implemented` |
+| `assets/tilesets/common/potion_energy.png` | `pickup` | `potion_energy` | 16×16 | 1 | 1 | `#0EA5E9` | `MagneticPickup` | `implemented` |
+| `assets/tilesets/common/shop_pedestal.png` | `prop` | `shop_pedestal` | 16×16 | 1 | 1 | `Pedestal` | `ShopPedestal` | `implemented` |
+| `assets/tilesets/common/forge_anvil.png` | `prop` | `forge_anvil` | 24×24 | 1 | 1 | `Forge` | `SpecialNpcProp` | `implemented` |
+| `assets/tilesets/common/statue.png` | `prop` | `statue` | 24×24 | 1 | 1 | `Statue` | `SpecialNpcProp` | `implemented` |
+| `assets/tilesets/common/fountain.png` | `prop` | `fountain` | 32×32 | 1 | 1 | `Fountain` | `SpecialNpcProp` | `implemented` |
+| `assets/ui/panel_hud.png` | `ui` | `panel_hud` | 24×24 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/panel_window.png` | `ui` | `panel_window` | 32×32 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/panel_card.png` | `ui` | `panel_card` | 24×24 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/slot_normal.png` | `ui` | `slot_normal` | 20×20 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/slot_active.png` | `ui` | `slot_active` | 20×20 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/btn_normal.png` | `ui` | `btn_normal` | 24×20 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/btn_hover.png` | `ui` | `btn_hover` | 24×20 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/btn_pressed.png` | `ui` | `btn_pressed` | 24×20 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/btn_disabled.png` | `ui` | `btn_disabled` | 24×20 | 1 | 1 | `UIPlaque` | `PixelTheme` | `implemented` |
+| `assets/ui/bar_bg.png` | `ui` | `bar_bg` | 16×10 | 1 | 1 | `UIBar` | `GameplayHUD` | `implemented` |
+| `assets/ui/bar_hp.png` | `ui` | `bar_hp` | 16×10 | 1 | 1 | `UIBar` | `GameplayHUD` | `implemented` |
+| `assets/ui/bar_armor.png` | `ui` | `bar_armor` | 16×10 | 1 | 1 | `UIBar` | `GameplayHUD` | `implemented` |
+| `assets/ui/bar_energy.png` | `ui` | `bar_energy` | 16×10 | 1 | 1 | `UIBar` | `GameplayHUD` | `implemented` |
+| `assets/ui/bar_boss.png` | `ui` | `bar_boss` | 16×10 | 1 | 1 | `UIBar` | `GameplayHUD` | `implemented` |
+| `assets/ui/crosshair.png` | `ui` | `crosshair` | 16×16 | 1 | 1 | `Crosshair` | `GameplayHUD` | `implemented` |
+| `assets/ui/icon_hp.png` | `ui` | `icon_hp` | 16×16 | 1 | 1 | `#EF4444` | `GameplayHUD` | `implemented` |
+| `assets/ui/icon_armor.png` | `ui` | `icon_armor` | 16×16 | 1 | 1 | `#94A3B8` | `GameplayHUD` | `implemented` |
+| `assets/ui/icon_energy.png` | `ui` | `icon_energy` | 16×16 | 1 | 1 | `#38BDF8` | `GameplayHUD` | `implemented` |
+| `assets/ui/icon_coin.png` | `ui` | `icon_coin` | 16×16 | 1 | 1 | `#FBBF24` | `GameplayHUD` | `implemented` |
+| `assets/ui/icon_crystal.png` | `ui` | `icon_crystal` | 16×16 | 1 | 1 | `#C084FC` | `GameplayHUD` | `implemented` |
+| `assets/ui/icon_downed.png` | `ui` | `icon_downed` | 16×16 | 1 | 1 | `#F43F5E` | `GameplayHUD` | `implemented` |
+| `assets/ui/icons_buffs/iron_vitality.png` | `ui_buff` | `iron_vitality` | 24×24 | 1 | 1 | `#EF4444` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/reinforced_plates.png` | `ui_buff` | `reinforced_plates` | 24×24 | 1 | 1 | `#94A3B8` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/lightning_step.png` | `ui_buff` | `lightning_step` | 24×24 | 1 | 1 | `#38BDF8` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/high_impact.png` | `ui_buff` | `high_impact` | 24×24 | 1 | 1 | `#F97316` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/quick_trigger.png` | `ui_buff` | `quick_trigger` | 24×24 | 1 | 1 | `#F59E0B` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/eagle_eye.png` | `ui_buff` | `eagle_eye` | 24×24 | 1 | 1 | `#FACC15` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/arcane_flow.png` | `ui_buff` | `arcane_flow` | 24×24 | 1 | 1 | `#0EA5E9` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/focused_mind.png` | `ui_buff` | `focused_mind` | 24×24 | 1 | 1 | `#818CF8` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/deflecting_blade.png` | `ui_buff` | `deflecting_blade` | 24×24 | 1 | 1 | `#2DD4BF` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/ricochet_rounds.png` | `ui_buff` | `ricochet_rounds` | 24×24 | 1 | 1 | `#A78BFA` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/elemental_mastery.png` | `ui_buff` | `elemental_mastery` | 24×24 | 1 | 1 | `#EC4899` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/trap_immunity.png` | `ui_buff` | `trap_immunity` | 24×24 | 1 | 1 | `#64748B` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/blast_shield.png` | `ui_buff` | `blast_shield` | 24×24 | 1 | 1 | `#FB923C` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/third_holster.png` | `ui_buff` | `third_holster` | 24×24 | 1 | 1 | `#C084FC` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/aether_siphon.png` | `ui_buff` | `aether_siphon` | 24×24 | 1 | 1 | `#4ADE80` | `BuffUI` | `implemented` |
+| `assets/ui/icons_buffs/critical_overload.png` | `ui_buff` | `critical_overload` | 24×24 | 1 | 1 | `#FDE047` | `BuffUI` | `implemented` |
+| `assets/ui/icons_skills/seismic_rush.png` | `ui_skill` | `seismic_rush` | 24×24 | 1 | 1 | `#EF4444` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/volcanic_rupture.png` | `ui_skill` | `volcanic_rupture` | 24×24 | 1 | 1 | `#F97316` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/piercing_barrage.png` | `ui_skill` | `piercing_barrage` | 24×24 | 1 | 1 | `#22D3EE` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/orbital_snipe.png` | `ui_skill` | `orbital_snipe` | 24×24 | 1 | 1 | `#38BDF8` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/frost_nova.png` | `ui_skill` | `frost_nova` | 24×24 | 1 | 1 | `#7DD3FC` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/stellar_orbs.png` | `ui_skill` | `stellar_orbs` | 24×24 | 1 | 1 | `#2DD4BF` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/shadow_veil.png` | `ui_skill` | `shadow_veil` | 24×24 | 1 | 1 | `#C084FC` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/dimensional_blink.png` | `ui_skill` | `dimensional_blink` | 24×24 | 1 | 1 | `#A855F7` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/auto_turret.png` | `ui_skill` | `auto_turret` | 24×24 | 1 | 1 | `#F59E0B` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/sentinel_drone.png` | `ui_skill` | `sentinel_drone` | 24×24 | 1 | 1 | `#38BDF8` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/sanctuary_dome.png` | `ui_skill` | `sanctuary_dome` | 24×24 | 1 | 1 | `#60A5FA` | `SkillUI` | `implemented` |
+| `assets/ui/icons_skills/vital_sanctuary.png` | `ui_skill` | `vital_sanctuary` | 24×24 | 1 | 1 | `#4ADE80` | `SkillUI` | `implemented` |
+| `assets/ui/menu_backdrop.png` | `ui` | `main_menu` | 480×270 | 1 | 1 | `CitadelArch` | `MainMenu` | `implemented` |

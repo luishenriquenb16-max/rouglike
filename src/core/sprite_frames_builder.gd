@@ -9,14 +9,13 @@ static func load_texture(res_path: String) -> Texture2D:
 	if _tex_cache.has(res_path):
 		return _tex_cache[res_path]
 	var tex: Texture2D = null
-	if ResourceLoader.exists(res_path):
+	var abs_path := ProjectSettings.globalize_path(res_path)
+	if FileAccess.file_exists(abs_path):
+		var img := Image.load_from_file(abs_path)
+		if img != null:
+			tex = ImageTexture.create_from_image(img)
+	if tex == null and ResourceLoader.exists(res_path):
 		tex = ResourceLoader.load(res_path) as Texture2D
-	if tex == null:
-		var abs_path := ProjectSettings.globalize_path(res_path)
-		if FileAccess.file_exists(abs_path):
-			var img := Image.load_from_file(abs_path)
-			if img != null:
-				tex = ImageTexture.create_from_image(img)
 	if tex != null:
 		_tex_cache[res_path] = tex
 	return tex
@@ -33,6 +32,21 @@ static func get_frame_texture(res_path: String, frame_index: int, cell_w: int, c
 	atlas.region = Rect2(frame_index * cell_w, 0, cell_w, cell_h)
 	_tex_cache[key] = atlas
 	return atlas
+
+static func get_weapon_frame_texture(wd: WeaponData, frame_index: int = 0) -> Texture2D:
+	if wd == null:
+		return null
+	var is_tall := wd.category in [WeaponData.Category.MELEE, WeaponData.Category.MAGIC]
+	return get_frame_texture(wd.sprite_path, frame_index, 64, 64 if is_tall else 32)
+
+static func get_weapon_icon_texture(wd: WeaponData) -> Texture2D:
+	if wd == null:
+		return null
+	if wd.icon_path != "" and FileAccess.file_exists(ProjectSettings.globalize_path(wd.icon_path)):
+		var tex := load_texture(wd.icon_path)
+		if tex != null:
+			return tex
+	return get_weapon_frame_texture(wd, 0)
 
 static func build_single_anim(res_path: String, anim_name: String, cell_w: int, cell_h: int, fps: float = 12.0, loop: bool = true) -> SpriteFrames:
 	var key := "single:%s:%s:%dx%d:%.1f:%s" % [res_path, anim_name, cell_w, cell_h, fps, str(loop)]
@@ -71,6 +85,7 @@ static func build_character_frames(char_id: String) -> SpriteFrames:
 	var defs := [
 		["idle", 6.0, true],
 		["walk", 10.0, true],
+		["run", 13.0, true],
 		["attack", 14.0, false],
 		["shoot", 16.0, false],
 		["reload", 8.0, true],
@@ -82,6 +97,20 @@ static func build_character_frames(char_id: String) -> SpriteFrames:
 	for d in defs:
 		var path := "res://assets/characters/%s/%s_%s.png" % [char_id, char_id, d[0]]
 		add_sheet_animation(sf, path, d[0], 32, 32, d[1], d[2])
+	_cache[key] = sf
+	return sf
+
+static func build_npc_frames(npc_id: String) -> SpriteFrames:
+	var key := "npc:" + npc_id
+	if _cache.has(key):
+		return _cache[key]
+	var sf := SpriteFrames.new()
+	if sf.has_animation(&"default"):
+		sf.remove_animation(&"default")
+	add_sheet_animation(sf, "res://assets/npcs/%s/%s_idle.png" % [npc_id, npc_id], "idle", 32, 32, 6.0, true)
+	add_sheet_animation(sf, "res://assets/npcs/%s/%s_interact.png" % [npc_id, npc_id], "interact", 32, 32, 8.0, false)
+	if not sf.has_animation(&"idle"):
+		add_sheet_animation(sf, "res://assets/tilesets/common/npc_merchant.png", "idle", 32, 32, 6.0, true)
 	_cache[key] = sf
 	return sf
 
@@ -110,7 +139,7 @@ static func build_boss_frames(boss_id: String) -> SpriteFrames:
 	var key := "boss:" + boss_id
 	if _cache.has(key):
 		return _cache[key]
-	var sz := 96 if boss_id == "archon_core" else 64
+	var sz := 96 if boss_id in ["archon_core", "abyssal_sovereign"] else 64
 	var sf := SpriteFrames.new()
 	if sf.has_animation(&"default"):
 		sf.remove_animation(&"default")

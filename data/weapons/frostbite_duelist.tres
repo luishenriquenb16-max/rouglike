@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_gdfl3"]
+
+[resource]
+script = ExtResource("1_gdfl3")
+id = "frostbite_duelist"
+display_name = "Duelista Glacial"
+subfamily = "Pistola Tripla"
+rarity = 3
+description = "Dispara trinca de agulhas polares que congelam rapidamente."
+damage = 7
+fire_rate = 2.6
+magazine_size = 12
+energy_cost = 2
+reload_time = 1.1
+projectile_speed = 450.0
+spread_degrees = 11.0
+crit_chance = 0.18
+pellets = 3
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+element = 2
+element_chance = 0.42
+sprite_path = "res://assets/weapons/pistols/frostbite_duelist.png"
+projectile_sprite_path = "res://assets/projectiles/pellet_ice.png"
+projectile_color = Color(0.49019608, 0.827451, 0.9882353, 1)
+shop_price = 98

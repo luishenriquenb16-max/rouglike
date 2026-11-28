@@ -1,6 +1,6 @@
 extends Node
 ## Central registry loading all data-driven Custom Resources (.tres) for characters,
-## skills, weapons, enemies, bosses, buffs, synergies, and biomes.
+## skills, 56 weapons, 20 enemies + 5 bosses, buffs, synergies, and 5 distinct worlds.
 
 var characters: Dictionary = {}
 var skills: Dictionary = {}
@@ -100,15 +100,16 @@ func get_buff(id: String) -> BuffData:
 	return buffs.get(id) as BuffData
 
 func get_biome(id: String) -> BiomeData:
-	return biomes.get(id, biomes.get("crypt")) as BiomeData
+	return biomes.get(id, biomes.get("forest" if biomes.has("forest") else "crypt")) as BiomeData
 
 func get_biome_by_world(world_idx: int) -> BiomeData:
-	var w := ((world_idx - 1) % 3) + 1
+	var total_w := maxi(1, biomes.size())
+	var w := ((maxi(1, world_idx) - 1) % total_w) + 1
 	for b in biomes.values():
 		var bd := b as BiomeData
 		if bd != null and bd.world_index == w:
 			return bd
-	return get_biome("crypt")
+	return get_biome("forest")
 
 func get_all_weapons() -> Array[WeaponData]:
 	var out: Array[WeaponData] = []
@@ -117,28 +118,38 @@ func get_all_weapons() -> Array[WeaponData]:
 	out.sort_custom(func(a: WeaponData, b: WeaponData) -> bool: return a.id < b.id)
 	return out
 
-func pick_random_weapon(rng: RandomNumberGenerator, world_idx: int = 1, min_rarity: int = 0) -> WeaponData:
+func pick_random_weapon(rng: RandomNumberGenerator, world_idx: int = 1, min_rarity: int = 0, exclude_ids: Array = [], max_rarity: int = 5) -> WeaponData:
 	var weights := {
-		WeaponData.Rarity.COMMON: maxf(10.0, 48.0 - (world_idx - 1) * 12.0),
+		WeaponData.Rarity.COMMON: maxf(8.0, 44.0 - (world_idx - 1) * 8.0),
 		WeaponData.Rarity.UNCOMMON: 30.0,
-		WeaponData.Rarity.RARE: 16.0 + (world_idx - 1) * 5.0,
-		WeaponData.Rarity.EPIC: 8.0 + (world_idx - 1) * 5.0,
-		WeaponData.Rarity.LEGENDARY: 3.0 + (world_idx - 1) * 4.0,
+		WeaponData.Rarity.RARE: 16.0 + (world_idx - 1) * 4.5,
+		WeaponData.Rarity.EPIC: 6.5 + (world_idx - 1) * 4.0,
+		WeaponData.Rarity.LEGENDARY: 2.0 + (world_idx - 1) * 2.5,
+		WeaponData.Rarity.MYTHIC: 0.6 + maxf(0.0, float(world_idx - 2) * 1.4),
 	}
 	var pool: Array[WeaponData] = []
 	var total_w := 0.0
 	for w_var in weapons.values():
 		var w := w_var as WeaponData
-		if w == null or int(w.rarity) < min_rarity:
+		if w == null or int(w.rarity) < min_rarity or int(w.rarity) > max_rarity:
+			continue
+		if w.id in exclude_ids:
 			continue
 		pool.append(w)
-		total_w += float(weights.get(w.rarity, 10.0))
+		total_w += float(weights.get(w.rarity, 8.0))
+	if pool.is_empty():
+		for w_var in weapons.values():
+			var w := w_var as WeaponData
+			if w != null and int(w.rarity) >= min_rarity:
+				pool.append(w)
+				total_w += float(weights.get(w.rarity, 8.0))
 	if pool.is_empty():
 		return get_weapon("aether_pistol")
+	pool.sort_custom(func(a: WeaponData, b: WeaponData) -> bool: return a.id < b.id)
 	var roll := rng.randf() * total_w
 	var acc := 0.0
 	for w in pool:
-		acc += float(weights.get(w.rarity, 10.0))
+		acc += float(weights.get(w.rarity, 8.0))
 		if roll <= acc:
 			return w
 	return pool[pool.size() - 1]
@@ -150,7 +161,6 @@ func pick_buff_choices(rng: RandomNumberGenerator, owned_ids: Array, count: int 
 		if b != null and not (b.id in owned_ids):
 			pool.append(b)
 	pool.sort_custom(func(a: BuffData, b: BuffData) -> bool: return a.id < b.id)
-	# Deterministic shuffle using provided rng
 	for i in range(pool.size() - 1, 0, -1):
 		var j := rng.randi_range(0, i)
 		var tmp := pool[i]

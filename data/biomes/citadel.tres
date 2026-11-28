@@ -5,13 +5,13 @@
 [resource]
 script = ExtResource("1_cjmeu")
 id = "citadel"
-display_name = "Cidadela de Aether"
-world_index = 3
+display_name = "Templo Arcano"
+world_index = 4
 music_track = "citadel"
 tileset_dir = "res://assets/tilesets/citadel"
 ambient_color = Color(0.8, 0.92, 0.96, 1)
 floor_tint = Color(0.12156863, 0.14901961, 0.2, 1)
 wall_tint = Color(0.25882354, 0.3137255, 0.4, 1)
 accent_glow = Color(0.13333334, 0.827451, 0.93333334, 1)
-enemy_ids = PackedStringArray("laser_sentinel", "core_summoner", "iron_colossus")
+enemy_ids = PackedStringArray("laser_sentinel", "core_summoner", "arcane_weaver", "iron_colossus")
 boss_id = "archon_core"

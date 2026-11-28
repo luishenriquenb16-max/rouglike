@@ -5,8 +5,9 @@
 [resource]
 script = ExtResource("1_jwj2q")
 id = "tempest_smg"
-display_name = "SMG Tempestade"
+display_name = "Metralhadora Tempestade"
 category = 2
+subfamily = "Metralhadora Leve"
 fire_mode = 1
 rarity = 1
 description = "Cadência frenética para pressão constante."
@@ -20,8 +21,9 @@ attack_range = 300.0
 spread_degrees = 12.0
 crit_chance = 0.06
 charge_time = 0.65
+multi_elements = PackedInt32Array()
 sprite_path = "res://assets/weapons/machineguns/tempest_smg.png"
 projectile_sprite_path = "res://assets/projectiles/bullet_gold.png"
 projectile_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
 sfx_fire = "minigun"
-shop_price = 45
+shop_price = 48

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_4mr14"]
+
+[resource]
+script = ExtResource("1_4mr14")
+id = "executioner_greataxe"
+display_name = "Machado Carrasco"
+category = 8
+subfamily = "Machado Pesado"
+fire_mode = 4
+rarity = 2
+description = "Golpes brutais; o 3º ataque executa um Giro 360° devastador ao redor do herói!"
+damage = 20
+fire_rate = 1.65
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 54.0
+spread_degrees = 0.0
+crit_chance = 0.2
+knockback = 150.0
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+melee_arc_degrees = 145.0
+melee_style = "greataxe_cleave"
+combo_finisher = "spin_360"
+destroys_projectiles = true
+sprite_path = "res://assets/weapons/melee/executioner_greataxe.png"
+projectile_sprite_path = "res://assets/projectiles/bullet_heavy.png"
+projectile_color = Color(0.9372549, 0.26666668, 0.26666668, 1)
+sfx_fire = "melee"
+shop_price = 78

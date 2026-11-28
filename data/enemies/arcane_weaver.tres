@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_7ilah"]
+
+[resource]
+script = ExtResource("1_7ilah")
+id = "arcane_weaver"
+display_name = "Tecelão Elemental"
+biome_id = "citadel"
+ai_type = 14
+max_hp = 50
+max_armor = 6
+damage = 4
+move_speed = 62.0
+attack_range = 215.0
+preferred_distance = 125.0
+attack_cooldown = 1.55
+telegraph_time = 0.4
+projectile_speed = 190.0
+hurtbox_offset = Vector2(0, -12)
+hurtbox_size = Vector2(16, 22)
+coin_min = 2
+coin_max = 5
+coin_drop_chance = 0.9
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/citadel/arcane_weaver"
+threat_weight = 3

@@ -1,13 +1,20 @@
 class_name SummonEntities
 extends RefCounted
-## Autonomous summoned units, cooperative defensive/healing zones, fire pools, stellar orbs, and allied pet.
+## Autonomous summoned units, cooperative defensive/healing zones, elemental hazard pools,
+## proximity rune mines, gravitational/arcane vortex fields, spectral skulls, stellar orbs, and allied pet.
+
+static func _enemy_body_pos(e: Node2D) -> Vector2:
+	if e.has_method("get_hurtbox_center"):
+		return e.call("get_hurtbox_center")
+	return e.global_position
+
 
 class TurretSummon extends Node2D:
 	var owner_peer_id: int = 1
 	var lifetime: float = 12.0
 	var fire_timer: float = 0.0
 	var damage: int = 7
-	var detect_radius: float = 190.0
+	var detect_radius: float = 195.0
 	var _spr: AnimatedSprite2D
 
 	func _ready() -> void:
@@ -31,7 +38,8 @@ class TurretSummon extends Node2D:
 			var target := _find_enemy()
 			if target != null:
 				fire_timer = 0.28
-				var dir := (target.global_position - global_position).normalized()
+				var tpos := SummonEntities._enemy_body_pos(target)
+				var dir := (tpos - global_position).normalized()
 				_spr.flip_h = dir.x < 0.0
 				var p := Projectile.new()
 				p.configure({
@@ -39,9 +47,9 @@ class TurretSummon extends Node2D:
 					"owner_peer_id": owner_peer_id,
 					"pos": global_position + dir * 10.0,
 					"dir": dir,
-					"speed": 400.0,
+					"speed": 410.0,
 					"damage": damage,
-					"range": 220.0,
+					"range": 230.0,
 					"sprite": "res://assets/projectiles/bullet_gold.png",
 					"color": Color("#F59E0B"),
 				})
@@ -55,9 +63,10 @@ class TurretSummon extends Node2D:
 		AudioManager.play_sfx("explosion", 0.08, -3.0)
 		if NetworkManager.is_host():
 			for e in get_tree().get_nodes_in_group("enemies"):
-				if is_instance_valid(e) and e is Node2D and (e as Node2D).global_position.distance_to(global_position) <= 64.0:
-					if e.has_method("apply_hit"):
-						e.call("apply_hit", {"damage": 24, "is_crit": false, "knockback": ((e as Node2D).global_position - global_position).normalized() * 140.0, "attacker_peer_id": owner_peer_id})
+				if is_instance_valid(e) and e is Node2D:
+					var hit_ok := bool(e.call("intersects_circle", global_position, 64.0)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= 64.0)
+					if hit_ok and e.has_method("apply_hit"):
+						e.call("apply_hit", {"damage": 24, "is_crit": false, "knockback": (SummonEntities._enemy_body_pos(e as Node2D) - global_position).normalized() * 140.0, "attacker_peer_id": owner_peer_id})
 
 	func _find_enemy() -> Node2D:
 		var best: Node2D = null
@@ -65,7 +74,7 @@ class TurretSummon extends Node2D:
 		for e in get_tree().get_nodes_in_group("enemies"):
 			if not is_instance_valid(e) or not (e is Node2D) or e.get("is_intangible") == true:
 				continue
-			var d := (e as Node2D).global_position.distance_to(global_position)
+			var d := SummonEntities._enemy_body_pos(e as Node2D).distance_to(global_position)
 			if d < bd:
 				bd = d
 				best = e as Node2D
@@ -106,7 +115,7 @@ class DroneSummon extends Node2D:
 			var target := _find_enemy()
 			if target != null:
 				fire_timer = 0.55
-				var dir := (target.global_position - global_position).normalized()
+				var dir := (SummonEntities._enemy_body_pos(target) - global_position).normalized()
 				var p := Projectile.new()
 				p.configure({
 					"player_owned": true,
@@ -115,7 +124,7 @@ class DroneSummon extends Node2D:
 					"dir": dir,
 					"speed": 420.0,
 					"damage": damage,
-					"range": 200.0,
+					"range": 210.0,
 					"element": WeaponData.ElementType.LIGHTNING,
 					"element_chance": 0.35,
 					"sprite": "res://assets/projectiles/lightning_bolt.png",
@@ -140,11 +149,72 @@ class DroneSummon extends Node2D:
 
 	func _find_enemy() -> Node2D:
 		var best: Node2D = null
-		var bd := 175.0
+		var bd := 180.0
 		for e in get_tree().get_nodes_in_group("enemies"):
 			if not is_instance_valid(e) or not (e is Node2D) or e.get("is_intangible") == true:
 				continue
-			var d := (e as Node2D).global_position.distance_to(global_position)
+			var d := SummonEntities._enemy_body_pos(e as Node2D).distance_to(global_position)
+			if d < bd:
+				bd = d
+				best = e as Node2D
+		return best
+
+
+class SpectralSkullSummon extends Node2D:
+	## Allied Shadow Skull conjured by Necromancer Tome: seeks enemies, bites with Shadow Curse, up to N active!
+	var owner_peer_id: int = 1
+	var lifetime: float = 9.0
+	var damage: int = 9
+	var _atk_cd: float = 0.0
+	var _t: float = 0.0
+	var _spr: AnimatedSprite2D
+
+	func _ready() -> void:
+		add_to_group("player_summons")
+		add_to_group("skull_summons")
+		z_index = 43
+		_spr = AnimatedSprite2D.new()
+		_spr.sprite_frames = SpriteFramesBuilder.build_single_anim("res://assets/projectiles/skull_wisp.png", "loop", 16, 16, 10.0, true)
+		add_child(_spr)
+		_spr.play(&"loop")
+
+	func _physics_process(delta: float) -> void:
+		lifetime -= delta
+		_t += delta * 5.0
+		_atk_cd = maxf(0.0, _atk_cd - delta)
+		if lifetime <= 0.0:
+			if get_parent() != null:
+				VfxSpawner.spawn_anim(get_parent(), "magic_cast", global_position, 0.0, Color("#C084FC"), 0.65)
+			queue_free()
+			return
+		var target := _find_enemy()
+		if target != null:
+			var dest := SummonEntities._enemy_body_pos(target)
+			var dir := (dest - global_position).normalized()
+			global_position += (dir * 145.0 + Vector2(-dir.y, dir.x) * sin(_t) * 28.0) * delta
+			_spr.flip_h = dir.x < 0.0
+			if NetworkManager.is_host() and _atk_cd <= 0.0 and global_position.distance_to(dest) <= 18.0:
+				_atk_cd = 0.65
+				if target.has_method("apply_hit"):
+					target.call("apply_hit", {
+						"damage": damage,
+						"is_crit": false,
+						"knockback": dir * 40.0,
+						"element": WeaponData.ElementType.SHADOW,
+						"applies_mark": true,
+						"attacker_peer_id": owner_peer_id,
+					})
+				VfxSpawner.spawn_anim(get_parent(), "magic_cast", dest, 0.0, Color("#A855F7"), 0.55)
+		else:
+			global_position += Vector2(cos(_t * 0.7), sin(_t * 0.7)) * 32.0 * delta
+
+	func _find_enemy() -> Node2D:
+		var best: Node2D = null
+		var bd := 240.0
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if not is_instance_valid(e) or not (e is Node2D) or e.get("is_intangible") == true:
+				continue
+			var d := SummonEntities._enemy_body_pos(e as Node2D).distance_to(global_position)
 			if d < bd:
 				bd = d
 				best = e as Node2D
@@ -152,7 +222,6 @@ class DroneSummon extends Node2D:
 
 
 class SanctuaryDome extends Node2D:
-	## Protective co-op dome following Sera: destroys enemy bullets and boosts ally armor regen!
 	var follow_target: Node2D = null
 	var radius: float = 72.0
 	var lifetime: float = 5.0
@@ -179,13 +248,11 @@ class SanctuaryDome extends Node2D:
 		global_position = follow_target.global_position
 		if not NetworkManager.is_host():
 			return
-		# Destroy incoming enemy bullets
 		for p in get_tree().get_nodes_in_group("enemy_projectiles"):
 			if is_instance_valid(p) and p is Node2D:
 				if (p as Node2D).global_position.distance_to(global_position) <= radius:
 					VfxSpawner.spawn_anim(get_parent(), "smoke", (p as Node2D).global_position, 0.0, Color("#60A5FA"), 0.45)
 					p.queue_free()
-		# Boost armor regen for all allies inside dome
 		for pl in get_tree().get_nodes_in_group("players"):
 			if is_instance_valid(pl) and pl is Node2D:
 				var hc: HealthComponent = pl.get("health")
@@ -194,7 +261,6 @@ class SanctuaryDome extends Node2D:
 
 
 class VitalSanctuaryZone extends Node2D:
-	## Cooperative healing & energy restoration sanctuary zone.
 	var radius: float = 84.0
 	var lifetime: float = 4.0
 	var _tick_t: float = 0.0
@@ -234,10 +300,11 @@ class VitalSanctuaryZone extends Node2D:
 
 
 class FirePoolHazard extends Node2D:
-	var radius: float = 24.0
+	var radius: float = 26.0
 	var lifetime: float = 2.6
 	var damage: int = 3
 	var owner_peer_id: int = 1
+	var is_enemy_hazard: bool = false
 	var _tick: float = 0.0
 	var _spr: AnimatedSprite2D
 
@@ -259,14 +326,194 @@ class FirePoolHazard extends Node2D:
 		_tick += delta
 		if _tick >= 0.45:
 			_tick = 0.0
+			if is_enemy_hazard:
+				for pl in get_tree().get_nodes_in_group("players"):
+					if is_instance_valid(pl) and pl is Node2D and (pl as Node2D).global_position.distance_to(global_position) <= radius:
+						if pl.has_method("apply_enemy_damage"):
+							pl.call("apply_enemy_damage", damage, true, true)
+			else:
+				for e in get_tree().get_nodes_in_group("enemies"):
+					if is_instance_valid(e) and e is Node2D:
+						var hit_ok := bool(e.call("intersects_circle", global_position, radius)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= radius)
+						if hit_ok and e.has_method("apply_hit"):
+							e.call("apply_hit", {"damage": damage, "is_crit": false, "knockback": Vector2.ZERO, "element": WeaponData.ElementType.FIRE, "attacker_peer_id": owner_peer_id})
+
+
+class PoisonPoolHazard extends Node2D:
+	## Corrosive venom / spore puddle created by Plague Shotgun or Spore Shaman enemy.
+	var radius: float = 30.0
+	var lifetime: float = 3.2
+	var damage: int = 3
+	var owner_peer_id: int = 1
+	var is_enemy_hazard: bool = false
+	var _tick: float = 0.0
+	var _t: float = 0.0
+
+	func _ready() -> void:
+		z_index = 13
+
+	func _physics_process(delta: float) -> void:
+		lifetime -= delta
+		_t += delta * 4.5
+		queue_redraw()
+		if lifetime <= 0.0:
+			queue_free()
+			return
+		if not NetworkManager.is_host():
+			return
+		_tick += delta
+		if _tick >= 0.55:
+			_tick = 0.0
+			if is_enemy_hazard:
+				for pl in get_tree().get_nodes_in_group("players"):
+					if is_instance_valid(pl) and pl is Node2D and (pl as Node2D).global_position.distance_to(global_position) <= radius:
+						if pl.has_method("apply_enemy_damage"):
+							pl.call("apply_enemy_damage", damage, true, false)
+			else:
+				for e in get_tree().get_nodes_in_group("enemies"):
+					if is_instance_valid(e) and e is Node2D:
+						var hit_ok := bool(e.call("intersects_circle", global_position, radius)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= radius)
+						if hit_ok and e.has_method("apply_hit"):
+							e.call("apply_hit", {"damage": damage, "is_crit": false, "knockback": Vector2.ZERO, "element": WeaponData.ElementType.POISON, "attacker_peer_id": owner_peer_id})
+
+	func _draw() -> void:
+		var a := clampf(lifetime / 1.0, 0.0, 1.0)
+		var col := Color(0.72, 0.18, 0.88, 0.28 * a) if is_enemy_hazard else Color(0.22, 0.88, 0.38, 0.26 * a)
+		var rim := Color(0.88, 0.35, 0.98, 0.78 * a) if is_enemy_hazard else Color(0.35, 0.96, 0.48, 0.78 * a)
+		draw_circle(Vector2.ZERO, radius, col)
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 24, rim, 1.5)
+		for i in 3:
+			var ang := _t + float(i) * (TAU / 3.0)
+			draw_circle(Vector2(cos(ang), sin(ang)) * (radius * 0.45), 2.5, rim)
+
+
+class ArcaneFieldZone extends Node2D:
+	## Stationary pulsing energy field & optional Gravitational Singularity Vortex (pulls enemies inward!).
+	var radius: float = 46.0
+	var lifetime: float = 3.0
+	var damage: int = 5
+	var pull_force: float = 0.0
+	var element: WeaponData.ElementType = WeaponData.ElementType.ARCANE
+	var color: Color = Color("#2DD4BF")
+	var owner_peer_id: int = 1
+	var detonate_on_end: bool = false
+	var _tick: float = 0.0
+	var _rot: float = 0.0
+
+	func _ready() -> void:
+		z_index = 16
+
+	func _physics_process(delta: float) -> void:
+		lifetime -= delta
+		_rot += delta * 4.0
+		queue_redraw()
+		if lifetime <= 0.0:
+			if detonate_on_end and get_parent() != null:
+				VfxSpawner.spawn_anim(get_parent(), "explosion", global_position, 0.0, color, 1.4, true)
+				AudioManager.play_sfx("explosion", 0.08, -2.0)
+				if NetworkManager.is_host():
+					for e in get_tree().get_nodes_in_group("enemies"):
+						if is_instance_valid(e) and e is Node2D:
+							var hit_ok := bool(e.call("intersects_circle", global_position, radius * 1.15)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= radius * 1.15)
+							if hit_ok and e.has_method("apply_hit"):
+								e.call("apply_hit", {"damage": damage * 3, "is_crit": true, "knockback": Vector2.ZERO, "element": element, "attacker_peer_id": owner_peer_id})
+			queue_free()
+			return
+		if not NetworkManager.is_host():
+			return
+		# Continuous gravitational suction toward center!
+		if pull_force > 0.0:
 			for e in get_tree().get_nodes_in_group("enemies"):
-				if is_instance_valid(e) and e is Node2D and (e as Node2D).global_position.distance_to(global_position) <= radius:
-					if e.has_method("apply_hit"):
-						e.call("apply_hit", {"damage": damage, "is_crit": false, "knockback": Vector2.ZERO, "element": WeaponData.ElementType.FIRE, "attacker_peer_id": owner_peer_id})
+				if is_instance_valid(e) and e is Node2D and e.get("is_intangible") != true:
+					var bpos := SummonEntities._enemy_body_pos(e as Node2D)
+					var d := bpos.distance_to(global_position)
+					if d > 6.0 and d <= radius * 1.45:
+						var pull_scale := 0.35 if (e.get("data") != null and bool(e.get("data").is_boss)) else 1.0
+						(e as Node2D).global_position += (global_position - bpos).normalized() * pull_force * pull_scale * delta
+
+		_tick += delta
+		if _tick >= 0.45:
+			_tick = 0.0
+			for e in get_tree().get_nodes_in_group("enemies"):
+				if is_instance_valid(e) and e is Node2D:
+					var hit_ok := bool(e.call("intersects_circle", global_position, radius)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= radius)
+					if hit_ok and e.has_method("apply_hit"):
+						e.call("apply_hit", {"damage": damage, "is_crit": false, "knockback": Vector2.ZERO, "element": element, "attacker_peer_id": owner_peer_id})
+
+	func _draw() -> void:
+		var a := clampf(lifetime / 0.6, 0.2, 1.0)
+		draw_circle(Vector2.ZERO, radius, Color(color.r, color.g, color.b, 0.18 * a))
+		draw_arc(Vector2.ZERO, radius, _rot, _rot + TAU * 0.85, 28, Color(color.r, color.g, color.b, 0.88 * a), 1.8)
+		draw_arc(Vector2.ZERO, radius * 0.55, -_rot * 1.4, -_rot * 1.4 + TAU * 0.75, 20, Color(1, 1, 1, 0.65 * a), 1.2)
+
+
+class ProximityMineEntity extends Node2D:
+	## Tactical Rune Mine planted by Arcanist Mine Layer: arms quickly and detonates on enemy proximity!
+	var owner_peer_id: int = 1
+	var damage: int = 26
+	var blast_radius: float = 58.0
+	var trigger_radius: float = 30.0
+	var element: WeaponData.ElementType = WeaponData.ElementType.ARCANE
+	var arm_timer: float = 0.30
+	var lifetime: float = 14.0
+	var _t: float = 0.0
+	var _spr: AnimatedSprite2D
+
+	func _ready() -> void:
+		add_to_group("player_mines")
+		z_index = 20
+		_spr = AnimatedSprite2D.new()
+		_spr.sprite_frames = SpriteFramesBuilder.build_single_anim("res://assets/projectiles/rune_mine.png", "loop", 16, 16, 8.0, true)
+		add_child(_spr)
+		_spr.play(&"loop")
+
+	func _physics_process(delta: float) -> void:
+		_t += delta * 7.0
+		lifetime -= delta
+		queue_redraw()
+		if arm_timer > 0.0:
+			arm_timer -= delta
+			return
+		if lifetime <= 0.0:
+			_detonate()
+			return
+		if not NetworkManager.is_host():
+			return
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if is_instance_valid(e) and e is Node2D and e.get("is_intangible") != true:
+				var hit_ok := bool(e.call("intersects_circle", global_position, trigger_radius)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= trigger_radius)
+				if hit_ok:
+					_detonate()
+					return
+
+	func _detonate() -> void:
+		if is_queued_for_deletion():
+			return
+		if get_parent() != null:
+			VfxSpawner.spawn_anim(get_parent(), "explosion", global_position, 0.0, Color("#2DD4BF"), 1.35, true)
+		AudioManager.play_sfx("explosion", 0.08, -2.0)
+		EventBus.camera_shake_requested.emit(3.5, 0.16)
+		if NetworkManager.is_host():
+			CombatDebugOverlay.record_aoe(global_position, blast_radius, "Mine")
+			for e in get_tree().get_nodes_in_group("enemies"):
+				if is_instance_valid(e) and e is Node2D:
+					var hit_ok := bool(e.call("intersects_circle", global_position, blast_radius)) if e.has_method("intersects_circle") else ((e as Node2D).global_position.distance_to(global_position) <= blast_radius)
+					if hit_ok and e.has_method("apply_hit"):
+						e.call("apply_hit", {
+							"damage": damage,
+							"is_crit": false,
+							"knockback": (SummonEntities._enemy_body_pos(e as Node2D) - global_position).normalized() * 155.0,
+							"element": element,
+							"attacker_peer_id": owner_peer_id,
+						})
+		queue_free()
+
+	func _draw() -> void:
+		var pulse := 0.25 + 0.25 * absf(sin(_t))
+		draw_arc(Vector2.ZERO, trigger_radius, 0.0, TAU, 20, Color(0.18, 0.90, 0.78, pulse), 1.0)
 
 
 class StellarOrbController extends Node2D:
-	## 3 Orbiting Stars (direct homage to Astromancer's Stellar Streak observed in video 00:00-00:54!)
 	var follow_player: Node2D = null
 	var owner_peer_id: int = 1
 	var lifetime: float = 7.0
@@ -308,8 +555,8 @@ class StellarOrbController extends Node2D:
 				VfxSpawner.spawn_laser_beam(get_parent(), PackedVector2Array([origin, end_pt]), Color("#2DD4BF"), 2.4, 0.12)
 				for e in get_tree().get_nodes_in_group("enemies"):
 					if is_instance_valid(e) and e is Node2D:
-						var closest := Geometry2D.get_closest_point_to_segment((e as Node2D).global_position, origin, end_pt)
-						if closest.distance_to((e as Node2D).global_position) <= 16.0 and e.has_method("apply_hit"):
+						var hit_res: Dictionary = e.call("intersects_segment", origin, end_pt, 5.0) if e.has_method("intersects_segment") else {"hit": false}
+						if bool(hit_res.get("hit", false)) and e.has_method("apply_hit"):
 							e.call("apply_hit", {"damage": int(round(9.0 * dmg_mult)), "is_crit": false, "knockback": aim_dir * 45.0, "attacker_peer_id": owner_peer_id})
 			else:
 				var p := Projectile.new()
@@ -329,7 +576,6 @@ class StellarOrbController extends Node2D:
 
 
 class AetherPupPet extends Node2D:
-	## Loyal allied pet companion following the hero and nibbling nearby enemies (observed in reference video!).
 	var follow_player: Node2D = null
 	var owner_peer_id: int = 1
 	var _spr: AnimatedSprite2D
@@ -374,7 +620,7 @@ class AetherPupPet extends Node2D:
 				_spr.play(&"idle")
 
 		if NetworkManager.is_host() and target_enemy != null and _atk_cd <= 0.0:
-			if target_enemy.global_position.distance_to(global_position) <= 18.0:
+			if target_enemy.global_position.distance_to(global_position) <= 20.0:
 				_atk_cd = 1.15
 				_spr.play(&"attack")
 				var pet_lvl := int(SaveManager.profile["lobby_upgrades"].get("pet_training", 0))

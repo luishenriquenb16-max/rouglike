@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_52cmp"]
+
+[resource]
+script = ExtResource("1_52cmp")
+id = "sticky_cluster_launcher"
+display_name = "Lança-Bombas Adesivas"
+category = 7
+subfamily = "Explosão Retardada"
+rarity = 2
+description = "Gruda no inimigo/chão, apita por 0.75s e explode lançando 6 fragmentos!"
+damage = 20
+fire_rate = 1.15
+magazine_size = 5
+energy_cost = 4
+reload_time = 1.6
+projectile_speed = 340.0
+spread_degrees = 3.0
+crit_chance = 0.12
+charge_time = 0.65
+explosion_radius = 58.0
+split_count = 6
+sticky_fuse_time = 0.75
+multi_elements = PackedInt32Array()
+element = 1
+element_chance = 0.45
+sprite_path = "res://assets/weapons/explosives/sticky_cluster_launcher.png"
+projectile_sprite_path = "res://assets/projectiles/grenade.png"
+projectile_color = Color(0.9843137, 0.57254905, 0.23529412, 1)
+sfx_fire = "explosive_launch"
+shop_price = 82

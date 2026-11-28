@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_tmsj3"]
+
+[resource]
+script = ExtResource("1_tmsj3")
+id = "magma_slug_shotgun"
+display_name = "Escopeta Fornalha"
+category = 3
+subfamily = "Espingarda Carregada"
+fire_mode = 3
+rarity = 3
+description = "Toque dispara leque ardente; carregar condensa tudo num super-balote explosivo!"
+damage = 7
+fire_rate = 1.45
+magazine_size = 6
+energy_cost = 3
+reload_time = 1.5
+projectile_speed = 430.0
+attack_range = 250.0
+spread_degrees = 24.0
+crit_chance = 0.18
+pellets = 5
+charge_time = 0.55
+charge_slug_mode = true
+multi_elements = PackedInt32Array()
+element = 1
+element_chance = 0.5
+sprite_path = "res://assets/weapons/shotguns/magma_slug_shotgun.png"
+projectile_sprite_path = "res://assets/projectiles/fireball.png"
+projectile_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+sfx_fire = "shotgun"
+shop_price = 106

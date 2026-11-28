@@ -3,6 +3,7 @@ extends Resource
 
 @export var id: String = ""
 @export var display_name: String = ""
+@export var subtitle: String = ""
 @export var world_index: int = 1
 @export var music_track: String = "crypt"
 @export var tileset_dir: String = ""

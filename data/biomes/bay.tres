@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_lrqs3")
 id = "bay"
-display_name = "Baía dos Autômatos"
-world_index = 2
+display_name = "Fortaleza Mecânica"
+world_index = 3
 music_track = "bay"
 tileset_dir = "res://assets/tilesets/bay"
 ambient_color = Color(0.82, 0.9, 0.98, 1)

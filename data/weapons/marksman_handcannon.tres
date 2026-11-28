@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_ffpxc"]
+
+[resource]
+script = ExtResource("1_ffpxc")
+id = "marksman_handcannon"
+display_name = "Canhão de Mão Falcão"
+subfamily = "Pistola de Precisão"
+rarity = 2
+description = "Precisão cirúrgica e crítico elevado; aplica Marca do Caçador (+25% dano)."
+damage = 16
+fire_rate = 1.6
+magazine_size = 7
+energy_cost = 2
+reload_time = 1.3
+projectile_speed = 590.0
+attack_range = 480.0
+spread_degrees = 0.4
+crit_chance = 0.38
+charge_time = 0.65
+applies_mark = true
+multi_elements = PackedInt32Array()
+sprite_path = "res://assets/weapons/pistols/marksman_handcannon.png"
+projectile_sprite_path = "res://assets/projectiles/sniper_beam.png"
+projectile_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+sfx_fire = "revolver"
+shop_price = 76

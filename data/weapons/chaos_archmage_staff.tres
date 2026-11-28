@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_v7rhp"]
+
+[resource]
+script = ExtResource("1_v7rhp")
+id = "chaos_archmage_staff"
+display_name = "Cajado Tríade Primordial"
+category = 6
+subfamily = "Cajado Mítico Tri-Elemental"
+fire_mode = 1
+rarity = 5
+description = "Dispara Fogo, Gelo e Raio juntos, detonando Estilhaçar e Sobrecarga continuamente!"
+damage = 11
+fire_rate = 2.3
+energy_cost = 5
+reload_time = 0.0
+projectile_speed = 390.0
+attack_range = 410.0
+spread_degrees = 16.0
+crit_chance = 0.22
+pellets = 3
+charge_time = 0.65
+homing_strength = 3.4
+multi_elements = PackedInt32Array(1, 2, 3)
+element_chance = 0.75
+sprite_path = "res://assets/weapons/magic/chaos_archmage_staff.png"
+projectile_sprite_path = "res://assets/projectiles/star_orb.png"
+projectile_color = Color(1, 0.23137255, 0.41960785, 1)
+sfx_fire = "magic"
+shop_price = 210

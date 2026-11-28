@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_ocjia"]
+
+[resource]
+script = ExtResource("1_ocjia")
+id = "thunder_blunderbuss"
+display_name = "Bacamarte Trovão"
+category = 3
+subfamily = "Curto Alcance · Empurrão"
+rarity = 1
+description = "Onda brutal de 8 fagulhas a curta distância que arremessa inimigos longe."
+damage = 5
+fire_rate = 1.2
+magazine_size = 5
+energy_cost = 3
+reload_time = 1.5
+projectile_speed = 380.0
+attack_range = 175.0
+spread_degrees = 34.0
+crit_chance = 0.12
+knockback = 195.0
+pellets = 8
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+element = 3
+element_chance = 0.35
+sprite_path = "res://assets/weapons/shotguns/thunder_blunderbuss.png"
+projectile_sprite_path = "res://assets/projectiles/lightning_bolt.png"
+projectile_color = Color(0.99215686, 0.8784314, 0.2784314, 1)
+sfx_fire = "shotgun"
+shop_price = 54

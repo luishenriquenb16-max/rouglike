@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_kw58k"]
+
+[resource]
+script = ExtResource("1_kw58k")
+id = "gravity_mortar"
+display_name = "Canhão de Singularidade"
+category = 7
+subfamily = "Vórtice Gravitacional"
+rarity = 4
+description = "Cria buraco negro que suga inimigos próximos para o centro antes de implodir!"
+damage = 26
+fire_rate = 0.8
+magazine_size = 3
+energy_cost = 6
+reload_time = 1.9
+projectile_speed = 260.0
+attack_range = 350.0
+spread_degrees = 0.0
+crit_chance = 0.18
+charge_time = 0.65
+explosion_radius = 72.0
+vortex_pull_force = 105.0
+field_duration = 1.6
+multi_elements = PackedInt32Array()
+element = 6
+element_chance = 0.75
+sprite_path = "res://assets/weapons/explosives/gravity_mortar.png"
+projectile_sprite_path = "res://assets/projectiles/shadow_bolt.png"
+projectile_color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+sfx_fire = "explosive_launch"
+shop_price = 155

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_jjixe"]
+
+[resource]
+script = ExtResource("1_jjixe")
+id = "arcanist_mine_layer"
+display_name = "Lançador de Armadilhas"
+category = 9
+subfamily = "Minas de Proximidade"
+rarity = 3
+description = "Planta até 5 minas rúnicas no solo que detonam quando inimigos se aproximam!"
+damage = 28
+fire_rate = 1.8
+energy_cost = 3
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 180.0
+spread_degrees = 0.0
+crit_chance = 0.15
+charge_time = 0.65
+explosion_radius = 60.0
+max_summons = 5
+is_mine = true
+multi_elements = PackedInt32Array()
+element = 5
+sprite_path = "res://assets/weapons/special/arcanist_mine_layer.png"
+projectile_sprite_path = "res://assets/projectiles/rune_mine.png"
+projectile_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+sfx_fire = "reload"
+shop_price = 98

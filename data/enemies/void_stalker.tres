@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_ryetg"]
+
+[resource]
+script = ExtResource("1_ryetg")
+id = "void_stalker"
+display_name = "Espreitador do Abismo"
+biome_id = "abyss"
+ai_type = 15
+max_hp = 56
+damage = 4
+move_speed = 84.0
+attack_range = 210.0
+preferred_distance = 80.0
+attack_cooldown = 1.65
+telegraph_time = 0.42
+projectile_speed = 210.0
+hurtbox_offset = Vector2(0, -11)
+coin_min = 3
+coin_max = 5
+coin_drop_chance = 0.88
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/abyss/void_stalker"
+threat_weight = 3

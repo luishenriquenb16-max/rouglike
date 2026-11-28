@@ -12,6 +12,8 @@ const DEFAULT_ACTIONS := {
 	"swap_weapon": {"key": KEY_Q, "joy_btn": JOY_BUTTON_Y},
 	"reload": {"key": KEY_R, "joy_btn": JOY_BUTTON_X},
 	"interact": {"key": KEY_E, "joy_btn": JOY_BUTTON_B},
+	"drop_weapon": {"key": KEY_G},
+	"toggle_hitbox_debug": {"key": KEY_F3},
 	"minimap": {"key": KEY_TAB, "joy_btn": JOY_BUTTON_BACK},
 	"pause": {"key": KEY_ESCAPE, "joy_btn": JOY_BUTTON_START},
 }
@@ -27,6 +29,8 @@ const ACTION_LABELS := {
 	"swap_weapon": "Alternar Arma",
 	"reload": "Recarregar",
 	"interact": "Interagir / Reviver",
+	"drop_weapon": "Descartar Arma",
+	"toggle_hitbox_debug": "Debug Hitboxes [F3]",
 	"minimap": "Expandir Minimapa",
 	"pause": "Pausa",
 }

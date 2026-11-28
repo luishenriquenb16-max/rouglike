@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_ns647"]
+
+[resource]
+script = ExtResource("1_ns647")
+id = "ancient_treant"
+display_name = "Colosso Silvestre"
+biome_id = "forest"
+ai_type = 18
+is_boss = true
+sprite_cell_size = 64
+max_hp = 340
+max_armor = 20
+damage = 3
+move_speed = 50.0
+attack_range = 270.0
+preferred_distance = 115.0
+attack_cooldown = 1.85
+telegraph_time = 0.55
+projectile_speed = 150.0
+collision_radius = 13.0
+hurtbox_offset = Vector2(0, -7)
+hurtbox_size = Vector2(36, 44)
+coin_min = 22
+coin_max = 28
+coin_drop_chance = 1.0
+energy_orbs = 10
+crystal_reward = 25
+sprite_dir = "res://assets/bosses/ancient_treant"
+threat_weight = 10

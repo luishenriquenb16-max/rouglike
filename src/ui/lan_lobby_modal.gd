@@ -1,7 +1,7 @@
 class_name LanLobbyModal
 extends Control
-## Full LAN Multiplayer Room Creator, Auto-Discovery Browser (UDP Broadcast), Manual IP Connect,
-## and Waiting Room Roster (2-4 players) for PC LAN play without internet.
+## Pixel-Art Videogame LAN Multiplayer Room Creator, Auto-Discovery Browser (UDP Broadcast),
+## Manual IP Connect, and Party Waiting Room with Hero Portraits & Host/Ready Badges (2-4 players).
 
 signal closed()
 
@@ -25,6 +25,7 @@ var _local_ready: bool = false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	theme = PixelTheme.get_theme()
 	_build_ui()
 	EventBus.lan_rooms_updated.connect(_refresh_discovered_rooms)
 	EventBus.lobby_roster_updated.connect(_refresh_roster)
@@ -44,16 +45,7 @@ func _build_ui() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var panel := PanelContainer.new()
-	panel.position = Vector2(20, 12)
-	panel.size = Vector2(440, 246)
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#151226")
-	st.border_color = Color("#38BDF8")
-	st.set_border_width_all(2)
-	st.set_corner_radius_all(4)
-	st.set_content_margin_all(6)
-	panel.add_theme_stylebox_override("panel", st)
+	var panel := PixelTheme.make_window_plaque(Vector2(14, 10), Vector2(452, 250), 7)
 	add_child(panel)
 
 	var root := VBoxContainer.new()
@@ -63,22 +55,23 @@ func _build_ui() -> void:
 	# Header
 	var hdr := HBoxContainer.new()
 	var title := Label.new()
-	title.text = "MULTIPLAYER COOPERATIVO LAN (2–4 JOGADORES)"
+	title.text = "★ SALÃO MULTIPLAYER COOPERATIVO LAN (2–4 JOGADORES)"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_font_size_override("font_size", 10)
-	title.add_theme_color_override("font_color", Color("#38BDF8"))
+	title.add_theme_font_size_override("font_size", 9)
+	title.add_theme_color_override("font_color", PixelTheme.COL_CYAN)
 	hdr.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "Voltar"
+	close_btn.custom_minimum_size = Vector2(56, 18)
 	close_btn.add_theme_font_size_override("font_size", 7)
 	close_btn.pressed.connect(_close)
 	hdr.add_child(close_btn)
 	root.add_child(hdr)
 
 	_status_lbl = Label.new()
-	_status_lbl.text = "Procurando salas na rede local (UDP 47777)..."
+	_status_lbl.text = "Buscando salas ativas na rede local (UDP 47777)..."
 	_status_lbl.add_theme_font_size_override("font_size", 7)
-	_status_lbl.add_theme_color_override("font_color", Color("#94A3B8"))
+	_status_lbl.add_theme_color_override("font_color", PixelTheme.COL_MUTED)
 	root.add_child(_status_lbl)
 
 	# --- VIEW 1: Create / Discover / Join ---
@@ -87,20 +80,23 @@ func _build_ui() -> void:
 	(_connect_view as HBoxContainer).add_theme_constant_override("separation", 8)
 	root.add_child(_connect_view)
 
-	# Left: Host Room
+	# Left Plaque: Host Room
+	var host_card := PixelTheme.make_hud_plaque(Vector2.ZERO, Vector2.ZERO, 5)
+	host_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_connect_view.add_child(host_card)
+
 	var host_box := VBoxContainer.new()
-	host_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	host_box.add_theme_constant_override("separation", 4)
-	_connect_view.add_child(host_box)
+	host_card.add_child(host_box)
 
 	var h_lbl := Label.new()
-	h_lbl.text = "CRIAR SALA (HOST)"
+	h_lbl.text = "CRIAR SALA (ANFITRIÃO)"
 	h_lbl.add_theme_font_size_override("font_size", 8)
-	h_lbl.add_theme_color_override("font_color", Color("#FBBF24"))
+	h_lbl.add_theme_color_override("font_color", PixelTheme.COL_GOLD)
 	host_box.add_child(h_lbl)
 
 	_room_name_edit = LineEdit.new()
-	_room_name_edit.text = "Cripta de %s" % String(SaveManager.profile.get("player_name", "Host"))
+	_room_name_edit.text = "Expedição de %s" % String(SaveManager.profile.get("player_name", "Host"))
 	_room_name_edit.placeholder_text = "Nome da sala"
 	_room_name_edit.add_theme_font_size_override("font_size", 7)
 	host_box.add_child(_room_name_edit)
@@ -127,6 +123,7 @@ func _build_ui() -> void:
 	_diff_opt.add_item("Normal", 0)
 	_diff_opt.add_item("Veterano", 1)
 	_diff_opt.add_item("Caos", 2)
+	_diff_opt.add_item("Extremo", 3)
 	d_row.add_child(_diff_opt)
 	host_box.add_child(d_row)
 
@@ -139,30 +136,33 @@ func _build_ui() -> void:
 	var ip_info := Label.new()
 	ip_info.text = "Seu IP LAN: %s" % NetworkManager.get_local_lan_ips()[0]
 	ip_info.add_theme_font_size_override("font_size", 7)
-	ip_info.add_theme_color_override("font_color", Color("#4ADE80"))
+	ip_info.add_theme_color_override("font_color", PixelTheme.COL_GREEN)
 	host_box.add_child(ip_info)
 
 	var create_btn := Button.new()
-	create_btn.text = "Criar Sala LAN"
-	create_btn.add_theme_font_size_override("font_size", 8)
+	create_btn.text = "▶ Criar Sala LAN"
+	create_btn.custom_minimum_size = Vector2(0, 22)
 	create_btn.pressed.connect(_on_host_pressed)
 	host_box.add_child(create_btn)
 
-	# Right: Discover & Manual Join
+	# Right Plaque: Discover & Manual Join
+	var join_card := PixelTheme.make_hud_plaque(Vector2.ZERO, Vector2.ZERO, 5)
+	join_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_connect_view.add_child(join_card)
+
 	var join_box := VBoxContainer.new()
-	join_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	join_box.add_theme_constant_override("separation", 4)
-	_connect_view.add_child(join_box)
+	join_card.add_child(join_box)
 
 	var j_lbl := Label.new()
-	j_lbl.text = "SALAS ENCONTRADAS NA REDE LOCAL"
+	j_lbl.text = "SALAS ENCONTRADAS NA REDE"
 	j_lbl.add_theme_font_size_override("font_size", 8)
-	j_lbl.add_theme_color_override("font_color", Color("#FBBF24"))
+	j_lbl.add_theme_color_override("font_color", PixelTheme.COL_GOLD)
 	join_box.add_child(j_lbl)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 86)
+	scroll.custom_minimum_size = Vector2(0, 82)
 	join_box.add_child(scroll)
 
 	_rooms_list = VBoxContainer.new()
@@ -171,12 +171,13 @@ func _build_ui() -> void:
 	scroll.add_child(_rooms_list)
 
 	var m_lbl := Label.new()
-	m_lbl.text = "CONEXÃO MANUAL POR IP"
+	m_lbl.text = "CONEXÃO DIRETA POR IP:"
 	m_lbl.add_theme_font_size_override("font_size", 7)
-	m_lbl.add_theme_color_override("font_color", Color("#CBD5E1"))
+	m_lbl.add_theme_color_override("font_color", PixelTheme.COL_CYAN)
 	join_box.add_child(m_lbl)
 
 	var m_row := HBoxContainer.new()
+	m_row.add_theme_constant_override("separation", 3)
 	_ip_edit = LineEdit.new()
 	_ip_edit.text = "127.0.0.1"
 	_ip_edit.placeholder_text = "192.168.1.X"
@@ -190,7 +191,7 @@ func _build_ui() -> void:
 	m_row.add_child(_join_port_edit)
 	var join_btn := Button.new()
 	join_btn.text = "Entrar"
-	join_btn.add_theme_font_size_override("font_size", 7)
+	join_btn.custom_minimum_size = Vector2(52, 20)
 	join_btn.pressed.connect(func() -> void:
 		AudioManager.play_ui()
 		NetworkManager.join_lan_room(_ip_edit.text, int(_join_port_edit.text))
@@ -199,16 +200,16 @@ func _build_ui() -> void:
 	m_row.add_child(join_btn)
 	join_box.add_child(m_row)
 
-	# --- VIEW 2: Connected Waiting Room ---
+	# --- VIEW 2: Connected Party Waiting Room ---
 	_waiting_view = VBoxContainer.new()
 	_waiting_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	(_waiting_view as VBoxContainer).add_theme_constant_override("separation", 5)
+	(_waiting_view as VBoxContainer).add_theme_constant_override("separation", 4)
 	_waiting_view.visible = false
 	root.add_child(_waiting_view)
 
 	_host_ip_lbl = Label.new()
 	_host_ip_lbl.add_theme_font_size_override("font_size", 8)
-	_host_ip_lbl.add_theme_color_override("font_color", Color("#4ADE80"))
+	_host_ip_lbl.add_theme_color_override("font_color", PixelTheme.COL_GREEN)
 	_waiting_view.add_child(_host_ip_lbl)
 
 	var r_scroll := ScrollContainer.new()
@@ -225,7 +226,7 @@ func _build_ui() -> void:
 	_waiting_view.add_child(load_row)
 
 	var cl := Label.new()
-	cl.text = "Herói:"
+	cl.text = "Seu Herói:"
 	cl.add_theme_font_size_override("font_size", 7)
 	load_row.add_child(cl)
 	_char_opt = OptionButton.new()
@@ -242,7 +243,7 @@ func _build_ui() -> void:
 	load_row.add_child(_char_opt)
 
 	var sl := Label.new()
-	sl.text = "Skill:"
+	sl.text = "Habilidade:"
 	sl.add_theme_font_size_override("font_size", 7)
 	load_row.add_child(sl)
 	_skill_opt = OptionButton.new()
@@ -258,7 +259,7 @@ func _build_ui() -> void:
 
 	var leave_btn := Button.new()
 	leave_btn.text = "Sair da Sala"
-	leave_btn.add_theme_font_size_override("font_size", 8)
+	leave_btn.custom_minimum_size = Vector2(90, 22)
 	leave_btn.pressed.connect(func() -> void:
 		AudioManager.play_ui()
 		NetworkManager.leave_session()
@@ -269,18 +270,18 @@ func _build_ui() -> void:
 
 	_ready_btn = Button.new()
 	_ready_btn.text = "Marcar Pronto"
-	_ready_btn.add_theme_font_size_override("font_size", 8)
+	_ready_btn.custom_minimum_size = Vector2(110, 22)
 	_ready_btn.pressed.connect(func() -> void:
 		AudioManager.play_ui()
 		_local_ready = not _local_ready
-		_ready_btn.text = "Pronto! (Desmarcar)" if _local_ready else "Marcar Pronto"
+		_ready_btn.text = "✓ Pronto!" if _local_ready else "Marcar Pronto"
 		_push_local_loadout()
 	)
 	act_row.add_child(_ready_btn)
 
 	_start_btn = Button.new()
-	_start_btn.text = "Iniciar Partida LAN"
-	_start_btn.add_theme_font_size_override("font_size", 8)
+	_start_btn.text = "▶ Iniciar Partida LAN"
+	_start_btn.custom_minimum_size = Vector2(138, 22)
 	_start_btn.pressed.connect(func() -> void:
 		AudioManager.play_sfx("portal", 0.05)
 		NetworkManager.host_start_match(int(Time.get_unix_time_from_system()) ^ randi())
@@ -309,8 +310,8 @@ func _push_local_loadout() -> void:
 
 func _on_host_pressed() -> void:
 	AudioManager.play_ui()
-	var diffs := ["normal", "veteran", "chaos"]
-	var diff: String = diffs[clampi(_diff_opt.selected, 0, 2)]
+	var diffs := ["normal", "veteran", "chaos", "nightmare"]
+	var diff: String = diffs[clampi(_diff_opt.selected, 0, diffs.size() - 1)]
 	var port := clampi(int(_port_edit.text), 1024, 65535)
 	var err := NetworkManager.host_lan_room(_room_name_edit.text, port, diff, _shared_chk.button_pressed)
 	if err == OK:
@@ -325,7 +326,7 @@ func _refresh_view_mode() -> void:
 		var is_h := NetworkManager.is_host()
 		_start_btn.visible = is_h
 		_ready_btn.visible = not is_h
-		_host_ip_lbl.text = "Sala: %s | IP do Host: %s:%d | Dificuldade: %s" % [
+		_host_ip_lbl.text = "Sala: %s  |  Endereço Host: %s:%d  |  Modo: %s" % [
 			NetworkManager.room_name,
 			NetworkManager.get_local_lan_ips()[0] if is_h else _ip_edit.text,
 			NetworkManager.active_port,
@@ -339,13 +340,15 @@ func _refresh_discovered_rooms(rooms: Array) -> void:
 		c.queue_free()
 	if rooms.is_empty():
 		var empty := Label.new()
-		empty.text = "Nenhuma sala LAN encontrada ainda..."
+		empty.text = "Nenhuma sala ativa detectada no momento..."
 		empty.add_theme_font_size_override("font_size", 7)
-		empty.add_theme_color_override("font_color", Color("#64748B"))
+		empty.add_theme_color_override("font_color", PixelTheme.COL_MUTED)
 		_rooms_list.add_child(empty)
 		return
 	for r in rooms:
+		var card := PixelTheme.make_slot_plaque(Vector2(0, 24), not bool(r["in_game"]))
 		var row := HBoxContainer.new()
+		card.add_child(row)
 		var info := Label.new()
 		info.text = "%s (%s) · %d/%d · %s" % [String(r["room_name"]), String(r["ip"]), int(r["players"]), int(r["max_players"]), String(r["difficulty"]).capitalize()]
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -354,6 +357,7 @@ func _refresh_discovered_rooms(rooms: Array) -> void:
 		var btn := Button.new()
 		btn.text = "Em Jogo" if bool(r["in_game"]) else "Entrar"
 		btn.disabled = bool(r["in_game"]) or int(r["players"]) >= int(r["max_players"])
+		btn.custom_minimum_size = Vector2(54, 18)
 		btn.add_theme_font_size_override("font_size", 7)
 		var target_ip := String(r["ip"])
 		var target_port := int(r["port"])
@@ -364,7 +368,7 @@ func _refresh_discovered_rooms(rooms: Array) -> void:
 			_refresh_view_mode()
 		)
 		row.add_child(btn)
-		_rooms_list.add_child(row)
+		_rooms_list.add_child(card)
 
 func _refresh_roster(peers: Dictionary) -> void:
 	if not is_instance_valid(_roster_list):
@@ -376,25 +380,56 @@ func _refresh_roster(peers: Dictionary) -> void:
 	ids.sort()
 	for pid in ids:
 		var p: Dictionary = peers[pid]
-		var ch := ContentDB.get_character(String(p.get("character_id", "vanguard")))
+		var cid := String(p.get("character_id", "vanguard"))
+		var ch := ContentDB.get_character(cid)
 		var sk := ContentDB.get_skill(String(p.get("skill_id", "")))
-		var row := Label.new()
-		var badge := "[HOST]" if bool(p.get("is_host", false)) else ("[PRONTO]" if bool(p.get("ready", false)) else "[AGUARDANDO]")
-		row.text = "• %s %s — %s (%s) · Ping: %dms" % [
+		var is_h := bool(p.get("is_host", false))
+		var rdy := bool(p.get("ready", false))
+
+		var card := PixelTheme.make_slot_plaque(Vector2(0, 32), is_h or rdy)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		card.add_child(row)
+
+		var av := TextureRect.new()
+		av.texture = SpriteFramesBuilder.get_frame_texture("res://assets/characters/%s/%s_idle.png" % [cid, cid], 0, 32, 32)
+		av.custom_minimum_size = Vector2(26, 26)
+		av.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(av)
+
+		var badge := "[★ HOST]" if is_h else ("[✓ PRONTO]" if rdy else "[AGUARDANDO]")
+		var lbl := Label.new()
+		lbl.text = "%s %s  —  %s (%s)  ·  Skill: %s" % [
 			String(p.get("name", "Jogador")),
 			badge,
 			ch.display_name if ch != null else "?",
-			sk.display_name if sk != null else "?",
-			int(p.get("ping_ms", 0)),
+			ch.archetype if ch != null else "?",
+			sk.display_name if sk != null else "-",
 		]
-		row.add_theme_font_size_override("font_size", 8)
-		row.add_theme_color_override("font_color", Color("#FBBF24") if bool(p.get("is_host", false)) else Color("#E2E8F0"))
-		_roster_list.add_child(row)
+		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lbl.add_theme_font_size_override("font_size", 7)
+		lbl.add_theme_color_override("font_color", PixelTheme.COL_GOLD if is_h else (PixelTheme.COL_GREEN if rdy else PixelTheme.COL_CREAM))
+		row.add_child(lbl)
+
+		if sk != null:
+			var sk_ico := TextureRect.new()
+			sk_ico.texture = SpriteFramesBuilder.load_texture(sk.icon_path)
+			sk_ico.custom_minimum_size = Vector2(20, 20)
+			sk_ico.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(sk_ico)
+
+		var ping_lbl := Label.new()
+		ping_lbl.text = "%dms" % int(p.get("ping_ms", 0))
+		ping_lbl.add_theme_font_size_override("font_size", 7)
+		ping_lbl.add_theme_color_override("font_color", PixelTheme.COL_CYAN)
+		row.add_child(ping_lbl)
+
+		_roster_list.add_child(card)
 
 func _on_status_msg(msg: String, is_err: bool) -> void:
 	if is_instance_valid(_status_lbl):
 		_status_lbl.text = msg
-		_status_lbl.add_theme_color_override("font_color", Color("#F43F5E") if is_err else Color("#4ADE80"))
+		_status_lbl.add_theme_color_override("font_color", PixelTheme.COL_RED if is_err else PixelTheme.COL_GREEN)
 
 func _close() -> void:
 	AudioManager.play_ui()

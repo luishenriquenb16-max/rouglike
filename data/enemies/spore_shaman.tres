@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_niok7"]
+
+[resource]
+script = ExtResource("1_niok7")
+id = "spore_shaman"
+display_name = "Xamã de Esporos"
+biome_id = "forest"
+ai_type = 13
+max_hp = 26
+move_speed = 48.0
+attack_range = 190.0
+preferred_distance = 125.0
+attack_cooldown = 2.0
+telegraph_time = 0.48
+projectile_speed = 155.0
+hurtbox_offset = Vector2(0, -11)
+hurtbox_size = Vector2(16, 22)
+energy_orbs = 2
+sprite_dir = "res://assets/enemies/forest/spore_shaman"
+threat_weight = 2

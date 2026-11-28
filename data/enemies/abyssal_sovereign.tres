@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_cw0tg"]
+
+[resource]
+script = ExtResource("1_cw0tg")
+id = "abyssal_sovereign"
+display_name = "Soberano do Abismo"
+biome_id = "abyss"
+ai_type = 22
+is_boss = true
+sprite_cell_size = 96
+max_hp = 1080
+max_armor = 80
+damage = 5
+move_speed = 56.0
+attack_range = 350.0
+preferred_distance = 125.0
+attack_cooldown = 1.5
+telegraph_time = 0.54
+projectile_speed = 195.0
+collision_radius = 16.0
+hurtbox_offset = Vector2(0, -7)
+hurtbox_size = Vector2(46, 52)
+coin_min = 58
+coin_max = 72
+coin_drop_chance = 1.0
+energy_orbs = 20
+crystal_reward = 110
+sprite_dir = "res://assets/bosses/abyssal_sovereign"
+threat_weight = 12

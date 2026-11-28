@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_nk66x"]
+
+[resource]
+script = ExtResource("1_nk66x")
+id = "abyssal_pyromancer"
+display_name = "Arauto Abissal"
+biome_id = "abyss"
+ai_type = 16
+max_hp = 62
+max_armor = 8
+damage = 4
+attack_range = 230.0
+preferred_distance = 130.0
+attack_cooldown = 1.55
+telegraph_time = 0.42
+projectile_speed = 195.0
+hurtbox_offset = Vector2(0, -12)
+hurtbox_size = Vector2(16, 22)
+coin_min = 3
+coin_max = 5
+coin_drop_chance = 0.9
+energy_orbs = 3
+sprite_dir = "res://assets/enemies/abyss/abyssal_pyromancer"
+threat_weight = 4

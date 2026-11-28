@@ -6,6 +6,7 @@
 script = ExtResource("1_ocu4f")
 id = "twin_sync_pistols"
 display_name = "Gêmeas Síncronas"
+subfamily = "Pistolas Duplas"
 fire_mode = 1
 rarity = 2
 description = "Dispara dois projéteis sincronizados por tiro."
@@ -20,7 +21,8 @@ spread_degrees = 7.0
 crit_chance = 0.12
 pellets = 2
 charge_time = 0.65
+multi_elements = PackedInt32Array()
 sprite_path = "res://assets/weapons/pistols/twin_sync_pistols.png"
 projectile_sprite_path = "res://assets/projectiles/bullet_gold.png"
 projectile_color = Color(0.13333334, 0.827451, 0.93333334, 1)
-shop_price = 58
+shop_price = 68

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_ni7lv"]
+
+[resource]
+script = ExtResource("1_ni7lv")
+id = "gauss_lancer"
+display_name = "Lança-Gauss Magnético"
+category = 4
+subfamily = "Rifle Perfurante"
+fire_mode = 3
+rarity = 3
+description = "Acelera projétil hipersônico que atravessa fileiras inteiras."
+damage = 32
+fire_rate = 1.0
+magazine_size = 6
+energy_cost = 4
+reload_time = 1.5
+projectile_speed = 860.0
+attack_range = 700.0
+spread_degrees = 0.0
+crit_chance = 0.34
+knockback = 165.0
+charge_time = 0.6
+pierce_count = 6
+multi_elements = PackedInt32Array()
+sprite_path = "res://assets/weapons/snipers/gauss_lancer.png"
+projectile_sprite_path = "res://assets/projectiles/crystal_bolt.png"
+projectile_color = Color(0.3764706, 0.64705884, 0.98039216, 1)
+sfx_fire = "railgun"
+shop_price = 104

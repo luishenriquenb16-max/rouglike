@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/biome_data.gd" id="1_yk566"]
+
+[resource]
+script = ExtResource("1_yk566")
+id = "abyss"
+display_name = "O Abismo"
+world_index = 5
+music_track = "abyss"
+tileset_dir = "res://assets/tilesets/abyss"
+ambient_color = Color(0.92, 0.78, 0.86, 1)
+floor_tint = Color(0.14117648, 0.07450981, 0.1254902, 1)
+wall_tint = Color(0.30980393, 0.11372549, 0.21960784, 1)
+accent_glow = Color(1, 0.23137255, 0.41960785, 1)
+enemy_ids = PackedStringArray("void_stalker", "abyssal_pyromancer", "null_eye", "dread_juggernaut")
+boss_id = "abyssal_sovereign"

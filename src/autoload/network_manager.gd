@@ -90,9 +90,11 @@ func _setup_solo_roster() -> void:
 	peers[1] = _make_local_info(1, true)
 	EventBus.lobby_roster_updated.emit(peers.duplicate(true))
 
-func host_lan_room(p_room_name: String, port: int = DEFAULT_PORT, p_difficulty: String = "normal", p_shared_coins: bool = true) -> Error:
+func host_lan_room(p_room_name: String, port: int = DEFAULT_PORT, p_difficulty: String = "normal", p_shared_coins: bool = true, bind_ip: String = "*") -> Error:
 	leave_session()
 	var enet := ENetMultiplayerPeer.new()
+	if bind_ip != "" and bind_ip != "*":
+		enet.set_bind_ip(bind_ip)
 	var err := enet.create_server(port, MAX_PLAYERS - 1)
 	if err != OK:
 		EventBus.network_status_message.emit("Não foi possível criar sala na porta %d (erro %d)." % [port, err], true)

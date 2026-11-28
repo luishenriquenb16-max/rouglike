@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BiomeData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/biome_data.gd" id="1_s8i2t"]
+
+[resource]
+script = ExtResource("1_s8i2t")
+id = "forest"
+display_name = "Floresta Antiga"
+music_track = "forest"
+tileset_dir = "res://assets/tilesets/forest"
+ambient_color = Color(0.86, 0.94, 0.88, 1)
+floor_tint = Color(0.12156863, 0.2, 0.15294118, 1)
+wall_tint = Color(0.23921569, 0.36078432, 0.2784314, 1)
+accent_glow = Color(0.2901961, 0.87058824, 0.5019608, 1)
+enemy_ids = PackedStringArray("thorn_imp", "ruin_archer", "spore_shaman", "moss_golem")
+boss_id = "ancient_treant"

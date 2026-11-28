@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_ts7md"]
+
+[resource]
+script = ExtResource("1_ts7md")
+id = "prism_shatter_shotgun"
+display_name = "Escopeta Estilhaço"
+category = 3
+subfamily = "Divisão de Projéteis"
+rarity = 2
+description = "Dispara 3 cápsulas que se partem em 9 sub-estilhaços perfurantes!"
+damage = 7
+fire_rate = 1.35
+magazine_size = 6
+energy_cost = 3
+reload_time = 1.45
+projectile_speed = 370.0
+attack_range = 195.0
+spread_degrees = 18.0
+crit_chance = 0.14
+pellets = 3
+charge_time = 0.65
+split_count = 3
+multi_elements = PackedInt32Array()
+element = 5
+element_chance = 0.3
+sprite_path = "res://assets/weapons/shotguns/prism_shatter_shotgun.png"
+projectile_sprite_path = "res://assets/projectiles/crystal_bolt.png"
+projectile_color = Color(0.1764706, 0.83137256, 0.7490196, 1)
+sfx_fire = "shotgun"
+shop_price = 78

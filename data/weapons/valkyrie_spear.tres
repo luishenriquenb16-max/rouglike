@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_mrptu"]
+
+[resource]
+script = ExtResource("1_mrptu")
+id = "valkyrie_spear"
+display_name = "Lança da Valquíria"
+category = 8
+subfamily = "Lança Perfurante"
+fire_mode = 4
+rarity = 2
+description = "Estocada longa que atinge inimigos distantes; 3º golpe dispara lança elétrica!"
+damage = 15
+fire_rate = 2.5
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 76.0
+spread_degrees = 0.0
+crit_chance = 0.2
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+melee_arc_degrees = 44.0
+melee_style = "spear_thrust"
+combo_finisher = "thunder_lance"
+element = 3
+element_chance = 0.45
+sprite_path = "res://assets/weapons/melee/valkyrie_spear.png"
+projectile_sprite_path = "res://assets/projectiles/lightning_bolt.png"
+projectile_color = Color(0.99215686, 0.8784314, 0.2784314, 1)
+sfx_fire = "melee"
+shop_price = 76

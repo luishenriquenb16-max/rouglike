@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_c6pgx"]
+
+[resource]
+script = ExtResource("1_c6pgx")
+id = "chain_flame_whip"
+display_name = "Chicote Ígneo"
+category = 8
+subfamily = "Chicote Flamejante"
+fire_mode = 4
+rarity = 3
+description = "Estalo linear de longo alcance (88px) que incendeia todos os alvos na linha!"
+damage = 14
+fire_rate = 2.2
+energy_cost = 1
+reload_time = 0.0
+projectile_speed = 0.0
+attack_range = 88.0
+spread_degrees = 0.0
+crit_chance = 0.18
+charge_time = 0.65
+multi_elements = PackedInt32Array()
+melee_arc_degrees = 52.0
+melee_style = "whip_crack"
+destroys_projectiles = true
+element = 1
+element_chance = 0.65
+sprite_path = "res://assets/weapons/melee/chain_flame_whip.png"
+projectile_sprite_path = "res://assets/projectiles/fireball.png"
+projectile_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+sfx_fire = "melee"
+shop_price = 102

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/enemy_data.gd" id="1_yctuq"]
+
+[resource]
+script = ExtResource("1_yctuq")
+id = "thorn_imp"
+display_name = "Diabrete Espinhoso"
+biome_id = "forest"
+ai_type = 11
+max_hp = 22
+move_speed = 74.0
+attack_range = 24.0
+preferred_distance = 14.0
+attack_cooldown = 1.0
+telegraph_time = 0.28
+projectile_speed = 0.0
+hurtbox_shape = 0
+hurtbox_offset = Vector2(0, -8)
+hurtbox_size = Vector2(16, 16)
+coin_max = 2
+coin_drop_chance = 0.7
+sprite_dir = "res://assets/enemies/forest/thorn_imp"

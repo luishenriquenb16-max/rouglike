@@ -5,17 +5,18 @@
 [resource]
 script = ExtResource("1_vkpqu")
 id = "aether_cultist"
-display_name = "Cultista de Aether"
+display_name = "Cultista Sombrio"
 ai_type = 2
-max_hp = 24
-move_speed = 46.0
-attack_range = 185.0
+max_hp = 32
+damage = 3
+move_speed = 50.0
+attack_range = 195.0
 preferred_distance = 120.0
-attack_cooldown = 2.0
-telegraph_time = 0.5
-projectile_speed = 145.0
-coin_min = 3
-coin_max = 5
+attack_cooldown = 1.8
+hurtbox_offset = Vector2(0, -11)
+hurtbox_size = Vector2(16, 22)
+coin_min = 2
+coin_drop_chance = 0.88
 energy_orbs = 2
 sprite_dir = "res://assets/enemies/crypt/aether_cultist"
 threat_weight = 2

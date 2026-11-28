@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/weapon_data.gd" id="1_t8ib3"]
+
+[resource]
+script = ExtResource("1_t8ib3")
+id = "void_sniper"
+display_name = "Rifle Sombrio Eclipse"
+category = 4
+subfamily = "Sniper Abissal"
+rarity = 4
+description = "Amaldiçoa alvos (+25% dano recebido) e drena Energia a cada abate."
+damage = 34
+fire_rate = 1.05
+magazine_size = 5
+energy_cost = 4
+reload_time = 1.5
+projectile_speed = 780.0
+attack_range = 680.0
+spread_degrees = 0.2
+crit_chance = 0.42
+charge_time = 0.65
+pierce_count = 2
+applies_mark = true
+multi_elements = PackedInt32Array()
+element = 6
+element_chance = 0.85
+sprite_path = "res://assets/weapons/snipers/void_sniper.png"
+projectile_sprite_path = "res://assets/projectiles/shadow_bolt.png"
+projectile_color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+sfx_fire = "sniper"
+shop_price = 148

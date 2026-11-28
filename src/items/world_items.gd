@@ -1,6 +1,6 @@
 class_name WorldItems
 extends RefCounted
-## Loot pickups (magnetic coins, energy orbs, crystals, potions), chests, shop pedestals, and special NPCs.
+## Rebalanced economy pickups, multi-tier treasure chests, strategic shop pedestals, and Universe NPCs.
 
 class MagneticPickup extends Area2D:
 	var kind: String = "coin" # coin, energy, crystal, potion_hp, potion_energy
@@ -126,9 +126,10 @@ class ChestEntity extends Area2D:
 	func get_prompt_info() -> Dictionary:
 		if opened:
 			return {"text": "", "detail": "", "color": Color.WHITE}
-		var names := {"wood": "Baú de Madeira", "blue": "Baú Arcano", "gold": "Baú Dourado", "boss": "Baú do Chefe"}
-		var cols := {"wood": Color("#ECEFF4"), "blue": Color("#38BDF8"), "gold": Color("#FBBF24"), "boss": Color("#C084FC")}
-		return {"text": "[E] Abrir %s" % names.get(tier, "Baú"), "detail": "Recompensa garantida", "color": cols.get(tier, Color.WHITE)}
+		var names := {"wood": "Baú Comum", "blue": "Baú Raro", "gold": "Baú Épico Dourado", "boss": "Baú Relíquia do Chefe"}
+		var dets := {"wood": "Arma Comum/Incomum + Moedas", "blue": "Arma Incomum/Rara+ garantida", "gold": "Arma Rara/Épica+ garantida", "boss": "Arsenal Superior para toda a Equipe!"}
+		var cols := {"wood": Color("#ECEFF4"), "blue": Color("#38BDF8"), "gold": Color("#FBBF24"), "boss": Color("#FF3B6B")}
+		return {"text": "[E] Abrir %s" % names.get(tier, "Baú"), "detail": dets.get(tier, ""), "color": cols.get(tier, Color.WHITE)}
 
 	func interact(_player: Node) -> bool:
 		if opened or not NetworkManager.is_host():
@@ -145,40 +146,59 @@ class ChestEntity extends Area2D:
 		rng.seed = _rng_seed
 		var parent := get_parent()
 		var min_r := 0
+		var max_r := 3
 		var weapon_count := 1
-		var coin_count := 4
+		var total_gold := 4
 		match tier:
+			"wood":
+				min_r = 0
+				max_r = 2
+				total_gold = 3 + int(GameManager.world_idx / 2)
 			"blue":
 				min_r = 1
-				coin_count = 6
+				max_r = 4
+				total_gold = 6 + GameManager.world_idx
 			"gold":
 				min_r = 2
-				coin_count = 8
+				max_r = 5
+				total_gold = 10 + GameManager.world_idx * 2
 			"boss":
-				min_r = 2
-				weapon_count = NetworkManager.player_count() # 1 weapon per player in co-op!
-				coin_count = 12
+				min_r = 2 if GameManager.world_idx == 1 else 3
+				max_r = 5
+				weapon_count = NetworkManager.player_count()
+				total_gold = 18 + GameManager.world_idx * 4
+
+		var excluded: Array = []
+		for pl in get_tree().get_nodes_in_group("players"):
+			if is_instance_valid(pl) and pl.get("weapon_ids") != null:
+				for wid in pl.get("weapon_ids"):
+					excluded.append(String(wid))
 
 		for i in weapon_count:
-			var wd := ContentDB.pick_random_weapon(rng, GameManager.world_idx, min_r)
+			var wd := ContentDB.pick_random_weapon(rng, GameManager.world_idx, min_r, excluded, max_r)
+			excluded.append(wd.id)
 			var wp := WeaponPickup.new()
-			var offset := Vector2(lerpf(-20.0, 20.0, float(i) / maxf(1.0, float(weapon_count - 1))) if weapon_count > 1 else 0.0, 22.0)
+			var offset := Vector2(lerpf(-22.0, 22.0, float(i) / maxf(1.0, float(weapon_count - 1))) if weapon_count > 1 else 0.0, 22.0)
 			wp.setup(randi(), wd.id, global_position + offset)
 			parent.add_child(wp)
 
-		for _c in coin_count:
+		# Spawn exact total_gold coins (balanced economy without exponential runaway!)
+		var drops := mini(total_gold, 6)
+		var base_val := maxi(1, int(total_gold / maxi(1, drops)))
+		var rem := total_gold - base_val * drops
+		for ci in drops:
 			var coin := MagneticPickup.new()
-			coin.setup("coin", 2 + GameManager.world_idx, global_position + Vector2(randf_range(-10, 10), randf_range(-8, 8)))
+			coin.setup("coin", base_val + (1 if ci < rem else 0), global_position + Vector2(randf_range(-10, 10), randf_range(-8, 8)))
 			parent.add_child(coin)
 
-		if tier in ["blue", "gold", "boss"] or rng.randf() < 0.5:
+		if tier in ["blue", "gold", "boss"] or rng.randf() < 0.35:
 			var pot := MagneticPickup.new()
-			pot.setup("potion_hp" if rng.randf() < 0.6 else "potion_energy", 3 if tier != "boss" else 4, global_position + Vector2(18, 10))
+			pot.setup("potion_hp" if rng.randf() < 0.55 else "potion_energy", 2 if tier != "boss" else 3, global_position + Vector2(18, 10))
 			parent.add_child(pot)
 
 
 class ShopPedestal extends Area2D:
-	var item_type: String = "weapon" # weapon, potion_hp, potion_energy, buff
+	var item_type: String = "weapon" # weapon, potion_hp, potion_energy, armor_kit, buff
 	var item_id: String = ""
 	var price: int = 30
 	var sold: bool = false
@@ -189,7 +209,7 @@ class ShopPedestal extends Area2D:
 		global_position = world_pos
 		item_type = p_type
 		item_id = p_id
-		price = p_price
+		price = maxi(5, p_price)
 		z_index = 24
 		add_to_group("interactables")
 		collision_layer = (1 << 6)
@@ -211,8 +231,8 @@ class ShopPedestal extends Area2D:
 		if item_type == "weapon":
 			var wd := ContentDB.get_weapon(item_id)
 			if wd != null:
-				var is_tall := wd.category in [WeaponData.Category.MELEE, WeaponData.Category.MAGIC]
-				_item_spr.texture = SpriteFramesBuilder.get_frame_texture(wd.sprite_path, 0, 32, 32 if is_tall else 16)
+				_item_spr.texture = SpriteFramesBuilder.get_weapon_frame_texture(wd, 0)
+				_item_spr.scale = Vector2(0.5, 0.5)
 		elif item_type == "potion_hp":
 			_item_spr.texture = SpriteFramesBuilder.load_texture("res://assets/tilesets/common/potion_hp.png")
 		elif item_type == "potion_energy":
@@ -238,23 +258,25 @@ class ShopPedestal extends Area2D:
 	func get_prompt_info() -> Dictionary:
 		if sold:
 			return {"text": "", "detail": "", "color": Color.WHITE}
-		var title := "Poção de Vida"
+		var title := "Elixir de Vida"
 		var detail := "Restaura +3 HP"
-		var col := Color("#FBBF24")
+		var col := Color("#4ADE80")
 		if item_type == "weapon":
 			var wd := ContentDB.get_weapon(item_id)
 			if wd != null:
 				title = wd.display_name
-				detail = "%s | Dano:%d | En:%d" % [WeaponData.rarity_name(wd.rarity), wd.damage * wd.pellets, wd.energy_cost]
+				var tags := wd.mechanic_tags()
+				var t_str := (" · " + " / ".join(tags.slice(0, 2))) if tags.size() > 0 else ""
+				detail = "%s · DPS:%d · EN:%d%s" % [WeaponData.rarity_name(wd.rarity), int(round(wd.estimate_dps())), wd.energy_cost, t_str]
 				col = WeaponData.rarity_color(wd.rarity)
 		elif item_type == "potion_energy":
-			title = "Poção de Energia"
+			title = "Frasco de Aether"
 			detail = "Restaura +100 Energia"
 			col = Color("#38BDF8")
 		elif item_type == "buff":
 			var bd := ContentDB.get_buff(item_id)
 			if bd != null:
-				title = "Buff: " + bd.display_name
+				title = "Relíquia: " + bd.display_name
 				detail = bd.description
 				col = WeaponData.rarity_color(bd.rarity)
 		return {"text": "[E] Comprar %s (%dG)" % [title, price], "detail": detail, "color": col}
@@ -264,7 +286,7 @@ class ShopPedestal extends Area2D:
 			return false
 		if GameManager.run_coins < price:
 			AudioManager.play_sfx("empty", 0.05)
-			EventBus.floating_text.emit(global_position, "MOEDAS INSUFICIENTES!", Color("#EF4444"))
+			EventBus.floating_text.emit(global_position, "MOEDAS INSUFICIENTES (%dG)" % price, Color("#EF4444"))
 			return false
 
 		GameManager.run_coins -= price
@@ -294,20 +316,26 @@ class ShopPedestal extends Area2D:
 				EventBus.floating_text.emit((player as Node2D).global_position, "+100 EN", Color("#38BDF8"))
 			"buff":
 				player.call("apply_buff", item_id)
-				EventBus.floating_text.emit((player as Node2D).global_position, "BUFF ADQUIRIDO!", Color("#C084FC"))
+				EventBus.floating_text.emit((player as Node2D).global_position, "RELÍQUIA ADQUIRIDA!", Color("#C084FC"))
 		return true
 
 
 class SpecialNpcProp extends Area2D:
-	## Special / NPC / Event room interactable: Forge (reroll higher rarity weapon), Statue (blessing buff), Fountain (full heal).
 	var npc_kind: String = "fountain" # fountain, statue, forge
 	var used: bool = false
-	var cost: int = 25
+	var cost: int = 30
+	var _npc_spr: AnimatedSprite2D = null
 
 	func setup(world_pos: Vector2, p_kind: String) -> void:
 		global_position = world_pos
 		npc_kind = p_kind
-		cost = 0 if p_kind == "fountain" else (25 if p_kind == "statue" else 35)
+		var w_idx := maxi(1, GameManager.world_idx)
+		if p_kind == "fountain":
+			cost = 0 if w_idx == 1 else (12 + w_idx * 4)
+		elif p_kind == "statue":
+			cost = 30 + (w_idx - 1) * 8
+		else:
+			cost = 38 + (w_idx - 1) * 10
 		z_index = 25
 		add_to_group("interactables")
 		collision_layer = (1 << 6)
@@ -315,18 +343,43 @@ class SpecialNpcProp extends Area2D:
 
 		var col := CollisionShape2D.new()
 		var sh := CircleShape2D.new()
-		sh.radius = 22.0
+		sh.radius = 24.0
 		col.shape = sh
 		add_child(col)
 
 		var spr := Sprite2D.new()
 		var path := "res://assets/tilesets/common/%s.png" % ("forge_anvil" if npc_kind == "forge" else npc_kind)
 		spr.texture = SpriteFramesBuilder.load_texture(path)
+		spr.position = Vector2(-10, 2)
 		add_child(spr)
+
+		var npc_id := "npc_medic" if npc_kind == "fountain" else ("npc_mystic" if npc_kind == "statue" else "npc_blacksmith")
+		var npc_name := "Celina · Médica" if npc_kind == "fountain" else ("Umbra · Vidente" if npc_kind == "statue" else "Vulkar · Ferreiro")
+		_npc_spr = AnimatedSprite2D.new()
+		_npc_spr.sprite_frames = SpriteFramesBuilder.build_npc_frames(npc_id)
+		_npc_spr.position = Vector2(14, -4)
+		_npc_spr.flip_h = true
+		add_child(_npc_spr)
+		_npc_spr.play(&"idle")
+		_npc_spr.animation_finished.connect(func() -> void:
+			if is_instance_valid(_npc_spr) and _npc_spr.animation == &"interact":
+				_npc_spr.play(&"idle")
+		)
+
+		var nlbl := Label.new()
+		nlbl.text = npc_name
+		nlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nlbl.position = Vector2(-48, -28)
+		nlbl.size = Vector2(96, 12)
+		nlbl.add_theme_font_size_override("font_size", 6)
+		nlbl.add_theme_color_override("font_color", Color("#FDE68A"))
+		nlbl.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.08, 1))
+		nlbl.add_theme_constant_override("outline_size", 2)
+		add_child(nlbl)
 
 		var light := PointLight2D.new()
 		light.texture = VfxSpawner.get_radial_light_texture()
-		light.color = Color("#22D3EE") if npc_kind != "forge" else Color("#F97316")
+		light.color = Color("#22D3EE") if npc_kind == "fountain" else (Color("#C084FC") if npc_kind == "statue" else Color("#F97316"))
 		light.energy = 0.85
 		light.texture_scale = 1.6
 		add_child(light)
@@ -334,13 +387,14 @@ class SpecialNpcProp extends Area2D:
 	func get_prompt_info() -> Dictionary:
 		if used:
 			return {"text": "", "detail": "", "color": Color.WHITE}
+		var cost_txt := "Grátis" if cost <= 0 else "%dG" % cost
 		match npc_kind:
 			"fountain":
-				return {"text": "[E] Beber da Fonte de Aether", "detail": "Restaura toda Vida, Armadura e Energia da equipe", "color": Color("#22D3EE")}
+				return {"text": "[E] Cuidado Médico de Celina (%s)" % cost_txt, "detail": "Restaura Vida, Armadura e Energia da equipe", "color": Color("#22D3EE")}
 			"statue":
-				return {"text": "[E] Orar na Estátua (%dG)" % cost, "detail": "Concede um Buff aleatório instantâneo", "color": Color("#C084FC")}
+				return {"text": "[E] Oráculo de Umbra (%s)" % cost_txt, "detail": "Concede uma Bênção aleatória instantânea", "color": Color("#C084FC")}
 			_:
-				return {"text": "[E] Forja Arcana (%dG)" % cost, "detail": "Forja uma arma Rara ou superior garantida!", "color": Color("#F97316")}
+				return {"text": "[E] Forja de Vulkar (%s)" % cost_txt, "detail": "Aprimora sua arma atual (+18% dano) + forja arma Rara+!", "color": Color("#F97316")}
 
 	func interact(player: Node) -> bool:
 		if used or not NetworkManager.is_host():
@@ -353,7 +407,9 @@ class SpecialNpcProp extends Area2D:
 			GameManager.run_coins -= cost
 			EventBus.coins_changed.emit(GameManager.run_coins)
 		used = true
-		modulate = Color(0.55, 0.55, 0.6)
+		if is_instance_valid(_npc_spr) and _npc_spr.sprite_frames.has_animation(&"interact"):
+			_npc_spr.play(&"interact")
+		modulate = Color(0.82, 0.82, 0.88)
 
 		match npc_kind:
 			"fountain":
@@ -379,6 +435,8 @@ class SpecialNpcProp extends Area2D:
 					EventBus.floating_text.emit(global_position, "BÊNÇÃO: %s" % picks[0].display_name, Color("#C084FC"))
 				AudioManager.play_sfx("chest_open", 0.05, 0.0)
 			"forge":
+				if player.has_method("upgrade_active_weapon"):
+					player.call("upgrade_active_weapon")
 				var rng := RandomNumberGenerator.new()
 				rng.randomize()
 				var wd := ContentDB.pick_random_weapon(rng, GameManager.world_idx + 1, 2)
@@ -387,5 +445,5 @@ class SpecialNpcProp extends Area2D:
 				get_parent().add_child(wp)
 				AudioManager.play_sfx("chest_open", 0.05, 0.0)
 				VfxSpawner.spawn_anim(get_parent(), "explosion", global_position, 0.0, Color("#F97316"), 0.9, true)
-				EventBus.floating_text.emit(global_position, "FORJADO: %s!" % wd.display_name, WeaponData.rarity_color(wd.rarity))
+				EventBus.floating_text.emit(global_position, "ARMA APRIMORADA + %s!" % wd.display_name, WeaponData.rarity_color(wd.rarity))
 		return true
